@@ -14,3 +14,4 @@ Add a new numbered file for every architectural decision. Supersede old records 
 | [0007](0007-react-hooks-entry-point.md)     | React hooks and the `/react` entry point                 | Accepted |
 | [0008](0008-content-slots-nested-scopes.md) | Content, slots, nested bridges, Angular in React         | Accepted |
 | [0009](0009-nested-and-route-scopes.md)     | Nested scopes: `<react-scope>` and `provideReactScope()` | Accepted |
+| [0010](0010-forms.md)                       | Forms: `ReactValueAccessor`, Signal Forms, sync flush    | Accepted |

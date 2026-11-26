@@ -1,0 +1,52 @@
+import {
+  applicationConfig,
+  moduleMetadata,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular-vite';
+import { provideReactInterop } from 'ngx-react-interop';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import checkboxSource from '../../bridges/mui/checkbox.ts?raw';
+import textFieldSource from '../../bridges/mui/text-field.ts?raw';
+import { muiProviders } from '../../examples/theme-settings';
+import { SignupForm } from '../../examples/signup-form';
+import signupSource from '../../examples/signup-form.ts?raw';
+import { sourceCode } from '../source';
+
+const template = `<app-signup-form />`;
+
+const meta: Meta = {
+  title: 'Forms/Signal Forms',
+  decorators: [
+    moduleMetadata({ imports: [SignupForm] }),
+    applicationConfig({ providers: [provideReactInterop(muiProviders)] }),
+  ],
+};
+export default meta;
+
+/** Bridges that implement `FormValueControl` / `FormCheckboxControl` work with `[formField]`. */
+export const Signup: StoryObj = {
+  render: () => ({ template }),
+  parameters: sourceCode({
+    'mui-text-field.ts': textFieldSource,
+    'mui-checkbox.ts': checkboxSource,
+    'signup-form.ts': signupSource,
+    'usage.html': template,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const name = await canvas.findByLabelText(/^Name/);
+    const model = canvas.getByRole('status');
+
+    await userEvent.type(name, 'Al');
+    await userEvent.tab();
+    await waitFor(() => expect(canvas.getByText('At least 3 characters')).toBeVisible());
+
+    await userEvent.type(name, 'ice');
+    await waitFor(() => expect(model).toHaveTextContent('Alice|false'));
+    await expect(canvas.queryByText('At least 3 characters')).toBeNull();
+
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'I agree' }));
+    await waitFor(() => expect(model).toHaveTextContent('Alice|true'));
+  },
+};

@@ -116,4 +116,14 @@ export const scenarios: readonly Scenario[] = [
     api: ['provideReactScope'],
     stories: ['contexts-route-scope--lazy-route'],
   },
+  {
+    name: 'Reactive / template-driven forms (ControlValueAccessor)',
+    api: ['ReactValueAccessor'],
+    stories: ['forms-reactive-forms--text-field'],
+  },
+  {
+    name: 'Signal Forms (FormValueControl, FormCheckboxControl)',
+    api: ['formErrorProps'],
+    stories: ['forms-signal-forms--signup'],
+  },
 ];

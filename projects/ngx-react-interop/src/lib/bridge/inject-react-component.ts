@@ -1,4 +1,5 @@
 import {
+  ApplicationRef,
   ChangeDetectorRef,
   type ComponentMirror,
   Injector,
@@ -106,13 +107,14 @@ export function bridgeReactComponent<C extends AnyComponent>(
   options: InjectReactComponentOptions<C>,
 ): ReactBridgeRef<C> {
   const instance = injectComponentInstance();
+  const appRef = inject(ApplicationRef);
   const contributed = injectContributedProps();
   const ref = signal<ComponentRef<C> | null>(null);
   const setRef = (value: ComponentRef<C> | null) => ref.set(value);
 
   let mapped: (() => object) | undefined;
   const props = computed(() => {
-    mapped ??= mapComponent(instance(), options as MappingOptions);
+    mapped ??= mapComponent(instance(), options as MappingOptions, () => appRef.tick());
     const merged = { ...mapped(), ...contributed(), ...options.props?.(), ref: setRef };
     // `undefined` means "not set" everywhere: it must not hide content children or React defaults.
     const defined = Object.entries(merged).filter(([, value]) => value !== undefined);
@@ -153,6 +155,7 @@ interface MappingOptions {
 function mapComponent(
   instance: Record<string, unknown>,
   { outputs = {}, exclude = [] }: MappingOptions,
+  flush: () => void,
 ): () => object {
   const name = instance.constructor.name;
   // injectComponentInstance only returns component instances, so the mirror exists.
@@ -176,7 +179,12 @@ function mapComponent(
     const { prop, map } =
       typeof mapping === 'string' ? { prop: mapping, map: (value: unknown) => value } : mapping;
     const target = instance[propName];
-    callbacks[prop] = (...args: unknown[]) => emit(target, map(...args));
+    callbacks[prop] = (...args: unknown[]) => {
+      emit(target, map(...args));
+      // Props must reflect the new state before React finishes this event, or a controlled input
+      // restores its previous value and drops keystrokes typed quickly.
+      flush();
+    };
   }
 
   return () => {
