@@ -2,7 +2,11 @@ import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as Reactive from '../forms/reactive-forms.stories';
 import * as Signal from '../forms/signal-forms.stories';
 
+import { En, Ru } from '../../i18n/docs';
+
 <Meta title="Guides/Forms" />
+
+<En>
 
 # Forms
 
@@ -33,3 +37,39 @@ A bridge that declares the `FormValueControl` contract (`value = model()`, optio
 
 - Controlled inputs: callbacks flush Angular synchronously (ADR 0010), so fast typing does not lose characters.
 - `OnPush` views only update from signals: expose control state with `toSignal(control.events)`.
+
+</En>
+
+<Ru>
+
+# Формы
+
+React-поля работают с обоими API форм Angular. Импортируйте из `ngx-react-interop/forms`.
+
+## Reactive и template-driven формы
+
+Добавьте `reactValueAccessor` на элемент моста. Он работает как `ControlValueAccessor`, поэтому подходят `formControl`, `formControlName` и `ngModel`, включая значение, disabled и touched по blur.
+
+<Canvas of={Reactive.TextField} sourceState="shown" />
+
+Значения по умолчанию подходят для DOM-подобных полей: prop `value`, callback `onChange(event)` (значение — `event.target.value`), `onBlur`, `disabled`. Для других компонентов передайте опции:
+
+```html
+<mui-checkbox
+  [formControl]="agree"
+  [reactValueAccessor]="{ valueProp: 'checked', changeProp: 'onChange', extract: toChecked }"
+/>
+```
+
+## Signal Forms
+
+Мост, который объявляет контракт `FormValueControl` (`value = model()`, необязательные `errors`, `disabled`, `touch`) или `FormCheckboxControl` (`checked = model()`), привязывается через `[formField]`. Дополнительная директива не нужна. `formErrorProps(errors, { touched })` превращает ошибки валидации в `error` и `helperText` MUI.
+
+<Canvas of={Signal.Signup} sourceState="shown" />
+
+## Заметки
+
+- Управляемые поля: callback-и синхронно запускают проверку Angular (ADR 0010), поэтому быстрый набор не теряет символы.
+- `OnPush`-представления обновляются только от сигналов: выставляйте состояние контрола через `toSignal(control.events)`.
+
+</Ru>

@@ -58,3 +58,21 @@ export const DeleteConfirmation: StoryObj<Args> = {
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
   },
 };
+
+/** The same dialog in Russian: the language comes from the toolbar's `locale` global. */
+export const DeleteConfirmationRussian: StoryObj<Args> = {
+  ...DeleteConfirmation,
+  globals: { locale: 'ru' },
+  tags: ['!dev'],
+  play: async (ctx) => {
+    const canvas = within(ctx.canvasElement);
+    const body = within(ctx.canvasElement.ownerDocument.body);
+    await userEvent.click(await canvas.findByRole('button', { name: 'Удалить…' }));
+    const dialog = await body.findByRole('dialog');
+    await expect(within(dialog).getByRole('heading')).toHaveTextContent(
+      'Удалить «Quarterly report»?',
+    );
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Отмена' }));
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+  },
+};

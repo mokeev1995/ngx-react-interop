@@ -6,7 +6,11 @@ import * as Nested from '../content/nested-bridges.stories';
 import * as Dialog from '../content/dialog.stories';
 import * as AngularInReact from '../angular-in-react/angular-component.stories';
 
+import { En, Ru } from '../../i18n/docs';
+
 <Meta title="Guides/Content and Angular in React" />
+
+<En>
 
 # Content and Angular in React
 
@@ -62,3 +66,64 @@ React code rendered by a bridge can render Angular back:
 Both use the injector of the surrounding bridge and are destroyed on unmount. Bridges inside them render at that position of the React tree.
 
 <Canvas of={AngularInReact.PriceTag} sourceState="shown" />
+
+</En>
+
+<Ru>
+
+# Контент и Angular внутри React
+
+Дайте мосту `template: '<ng-content />'`, и контент Angular потечёт в React: как `children`, как именованные слоты, как render props. Мосты, вложенные в этот контент, рендерятся внутри дерева React родителя. В обратную сторону React-код может рендерить шаблоны и компоненты Angular.
+
+## `ng-content` → `children`
+
+Контент между тегами моста становится `children` React-компонента. Он остаётся контентом Angular: биндинги, сигналы, `@if`/`@for` и change detection продолжают работать. Он помещается ровно туда, где React-компонент рендерит `children`, а пока компонент их не рендерит, ждёт вне DOM.
+
+- Нет контента (или только пробелы) — нет и `children`, поэтому работают значения по умолчанию React.
+- Явный prop `children` из моста (например, `props: () => ({ children: this.label() })`) побеждает, если он не `undefined`.
+- Контент лежит в `<span style="display: contents">`. Компонентам, которые измеряют своего потомка (привязка `Tooltip`), нужно давать элемент с рамкой.
+
+<Canvas of={Children.ButtonContent} sourceState="shown" />
+
+## Именованные слоты
+
+`<ng-template reactSlot="startIcon">` передаёт шаблон как prop типа `ReactNode`. Размещайте его прямо в контенте моста, при желании внутри `@if`/`@for`: когда шаблон исчезает, исчезает и prop.
+
+<Canvas of={Slots.NamedSlots} sourceState="shown" />
+
+## Render props
+
+Добавьте `[reactSlotParams]="['value']"`, и prop станет функцией. Её аргументы — контекст шаблона: первый — `$implicit` (`let-value`), каждое имя доступно как `let-x="name"`.
+
+<Canvas of={Slots.RenderProp} sourceState="shown" />
+
+Некоторые render props должны раскрывать props компонента в результат, как `Autocomplete.renderOption(props, option)`. Пишите их в опции `props` моста и рендерите шаблон Angular через `AngularTemplate` из `ngx-react-interop/react`:
+
+<Canvas of={Options.Autocomplete} sourceState="shown" />
+
+## Вложенные мосты и контекст React
+
+Мост внутри контента другого моста рендерится внутри его дерева React, поэтому получает его React-контекст: MUI `List` → `ListItemButton` (`dense`), `RadioGroup` → `Radio` (`name`, `value`, `onChange`), тема везде. Настраивать ничего не нужно. Это работает через компоненты Angular, слоты и шаблоны между ними, потому что решает позиция в DOM.
+
+<Canvas of={Nested.ListAndRadioGroup} sourceState="shown" />
+
+Компоненты, которые изучают или клонируют свои `children` (`Tabs`, `Select`, `ToggleButtonGroup`, `Stepper`), видят один непрозрачный элемент, а не ваши пункты. Для них передавайте пункты данными через input моста.
+
+## Порталы
+
+MUI рендерит `Dialog`, `Menu` и `Popover` в портале в конце `<body>`. Контент Angular и вложенные мосты уходят вместе с ними и продолжают работать.
+
+<Canvas of={Dialog.DeleteConfirmation} sourceState="shown" />
+
+## Angular внутри React
+
+React-код, который рендерит мост, может рендерить Angular обратно:
+
+- `<AngularTemplate template={templateRef} context={...} />` рендерит `<ng-template>`;
+- `<AngularComponent component={Type} inputs={{...}} outputs={{...}} />` рендерит standalone-компонент. Inputs обновляются на месте; outputs вызывают последние callback-и (`valueChange` для `model()`).
+
+Оба используют injector окружающего моста и уничтожаются при размонтировании. Мосты внутри них рендерятся в этой позиции дерева React.
+
+<Canvas of={AngularInReact.PriceTag} sourceState="shown" />
+
+</Ru>

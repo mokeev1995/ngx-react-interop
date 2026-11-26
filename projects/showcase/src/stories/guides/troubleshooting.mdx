@@ -1,6 +1,10 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
+import { En, Ru } from '../../i18n/docs';
+
 <Meta title="Guides/Troubleshooting and FAQ" />
+
+<En>
 
 # Troubleshooting and FAQ
 
@@ -23,3 +27,31 @@ import { Meta } from '@storybook/addon-docs/blocks';
 **Does it work with SSR?** Not yet; see _SSR status_.
 
 **Can the React root be Shadow DOM?** No: Emotion styles live in `document.head`.
+
+</En>
+
+<Ru>
+
+# Решение проблем и FAQ
+
+**Компонент Angular в файле `.tsx` теряет inputs/outputs в Storybook.** Компилятор Analog отбрасывает сигнальные метаданные в `.tsx`. Держите компоненты Angular в `.ts` и используйте `createElement` для React внутри них.
+
+**Inputs не доходят до React / «must be a signal input».** Мосты отображают только сигнальные `input()` и `model()`. Декораторы `@Input()` не поддерживаются.
+
+**В управляемом поле при наборе теряются символы.** Запись в `model()`/`output()` из callback-а React синхронно запускает проверку Angular. Если значение приходит из медленного источника (состояние роутера), храните набранный текст в локальном состоянии.
+
+**Состояние контрола не обновляется в `OnPush`-представлении.** Выставьте его как сигнал, например `toSignal(control.events)`.
+
+**Вёрстка выглядит иначе.** У хостов `display: contents`; стилизуйте элемент React, а не хост.
+
+**Эффекты срабатывают дважды в разработке.** Это StrictMode (`withStrictMode()`); делайте эффекты симметричными. Тесты тоже используют StrictMode (`provideReactInteropTesting`).
+
+**Предупреждения «not wrapped in act(...)» в тестах.** Используйте `provideReactInteropTesting()` и `await flushReact()`.
+
+**Storybook показывает ошибку оптимизации зависимостей (NG0203) после добавления импортов.** Кэш Vite устарел; перезапустите Storybook. `.storybook/main.ts` заранее собирает пакеты, найденные в импортах.
+
+**Работает ли это с SSR?** Пока нет; см. _SSR status_.
+
+**Может ли корень React быть в Shadow DOM?** Нет: стили Emotion живут в `document.head`.
+
+</Ru>

@@ -53,8 +53,9 @@ export const TabsAndGuard: StoryObj<Args> = {
     await waitFor(() => expect(home).toHaveAttribute('aria-selected', 'true'));
 
     await userEvent.click(canvas.getByRole('tab', { name: 'Product 42' }));
-    await waitFor(() => expect(canvas.getAllByRole('status')[0]).toHaveTextContent('42'));
-    await expect(canvas.getAllByRole('status')[1]).toHaveTextContent('red');
+    await waitFor(() =>
+      expect(canvas.getByRole('status')).toHaveTextContent('Product 42, color red'),
+    );
     await expect(canvas.getByRole('tab', { name: 'Product 42' })).toHaveAttribute(
       'aria-selected',
       'true',

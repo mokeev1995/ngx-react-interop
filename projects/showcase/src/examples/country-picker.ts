@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { MuiAutocomplete, type AutocompleteOption } from '../bridges/mui/autocomplete';
+import { t } from '../i18n/t';
 
 const COUNTRIES = [
   { label: 'Japan', code: 'JP', capital: 'Tokyo' },
@@ -13,7 +14,7 @@ const COUNTRIES = [
   selector: 'app-country-picker',
   imports: [MuiAutocomplete],
   template: `
-    <mui-autocomplete label="Country" [options]="options()" [(value)]="country">
+    <mui-autocomplete [label]="t('countryPicker.label')" [options]="options()" [(value)]="country">
       <ng-template #option let-option>
         <strong>{{ option.code }}</strong>&nbsp;{{ option.label }}
         @if (showCapitals()) {
@@ -22,12 +23,14 @@ const COUNTRIES = [
       </ng-template>
     </mui-autocomplete>
     <p>
-      Angular value: <output>{{ country()?.label ?? 'none' }}</output>
+      {{ t('countryPicker.value') }}
+      <output>{{ country()?.label ?? t('countryPicker.none') }}</output>
     </p>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CountryPicker {
+  protected readonly t = t;
   readonly showCapitals = input(true);
   protected readonly options = computed(() => COUNTRIES);
   protected readonly country = signal<AutocompleteOption | null>(null);

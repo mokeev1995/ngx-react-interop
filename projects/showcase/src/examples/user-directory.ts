@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, resource } from '@angular/core';
 import { ReactComponentHost } from 'ngx-react-interop';
 import { UserList } from './user-list';
+import { t } from '../i18n/t';
 
 const USERS = ['Ada Lovelace', 'Grace Hopper', 'Margaret Hamilton'];
 
@@ -23,7 +24,7 @@ export class UserDirectory {
       await new Promise((resolve) => setTimeout(resolve, params.delay));
       abortSignal.throwIfAborted();
       if (params.fail) {
-        throw new Error('Directory unavailable');
+        throw new Error(t('users.unavailable'));
       }
       return USERS;
     },

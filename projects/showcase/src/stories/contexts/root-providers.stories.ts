@@ -12,6 +12,7 @@ import { ThemeControls } from '../../examples/theme-controls';
 import { muiProviders } from '../../examples/theme-settings';
 import themeSettingsSource from '../../examples/theme-settings.ts?raw';
 import { updateArgs } from '../../testing/update-args';
+import { t } from '../../i18n/t';
 import { sourceCode } from '../source';
 
 const appConfig = `export const appConfig: ApplicationConfig = {
@@ -19,8 +20,8 @@ const appConfig = `export const appConfig: ApplicationConfig = {
 };`;
 
 const template = `<app-theme-controls [mode]="mode" [primary]="primary">
-  <mui-button label="Themed button" variant="contained" />
-  <mui-chip label="Themed chip" color="primary" />
+  <mui-button [label]="t('theme.button')" variant="contained" />
+  <mui-chip [label]="t('theme.chip')" color="primary" />
 </app-theme-controls>`;
 
 interface Args {
@@ -47,7 +48,7 @@ export const Theme: StoryObj<Args> = {
     mode: { control: 'inline-radio', options: ['light', 'dark'] },
     primary: { control: 'color' },
   },
-  render: (args) => ({ props: args, template }),
+  render: (args) => ({ props: { ...args, t }, template }),
   parameters: sourceCode({
     'theme-settings.ts': themeSettingsSource,
     'app.config.ts': appConfig,

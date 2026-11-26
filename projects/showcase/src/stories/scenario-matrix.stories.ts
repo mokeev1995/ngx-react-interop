@@ -11,6 +11,7 @@ import { scenarios } from './scenarios';
 
 interface StoryAnnotations {
   readonly play?: unknown;
+  readonly globals?: Readonly<Record<string, unknown>>;
   readonly args?: Readonly<Record<string, unknown>>;
   readonly argTypes?: Readonly<Record<string, { readonly control?: unknown }>>;
 }
@@ -43,6 +44,8 @@ export const Complete: StoryObj = {
       Object.values(modules).flatMap((module) =>
         Object.entries(module)
           .filter(([name]) => name !== 'default' && name !== '__namedExportsOrder')
+          // Language variants (`globals: { locale }`) repeat a scenario, they are not new ones.
+          .filter(([, story]) => !(story as StoryAnnotations).globals?.['locale'])
           .map(([name, story]): [string, StoryAnnotations] => {
             const annotations = story as StoryAnnotations;
             return [

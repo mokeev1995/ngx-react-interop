@@ -1,6 +1,9 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { En, Ru } from '../i18n/docs';
 
 <Meta title="Introduction" />
+
+<En>
 
 # ngx-react-interop
 
@@ -18,4 +21,28 @@ Every bridged component renders as a **portal into one shared React tree**. You 
 - **Route**: Angular Router owns the URL; React Router and TanStack Router run on top. _Guides / Routing_.
 - **Test** your bridges. _Guides / Testing your bridges_.
 
-New here? Start with _Guides / Getting started_, then _Core concepts_. Every example in this Storybook is a working MUI component with its real source in the Docs tab.
+New here? Start with _Guides / Getting started_, then _Core concepts_. Every example in this Storybook is a working MUI component with its real source in the Docs tab. Switch the language (English / Русский) with the globe in the toolbar.
+
+</En>
+
+<Ru>
+
+# ngx-react-interop
+
+Используйте React-компоненты (например, `@mui/material`) в zoneless Angular 22+ на сигналах.
+
+Каждый мост рендерится как **портал в одно общее дерево React**. Вы объявляете React-контексты (тема, query client, роутер) **один раз**, наверху, как в React-приложении, и каждый мост их видит.
+
+## Что можно делать
+
+- **Подключить компонент** в несколько строк: сигнальные `input()` становятся props, `output()` — callback-ами. _Guides / Bridging components_.
+- **Делиться React-контекстом** глобально, для элемента (`<react-scope>`) или маршрута (`provideReactScope`). _Guides / React contexts_.
+- **Проецировать контент**: `ng-content` становится `children`; `<ng-template reactSlot>` заполняет именованные слоты и render props; вложенные мосты видят контекст родителя. _Guides / Content and Angular inside React_.
+- **Использовать Angular из React**: сервисы, токены, сигналы, RxJS и `resource()` через хуки, а также компоненты Angular внутри React. _Guides / Angular data in React_.
+- **Подключать формы**: `ControlValueAccessor` и Signal Forms. _Guides / Forms_.
+- **Маршрутизировать**: URL принадлежит Angular Router, а React Router и TanStack Router работают поверх него. _Guides / Routing_.
+- **Тестировать** мосты. _Guides / Testing your bridges_.
+
+Впервые здесь? Начните с _Guides / Getting started_, затем _Core concepts_. Каждый пример в этом Storybook — работающий компонент MUI с настоящим исходным кодом во вкладке Docs. Язык (English / Русский) переключается глобусом на панели инструментов.
+
+</Ru>

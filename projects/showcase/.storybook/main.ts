@@ -31,7 +31,7 @@ export const optimizeDepsInclude = [
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.ts'],
-  addons: ['@storybook/addon-vitest', '@storybook/addon-docs'],
+  addons: ['@storybook/addon-vitest', '@storybook/addon-docs', 'storybook-i18n'],
   framework: {
     name: '@storybook/angular-vite',
     options: {

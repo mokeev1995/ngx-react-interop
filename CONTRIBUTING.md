@@ -18,7 +18,8 @@ Node ≥ 22.12 is required (CI uses Node 24).
 3. **Record notable changes** in `CHANGELOG.md` under _Unreleased_.
 4. **Record architectural decisions** as a new file in `docs/adr/`.
 5. Guides are MDX files in `projects/showcase/src/stories/guides`; the API reference is generated from TSDoc (`npm run docs:api`).
-6. Run **`npm run verify`** before opening a pull request.
+6. Showcase texts and guides are bilingual (English / Russian); see "Localization" in [CLAUDE.md](CLAUDE.md).
+7. Run **`npm run verify`** before opening a pull request.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
 

@@ -10,6 +10,7 @@ import {
 import { RouterOutlet, type Routes } from '@angular/router';
 import { ReactComponentHost } from 'ngx-react-interop';
 import { NavTabs, ProductCard } from './router-nav';
+import { t } from '../i18n/t';
 
 /** State read by the editor route's `canDeactivate` guard. */
 @Injectable({ providedIn: 'root' })
@@ -19,10 +20,12 @@ export class EditorState {
 
 @Component({
   selector: 'app-home-page',
-  template: '<p>Home page (Angular)</p>',
+  template: "<p>{{ t('router.homePage') }}</p>",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class HomePage {}
+class HomePage {
+  protected readonly t = t;
+}
 
 @Component({
   selector: 'app-product-page',
@@ -36,10 +39,12 @@ class ProductPage {
 
 @Component({
   selector: 'app-editor-page',
-  template: '<p>Editor (guarded when dirty)</p>',
+  template: "<p>{{ t('router.editorPage') }}</p>",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class EditorPage {}
+class EditorPage {
+  protected readonly t = t;
+}
 
 export const routerDemoRoutes: Routes = [
   { path: '', component: HomePage },

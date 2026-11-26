@@ -4,6 +4,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { ReactComponentHost } from 'ngx-react-interop';
 import { createAngularHistory } from 'ngx-react-interop/tanstack-router';
 import { createCatalogRouter } from './tanstack-app';
+import { t } from '../i18n/t';
 
 @Component({
   selector: 'app-tanstack-page',
@@ -18,10 +19,12 @@ class TanstackPage {
 
 @Component({
   selector: 'app-store-start',
-  template: '<p>Start page (Angular)</p>',
+  template: "<p>{{ t('catalog.startPage') }}</p>",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class StoreStart {}
+class StoreStart {
+  protected readonly t = t;
+}
 
 /** Angular owns `store`; the TanStack Router sub-app owns everything below it. */
 export const storeRoutes: Routes = [
@@ -34,9 +37,14 @@ export const storeRoutes: Routes = [
   selector: 'app-store-shell',
   imports: [RouterLink, RouterOutlet],
   template: `
-    <nav><a routerLink="/">Start</a> · <a routerLink="/store">Store</a></nav>
+    <nav>
+      <a routerLink="/">{{ t('catalog.start') }}</a> ·
+      <a routerLink="/store">{{ t('store.store') }}</a>
+    </nav>
     <router-outlet />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StoreShell {}
+export class StoreShell {
+  protected readonly t = t;
+}

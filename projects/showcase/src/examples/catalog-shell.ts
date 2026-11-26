@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterOutlet, type Routes } from '@angular/router';
 import { ReactComponentHost } from 'ngx-react-interop';
 import { CatalogApp } from './catalog-app';
+import { t } from '../i18n/t';
 
 @Component({
   selector: 'app-catalog-page',
@@ -15,10 +16,12 @@ class CatalogPage {
 
 @Component({
   selector: 'app-start-page',
-  template: '<p>Start page (Angular)</p>',
+  template: "<p>{{ t('catalog.startPage') }}</p>",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class StartPage {}
+class StartPage {
+  protected readonly t = t;
+}
 
 /** Angular owns the top segment; the React Router sub-app owns everything below `catalog`. */
 export const catalogRoutes: Routes = [
@@ -31,9 +34,14 @@ export const catalogRoutes: Routes = [
   selector: 'app-catalog-shell',
   imports: [RouterLink, RouterOutlet],
   template: `
-    <nav><a routerLink="/">Start</a> · <a routerLink="/catalog">Catalog</a></nav>
+    <nav>
+      <a routerLink="/">{{ t('catalog.start') }}</a> ·
+      <a routerLink="/catalog">{{ t('catalog.catalog') }}</a>
+    </nav>
     <router-outlet />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CatalogShell {}
+export class CatalogShell {
+  protected readonly t = t;
+}

@@ -5,7 +5,11 @@ import * as AdHoc from '../bridges/ad-hoc.stories';
 import * as Ref from '../bridges/ref.stories';
 import * as Directives from '../bridges/props-from-directives.stories';
 
+import { En, Ru } from '../../i18n/docs';
+
 <Meta title="Guides/Bridging components" />
+
+<En>
 
 # Bridging components
 
@@ -63,3 +67,65 @@ Directives on a bridge host can add props with `contributeReactProps(() => props
 - **Lifecycle.** The React component mounts after the bridge's first render (browser only) and unmounts when the bridge is destroyed. On the server a bridge renders an empty host.
 - **Errors.** A render error is reported to Angular's `ErrorHandler` and removes only that bridge's output, until the bridge is re-created.
 - **Content.** `ng-content` → `children` and named slots are coming in a later release.
+
+</En>
+
+<Ru>
+
+# Мосты для компонентов
+
+**Мост** — это обычный компонент Angular, который рендерит React-компонент. Его пишут один раз на React-компонент и используют как любой компонент Angular: с сигналами, биндингами и событиями.
+
+Каждый мост рендерится как **портал в одно общее дерево React** (см. _React contexts_). Поэтому React-контексты, объявленные один раз наверху, действуют на все мосты, а события React работают как в обычном React-приложении.
+
+## Inputs и outputs
+
+Вызовите `injectReactComponent(Component, options?)` в инициализаторе поля. Он читает объявленные inputs и outputs компонента:
+
+- `foo = input()` или `model()` → prop `foo`. `undefined` не передаётся, поэтому работают значения по умолчанию React.
+- `bar = output()` → callback-prop `onBar`, который эмитит свой первый аргумент.
+- `input(…, { alias: 'x-y' })` → prop `x-y` (имя, используемое в шаблонах).
+
+Props обновляются **на месте**: React-компонент перерисовывается, а не монтируется заново. Используйте сигнальные inputs: декораторы `@Input()` приводят к ошибке.
+
+<Canvas of={InputsOutputs.Button} sourceState="shown" />
+
+Опции:
+
+- `outputs`: переименовать output в callback-prop, `{ clicked: 'onClick' }`.
+- `exclude`: inputs и outputs, которые не передаются в React.
+- `props: () => ({...})`: дополнительные props, пересчитываются при изменении прочитанных сигналов; применяются последними. Нужны для вычисляемых props, например `children` из input `label`, или чтобы передавать callback только иногда:
+
+<Canvas of={InputsOutputs.Chip} sourceState="shown" />
+
+## Двусторонняя привязка
+
+`model()` — это и input, и output (`valueChange`). Callback-и React часто передают значение другим аргументом (MUI: `onChange(event, value)`), поэтому его отображают: `{ prop: 'onChange', map: (_event, value) => value }`. Аргументы `map` типизируются по prop React. Эмит **устанавливает** модель, так что собственное значение моста обновляется даже без `[( )]`.
+
+<Canvas of={TwoWay.Slider} sourceState="shown" />
+
+## Ad-hoc компоненты
+
+Для разовых случаев `<react-component [component] [props]>` рендерит любой React-компонент без класса-моста. Смена `component` рендерит новый компонент, смена `props` обновляет на месте.
+
+<Canvas of={AdHoc.Chip} sourceState="shown" />
+
+## Refs и императивные API
+
+`injectReactComponent` возвращает `{ props, ref }`. `ref()` — ref React-компонента: DOM-узел или императивный handle; `null` до монтирования.
+
+<Canvas of={Ref.Focus} sourceState="shown" />
+
+## Props из директив
+
+Директивы на хосте моста могут добавлять props через `contributeReactProps(() => props)`, не меняя сам мост. Так подключаются интеграции (формы, роутинг). Порядок слияния, последний побеждает: отображённые inputs и outputs → добавленные props (в порядке создания директив) → опция `props` моста.
+
+<Canvas of={Directives.Loading} sourceState="shown" />
+
+## Заметки
+
+- **Вёрстка.** Вывод React помещается внутрь элемента-хоста. Задайте хостам `display: contents` (как в примерах), чтобы они не влияли на вёрстку.
+- **Жизненный цикл.** React-компонент монтируется после первого рендера моста (только в браузере) и размонтируется при уничтожении моста. На сервере мост рендерит пустой хост.
+- **Ошибки.** Ошибка рендера уходит в `ErrorHandler` Angular и убирает только вывод этого моста, пока мост не будет создан заново.
+
+</Ru>

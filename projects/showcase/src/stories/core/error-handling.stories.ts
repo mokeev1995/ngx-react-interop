@@ -14,10 +14,11 @@ import { muiProviders } from '../../examples/theme-settings';
 import { UnstableCard } from '../../examples/unstable-card';
 import unstableCardSource from '../../examples/unstable-card.tsx?raw';
 import { updateArgs } from '../../testing/update-args';
+import { t } from '../../i18n/t';
 import { sourceCode } from '../source';
 
 const template = `<react-component [component]="UnstableCard" [props]="{ fail: fail }" />
-<mui-button label="Unaffected neighbour" variant="contained" />
+<mui-button [label]="t('errors.neighbour')" variant="contained" />
 <app-error-log />`;
 
 interface Args {
@@ -45,7 +46,7 @@ export default meta;
 export const RenderError: StoryObj<Args> = {
   args: { fail: false },
   argTypes: { fail: { control: 'boolean' } },
-  render: (args) => ({ props: { ...args, UnstableCard }, template }),
+  render: (args) => ({ props: { ...args, UnstableCard, t }, template }),
   parameters: sourceCode({
     'unstable-card.tsx': unstableCardSource,
     'error-log.ts': errorLogSource,

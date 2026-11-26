@@ -1,6 +1,10 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
+import { En, Ru } from '../../i18n/docs';
+
 <Meta title="Guides/Core concepts" />
+
+<En>
 
 # Core concepts
 
@@ -29,3 +33,37 @@ The app is zoneless. React callbacks that write to an `output()` or `model()` fl
 Bridge hosts use `display: contents`, so they do not affect layout. Shadow DOM encapsulation is not supported (Emotion injects styles into `document.head`).
 
 Decisions behind this are recorded in the ADRs (`docs/adr`).
+
+</En>
+
+<Ru>
+
+# Основные идеи
+
+## Один корень React, много порталов
+
+Библиотека создаёт **один** корень React (лениво, только в браузере). Каждый мост добавляет в него портал, который рендерится в элемент-хост моста. Поэтому:
+
+- корневые провайдеры объявляются один раз и действуют на все мосты;
+- события и контекст React работают как в обычном React-приложении;
+- мост, вложенный в контент другого моста, рендерится внутри поддерева React родителя и видит его контекст (MUI `List` → `ListItem`).
+
+## Scope
+
+_Scope_ — это место в дереве React, к которому подключаются мосты, со своими провайдерами. Корень — scope по умолчанию. `<react-scope [providers]>` добавляет scope для элементов внутри, а `provideReactScope()` — для маршрута. Мост выбирает ближайший scope по позиции в DOM, затем scope маршрута, затем корень.
+
+## Props
+
+Props моста — это один сигнал: отображённые inputs и outputs, затем props, добавленные директивами на том же элементе (формы, `contributeReactProps`), затем опция `props` самого моста. React читает его тем же `useSignal`, который является публичным API.
+
+## Change detection
+
+Приложение zoneless. Callback-и React, которые пишут в `output()` или `model()`, синхронно запускают проверку Angular (чтобы управляемые поля ввода не теряли быстрый набор); всё остальное — сигналы: состояние, влияющее на шаблоны, должно быть сигналом.
+
+## Элементы-хосты
+
+Хосты мостов имеют `display: contents`, поэтому не влияют на вёрстку. Инкапсуляция Shadow DOM не поддерживается (Emotion добавляет стили в `document.head`).
+
+Решения, на которых это построено, записаны в ADR (`docs/adr`).
+
+</Ru>

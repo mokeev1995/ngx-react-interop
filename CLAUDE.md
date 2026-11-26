@@ -88,6 +88,11 @@ Imports between entry points and from the showcase use the package name (`ngx-re
   - Every story is listed in `src/stories/scenarios.ts`; the test-only story `scenario-matrix.stories.ts` (tag `!dev`) enforces it.
 - `injectReactComponent` reads the component instance from its `ChangeDetectorRef` view context (internal Angular API, ADR 0002); keep that in `injectComponentInstance()` only.
 
+### Localization (ADR 0012)
+
+- Showcase texts are English/Russian. No literal user-visible strings in `projects/showcase/src/examples`: add the key to both languages in `src/i18n/messages.ts`, use `t()` (Angular, expose it as `protected readonly t = t`) or `useT()` (React).
+- Guides are MDX with `<En>` and `<Ru>` bodies (`src/i18n/docs.tsx`). Story tests and `play` functions run in English; Russian variants are `globals: { locale: 'ru' }` stories tagged `!dev`.
+
 ## Don't
 
 - Add `@mui/*` (or any UI kit) to the library's dependencies. MUI is a showcase devDependency only.

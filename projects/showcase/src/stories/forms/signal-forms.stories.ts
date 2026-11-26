@@ -50,3 +50,18 @@ export const Signup: StoryObj = {
     await waitFor(() => expect(model).toHaveTextContent('Alice|true'));
   },
 };
+
+/** The same form in Russian: labels and validation messages follow the toolbar's language. */
+export const SignupRussian: StoryObj = {
+  ...Signup,
+  globals: { locale: 'ru' },
+  tags: ['!dev'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const name = await canvas.findByLabelText(/^Имя/);
+    await userEvent.type(name, 'Ал');
+    await userEvent.tab();
+    await waitFor(() => expect(canvas.getByText('Не менее 3 символов')).toBeVisible());
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Я согласен' }));
+  },
+};

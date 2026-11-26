@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { ReactComponentHost } from 'ngx-react-interop';
 import { NotificationSnackbar } from './notification-snackbar';
+import { t } from '../i18n/t';
 
 /** How long notifications stay visible; optional, React falls back to a default. */
 export const NOTIFICATION_DURATION = new InjectionToken<number>('NOTIFICATION_DURATION');
@@ -16,7 +17,7 @@ export const NOTIFICATION_DURATION = new InjectionToken<number>('NOTIFICATION_DU
 /** The application name shown in notifications. */
 export const APP_TITLE = new InjectionToken<string>('APP_TITLE', {
   providedIn: 'root',
-  factory: () => 'Showcase',
+  factory: () => t('notifier.title'),
 });
 
 /** An Angular service that React reads with `useInject` + `useSignal`. */
@@ -42,13 +43,16 @@ export class Notifier {
   imports: [ReactComponentHost],
   providers: [Notifier, { provide: NOTIFICATION_DURATION, useValue: 10_000 }],
   template: `
-    <button type="button" (click)="notifier.show(message())">Notify from Angular</button>
+    <button type="button" (click)="notifier.show(message() ?? t('notifier.message'))">
+      {{ t('notifier.notify') }}
+    </button>
     <react-component [component]="NotificationSnackbar" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotifierDemo {
-  readonly message = input('Saved');
+  protected readonly t = t;
+  readonly message = input<string>();
   protected readonly notifier = inject(Notifier);
   protected readonly NotificationSnackbar = NotificationSnackbar;
 }

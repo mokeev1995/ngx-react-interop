@@ -11,9 +11,10 @@ import busySource from '../../bridges/mui/busy.ts?raw';
 import { MuiButton } from '../../bridges/mui/button';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
+import { t } from '../../i18n/t';
 import { sourceCode } from '../source';
 
-const template = `<mui-button label="Upload" variant="contained" [muiBusy]="busy" />`;
+const template = `<mui-button [label]="t('busy.label')" variant="contained" [muiBusy]="busy" />`;
 
 interface Args {
   busy: boolean;
@@ -32,7 +33,7 @@ export default meta;
 export const Loading: StoryObj<Args> = {
   args: { busy: false },
   argTypes: { busy: { control: 'boolean' } },
-  render: (args) => ({ props: args, template }),
+  render: (args) => ({ props: { ...args, t }, template }),
   parameters: sourceCode({ 'mui-busy.ts': busySource, 'usage.html': template }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);

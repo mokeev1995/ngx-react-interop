@@ -8,9 +8,11 @@ import ListItemText from '@mui/material/ListItemText';
 import Skeleton from '@mui/material/Skeleton';
 import type { Resource } from '@angular/core';
 import { useResource } from 'ngx-react-interop/react';
+import { useT } from '../i18n/use-t';
 
 /** Loading, error and data states of an Angular resource in MUI. */
 export function UserList({ users }: { users: Resource<readonly string[] | undefined> }) {
+  const t = useT();
   const state = useResource(users);
   return (
     <Card variant="outlined" sx={{ maxWidth: 360 }} aria-busy={state.isLoading}>
@@ -29,7 +31,7 @@ export function UserList({ users }: { users: Resource<readonly string[] | undefi
       )}
       <CardActions>
         <Button onClick={() => state.reload()} disabled={state.isLoading}>
-          Reload
+          {t('users.reload')}
         </Button>
       </CardActions>
     </Card>

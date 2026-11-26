@@ -5,16 +5,18 @@ import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import { AngularRouter } from 'ngx-react-interop/react-router';
 import { Link, Route, Routes, useLocation } from 'react-router';
+import { useT } from '../i18n/use-t';
 
 function Menu() {
+  const t = useT();
   const { pathname } = useLocation();
   const items = [
-    { label: 'All', to: '/' },
-    { label: 'Phones', to: '/phones' },
-    { label: 'Laptops', to: '/laptops' },
+    { label: t('catalog.all'), to: '/' },
+    { label: t('catalog.phones'), to: '/phones' },
+    { label: t('catalog.laptops'), to: '/laptops' },
   ];
   return (
-    <List aria-label="Catalog menu" sx={{ minWidth: 160 }}>
+    <List aria-label={t('catalog.menu')} sx={{ minWidth: 160 }}>
       {items.map((item) => (
         <ListItemButton key={item.to} component={Link} to={item.to} selected={pathname === item.to}>
           <ListItemText primary={item.label} />
@@ -29,15 +31,16 @@ function Menu() {
  * route's URL, so React paths are relative to it.
  */
 export function CatalogApp() {
+  const t = useT();
   return (
     <AngularRouter basename="/catalog">
       <Box sx={{ display: 'flex', gap: 2 }}>
         <Menu />
         <Routes>
-          <Route index element={<Typography>All products</Typography>} />
-          <Route path="phones" element={<Typography>Phones catalog</Typography>} />
-          <Route path="laptops" element={<Typography>Laptops catalog</Typography>} />
-          <Route path="*" element={<Typography>Not found</Typography>} />
+          <Route index element={<Typography>{t('catalog.allProducts')}</Typography>} />
+          <Route path="phones" element={<Typography>{t('catalog.phonesPage')}</Typography>} />
+          <Route path="laptops" element={<Typography>{t('catalog.laptopsPage')}</Typography>} />
+          <Route path="*" element={<Typography>{t('catalog.notFound')}</Typography>} />
         </Routes>
       </Box>
     </AngularRouter>

@@ -5,9 +5,11 @@ import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import type { WritableSignal } from '@angular/core';
 import { useWritableSignal } from 'ngx-react-interop/react';
+import { useT } from '../i18n/use-t';
 
 /** Reads and writes an Angular signal like React state. */
 export function CounterCard({ count }: { count: WritableSignal<number> }) {
+  const t = useT();
   const [value, setValue] = useWritableSignal(count);
   return (
     <Card variant="outlined" sx={{ maxWidth: 280 }}>
@@ -17,7 +19,7 @@ export function CounterCard({ count }: { count: WritableSignal<number> }) {
         </Typography>
       </CardContent>
       <CardActions>
-        <Button onClick={() => setValue((current) => current + 1)}>React +1</Button>
+        <Button onClick={() => setValue((current) => current + 1)}>{t('counter.reactPlus')}</Button>
       </CardActions>
     </Card>
   );

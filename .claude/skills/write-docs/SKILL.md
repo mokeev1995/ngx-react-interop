@@ -20,6 +20,10 @@ Every supported scenario has at least one **working MUI story** with its code sh
 - Put example code in real files (`src/bridges/mui/*`, `src/examples/*`) so code panels can import it with `?raw`. Use `sourceCode({ 'file.ts': source, 'usage.html': template })` from `src/stories/source.ts`.
 - MUI animates colors: wrap computed-style assertions in `waitFor`. A MUI component may change its root element when props change (e.g. `Chip` without `onDelete`); assert in-place updates only where React keeps the node.
 
+## Localization
+
+Showcase texts are English and Russian (ADR 0012): add every user-visible string of an example to both languages in `src/i18n/messages.ts` and use `t()` / `useT()`. Guides need an `<En>` and a `<Ru>` body.
+
 ## MDX guides
 
 `src/stories/guides/*.mdx`. Explain the why, then the how. No Markdown tables: Storybook MDX has no GFM, they render as raw text (use lists). Embed stories with `<Canvas of={Stories.X} sourceState="shown" />`. Link API names to TSDoc.
