@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Documentation: Getting started, Core concepts, Recipes, Troubleshooting and Compatibility/SSR guides; TypeDoc API reference (`npm run docs:api`).
 - `ngx-react-interop/testing`: `provideReactInteropTesting()` (act environment and StrictMode) and `flushReact()` for testing bridge components.
 - Routing (Angular Router owns the URL, ADR 0006/0010): `ngx-react-interop/router` (`AngularLocationSource`, `useAngularLocation`, `useAngularNavigate`, `useRouteParams`, `useQueryParams`, `useRouteData`, `AngularLink`), `ngx-react-interop/react-router` (`AngularRouter`, `withReactRouter`) and `ngx-react-interop/tanstack-router` (`createAngularHistory`). Navigation from React runs Angular guards and resolvers; cancelled navigation never reaches React.
 - `ngx-react-interop/forms`: `ReactValueAccessor` makes a bridged React field a `ControlValueAccessor` (`formControl`, `formControlName`, `ngModel`); `formErrorProps()` shows Signal Forms errors as `error`/`helperText`. Bridges that implement `FormValueControl` / `FormCheckboxControl` work with `[formField]`. React callbacks now flush Angular synchronously, so controlled inputs keep fast keystrokes.

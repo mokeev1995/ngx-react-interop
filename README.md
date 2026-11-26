@@ -2,8 +2,8 @@
 
 > Use React components — for example [`@mui/material`](https://mui.com/material-ui/) — in **zoneless, signal-based Angular** applications.
 
-> [!WARNING]
-> **Work in progress (pre-release).** The APIs below show the planned design and are being built test-first, phase by phase. See [`docs/plan.md`](docs/plan.md) for the roadmap.
+> [!NOTE]
+> **Pre-release.** The API is complete for 1.0 but not published yet. See [`docs/plan.md`](docs/plan.md) for the roadmap and [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Why
 
@@ -16,7 +16,7 @@ Wrapping React components in Angular is easy once. It gets hard at scale:
 
 `ngx-react-interop` renders every bridged component as a **portal into one shared React tree**. You declare React contexts **once**, at the top, the way you would in a React app.
 
-## Features (planned for 1.0)
+## Features
 
 | Area             | What you get                                                                                                      |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ Wrapping React components in Angular is easy once. It gets hard at scale:
 | `react-router`           | ≥ 7, optional (`/react-router`)                |
 | `@tanstack/react-router` | ≥ 1, optional (`/tanstack-router`)             |
 
-## Quick start (planned API)
+## Quick start
 
 ```bash
 npm install ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled
@@ -97,7 +97,7 @@ export class MuiButton {
 
 ## Documentation
 
-Guides and live MUI examples for every scenario live in Storybook (`npm run storybook`). Architecture decisions are recorded in [`docs/adr`](docs/adr).
+Guides (getting started, core concepts, contexts, content, forms, routing, testing, recipes, troubleshooting) and live MUI examples for every scenario are in Storybook (`npm run storybook`; the story code panels show the real source). The API reference is generated from TSDoc (`npm run docs:api`). Architecture decisions are recorded in [`docs/adr`](docs/adr).
 
 ## Contributing
 

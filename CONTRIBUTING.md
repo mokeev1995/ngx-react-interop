@@ -17,7 +17,8 @@ Node ≥ 22.12 is required (CI uses Node 24).
 2. **Document as you go.** Add TSDoc to every public symbol. Add a Storybook story with an MUI example, a `play` test and an args-reactivity check, plus an MDX guide section.
 3. **Record notable changes** in `CHANGELOG.md` under _Unreleased_.
 4. **Record architectural decisions** as a new file in `docs/adr/`.
-5. Run **`npm run verify`** before opening a pull request.
+5. Guides are MDX files in `projects/showcase/src/stories/guides`; the API reference is generated from TSDoc (`npm run docs:api`).
+6. Run **`npm run verify`** before opening a pull request.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
 
