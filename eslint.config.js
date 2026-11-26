@@ -49,6 +49,10 @@ module.exports = defineConfig([
       '@angular-eslint/no-input-rename': 'off',
       // Angular classes (components, directives) are legitimately empty when everything lives in metadata.
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
     },
   },
   {

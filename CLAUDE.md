@@ -63,7 +63,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 
 ### React
 
-- Function components and hooks only. Follow the Rules of Hooks (`eslint-plugin-react-hooks`).
+- Function components and hooks only. Follow the Rules of Hooks (`eslint-plugin-react-hooks`). The one exception is error boundaries (`EntryErrorBoundary`), which React only supports as class components.
 - Effects must be StrictMode-safe: subscribe and clean up symmetrically; never assume a single mount.
 - External state goes through `useSyncExternalStore`.
 
@@ -74,7 +74,9 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 
 ## Testing notes
 
-- `IS_REACT_ACT_ENVIRONMENT` is set in `projects/ngx-react-interop/test/setup.ts`. Wrap React-visible updates in `act()` (`await act(async () => fixture.whenStable())`).
+- `IS_REACT_ACT_ENVIRONMENT` is set in `projects/ngx-react-interop/test/setup.ts`.
+- To flush Angular effects/CD and React renders together, use `await flush()` from `projects/ngx-react-interop/test/act.ts` (it calls `TestBed.tick()` inside `act()`).
+- Signal → React subscriptions go through `subscribeToSignal` (internal) / `useSignalValue`. They compare against the value at subscription time, because React subscribes after commit and a change can land before Angular's first effect run.
 - `.spec.tsx` is supported for React-side tests (`@testing-library/react`).
 - Storybook (see ADR 0005):
   - Stories render through an explicit `render` template and are not driven by `component` args. With `component` set, Storybook overwrites signal `output()` fields with arg spies.
