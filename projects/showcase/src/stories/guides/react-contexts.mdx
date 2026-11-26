@@ -1,0 +1,45 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as RootProviders from '../contexts/root-providers.stories';
+import * as Strict from '../contexts/strict-mode.stories';
+import * as Errors from '../core/error-handling.stories';
+
+<Meta title="Guides/React contexts" />
+
+# React contexts
+
+In a React app, providers (`ThemeProvider`, `QueryClientProvider`, …) wrap the app once. `ngx-react-interop` keeps it that way: all bridges render into **one shared React tree**, so you declare providers once, in the application config.
+
+```ts
+// app.config.ts
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideReactInterop(
+      withReactProviders(
+        reactProvider(QueryClientProvider, { client: queryClient }),
+        reactProvider(ThemeProvider, () => ({ theme: inject(AppTheme).muiTheme() })),
+        reactProvider(CssBaseline),
+      ),
+    ),
+  ],
+};
+```
+
+- Providers nest in declaration order: the first one wraps the others.
+- Props are static, or a factory. The factory runs in an injection context (it may call `inject()`) and re-runs when the signals it reads change. Bridges keep their state.
+- `provideReactInterop()` is optional: without it bridges work with no providers.
+
+<Canvas of={RootProviders.Theme} sourceState="shown" />
+
+## StrictMode
+
+`withStrictMode()` wraps the shared tree in React's `<StrictMode>`. Bridges are StrictMode-safe.
+
+<Canvas of={Strict.Enabled} sourceState="shown" />
+
+## Errors
+
+React errors (render errors, and errors React reports as uncaught or recoverable) go to Angular's `ErrorHandler`. Each bridge has its own error boundary, so one failing component does not take down the others.
+
+<Canvas of={Errors.RenderError} sourceState="shown" />
+
+The shared React root is created lazily, in the browser only, in a `display: contents` container appended to `<body>`. It is unmounted when the application is destroyed.

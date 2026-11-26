@@ -22,8 +22,14 @@ Angular 22.3, React 19.3, TypeScript 6.0, Vitest 5.1, Storybook 10.6 (`@storyboo
      - otherwise it re-renders via `globalThis.globalProjectAnnotations.renderToCanvas` with `forceRemount: false`. A direct import of the renderer gives a second module instance and causes a remount.
 
      Verified: the same DOM node is kept in both modes.
-4. `@storybook/test-runner` was rejected: its support has officially ended.
-5. **Release tooling.** Changesets was not adopted: it expects workspace packages and has an interactive init, while we publish a single package (YAGNI). Releases use a hand-kept `CHANGELOG.md` plus `npm version` (see the `release` skill).
+4. **Phase 2 additions.**
+   - **Dependency pre-bundling.** Vite does not discover MUI deep imports (`@mui/material/Button`) ahead of time; finding them on first use reloads the page or the test run, and `play` functions run twice (the second time with args the first run put in the URL). **Fix:** `optimizeDepsInclude` in `.storybook/main.ts`, collected from the `@mui/*` imports in `src`, used by both Storybook and Vitest.
+   - **Waiting for args updates.** In the real preview `UPDATE_STORY_ARGS` round-trips through the manager. `updateArgs()` resolves on `STORY_ARGS_UPDATED`, which the preview emits after the re-render.
+   - **Controls.** Without `component` in meta, Storybook shows no control for an arg without `argTypes`. Every arg declares a control; the scenario matrix story checks it.
+   - **Scenario matrix check** is a test-only story (tag `!dev`): the Storybook Vitest plugin overrides `test.include`, so a plain test file could not compile story modules.
+   - **MDX** has no GFM tables.
+5. `@storybook/test-runner` was rejected: its support has officially ended.
+6. **Release tooling.** Changesets was not adopted: it expects workspace packages and has an interactive init, while we publish a single package (YAGNI). Releases use a hand-kept `CHANGELOG.md` plus `npm version` (see the `release` skill).
 
 ## Consequences
 

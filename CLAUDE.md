@@ -82,6 +82,8 @@ Imports between entry points and from the showcase use the package name (`ngx-re
   - Stories render through an explicit `render` template and are not driven by `component` args. With `component` set, Storybook overwrites signal `output()` fields with arg spies.
   - Change args in `play` only through `updateArgs(ctx, {...})` from `src/testing/update-args.ts`. It works both in the real preview and under `addon-vitest`.
   - `.storybook/main.ts` must keep the absolute `tsconfig` path. Otherwise signal inputs and outputs are silently not bound.
+  - Every story is listed in `src/stories/scenarios.ts`; the test-only story `scenario-matrix.stories.ts` (tag `!dev`) enforces it.
+- `injectReactComponent` reads the component instance from its `ChangeDetectorRef` view context (internal Angular API, ADR 0002); keep that in `injectComponentInstance()` only.
 
 ## Don't
 

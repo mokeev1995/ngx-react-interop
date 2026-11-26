@@ -1,0 +1,56 @@
+/**
+ * The scenario matrix: every supported library scenario and the MUI stories that demonstrate it.
+ * `scenarios.test.ts` fails when a scenario has no working story, a story is not listed here, or a
+ * public library export is not covered by any scenario.
+ */
+export interface Scenario {
+  /** What a user wants to do. */
+  readonly name: string;
+  /** Public library exports the scenario demonstrates. */
+  readonly api: readonly string[];
+  /** Story ids (`<title>--<story>`, as in the Storybook URL). */
+  readonly stories: readonly string[];
+}
+
+export const scenarios: readonly Scenario[] = [
+  {
+    name: 'Inputs → props, outputs → callbacks',
+    api: ['injectReactComponent'],
+    stories: ['bridges-inputs-and-outputs--button', 'bridges-inputs-and-outputs--chip'],
+  },
+  {
+    name: 'Two-way binding with model()',
+    api: ['injectReactComponent'],
+    stories: ['bridges-two-way-binding-model--slider'],
+  },
+  {
+    name: 'Ad-hoc <react-component>',
+    api: ['ReactComponentHost'],
+    stories: ['bridges-ad-hoc-react-component--chip'],
+  },
+  {
+    name: 'React ref / imperative API',
+    api: ['injectReactComponent'],
+    stories: ['bridges-ref--focus'],
+  },
+  {
+    name: 'Props from directives',
+    api: ['contributeReactProps'],
+    stories: ['bridges-props-from-directives--loading'],
+  },
+  {
+    name: 'Root React contexts, reactive provider props',
+    api: ['provideReactInterop', 'withReactProviders', 'reactProvider'],
+    stories: ['contexts-root-providers--theme'],
+  },
+  {
+    name: 'StrictMode',
+    api: ['withStrictMode'],
+    stories: ['contexts-strict-mode--enabled'],
+  },
+  {
+    name: 'React errors → Angular ErrorHandler',
+    api: ['provideReactInterop'],
+    stories: ['core-error-handling--render-error'],
+  },
+];

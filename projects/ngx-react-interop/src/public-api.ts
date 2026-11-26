@@ -14,3 +14,12 @@ export {
   type ReactProviderProps,
   type ReactProviderPropsInput,
 } from './lib/root/react-provider';
+export {
+  injectReactComponent,
+  type InjectReactComponentOptions,
+  type ReactBridgeRef,
+  type ReactCallbackProp,
+  type ReactOutputMapping,
+} from './lib/bridge/inject-react-component';
+export { contributeReactProps } from './lib/bridge/contribute-react-props';
+export { ReactComponentHost } from './lib/bridge/react-component-host';

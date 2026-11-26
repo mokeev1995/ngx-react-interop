@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- `injectReactComponent(Component, options)`: Angular bridge components for React components. Signal inputs and `model()`s become props, outputs become `on<Output>` callbacks (renaming and argument mapping via `outputs`), `exclude` and a reactive `props` option; returns the props and the React ref as signals.
+- `contributeReactProps()`: directives on a bridge host add props without changing the bridge.
+- `<react-component [component] [props]>` (`ReactComponentHost`): render any React component without a bridge class.
+- Storybook: MUI examples for bridges, root providers, StrictMode and error handling, with guides and a scenario matrix check.
 - `provideReactInterop()` with `withReactProviders()` and `withStrictMode()`: configure the single shared React tree once, at the application level.
 - `reactProvider(Component, props | () => props)`: declare React providers; factory props run in an injection context and react to signals.
 - Shared React root (internal): created lazily in the browser only, isolates render errors per bridge and reports React errors to Angular `ErrorHandler`, unmounted with the injector.

@@ -4,6 +4,7 @@ import { storybookAngularVitest } from '@storybook/angular-vite/vitest';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+import { optimizeDepsInclude } from './.storybook/main';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -20,6 +21,7 @@ export default defineConfig({
           }),
           storybookTest({ configDir: path.join(dirname, '.storybook') }),
         ],
+        optimizeDeps: { include: optimizeDepsInclude },
         test: {
           name: 'storybook',
           browser: {

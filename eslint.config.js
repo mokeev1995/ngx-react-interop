@@ -91,6 +91,9 @@ module.exports = defineConfig([
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',
       '@angular-eslint/prefer-on-push-component-change-detection': 'off',
+      // Test-only components and directives use a neutral `test-` prefix.
+      '@angular-eslint/component-selector': 'off',
+      '@angular-eslint/directive-selector': 'off',
     },
   },
   {

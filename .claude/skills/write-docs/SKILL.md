@@ -11,16 +11,18 @@ Every supported scenario has at least one **working MUI story** with its code sh
 
 - File: `projects/showcase/src/stories/<area>/<scenario>.stories.ts`. Title: `<Area>/<Scenario>`.
 - Do **not** set `component` in meta. Import bridges via `moduleMetadata({ imports: [...] })` and render through an explicit template. Bind outputs to `onX` args (`(clicked)="onClicked($event)"`, args `onClicked: fn()`).
-- Expose meaningful `args` + `argTypes` (Controls) for every input the scenario can change.
+- Expose meaningful `args` and declare `argTypes` with a `control` for **every** arg: without `component` in meta, Storybook shows no control for args lacking `argTypes`.
 - `play` must:
   1. assert the scenario works (`canvas`, `userEvent`, `expect` from `storybook/test`);
   2. if the story has args, call `await updateArgs(ctx, {...})` (`src/testing/update-args.ts`) and assert the MUI DOM updated **in place**. Keep the element reference from before and `expect(after).toBe(before)`.
 - Show real code. Set `parameters.docs.source.code` from the real files (`?raw` imports of the bridge and usage), never pasted text.
-- Register the scenario in `src/stories/scenarios.ts` (scenario → story id). A test fails for scenarios without stories. (The matrix and its test arrive with the first feature in Phase 1.)
+- Register the scenario in `src/stories/scenarios.ts` (scenario → story ids and the public exports it demonstrates). The test-only story `src/stories/scenario-matrix.stories.ts` fails for scenarios without stories, stories outside the matrix, and public exports no scenario covers.
+- Put example code in real files (`src/bridges/mui/*`, `src/examples/*`) so code panels can import it with `?raw`. Use `sourceCode({ 'file.ts': source, 'usage.html': template })` from `src/stories/source.ts`.
+- MUI animates colors: wrap computed-style assertions in `waitFor`. A MUI component may change its root element when props change (e.g. `Chip` without `onDelete`); assert in-place updates only where React keeps the node.
 
 ## MDX guides
 
-`src/stories/guides/*.mdx`. Explain the why, then the how. Embed stories with `<Canvas of={Stories.X} sourceState="shown" />`. Link API names to TSDoc.
+`src/stories/guides/*.mdx`. Explain the why, then the how. No Markdown tables: Storybook MDX has no GFM, they render as raw text (use lists). Embed stories with `<Canvas of={Stories.X} sourceState="shown" />`. Link API names to TSDoc.
 
 ## TSDoc
 
