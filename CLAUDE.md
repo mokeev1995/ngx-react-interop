@@ -1,0 +1,88 @@
+# CLAUDE.md
+
+Guidance for Claude Code (and humans) working in this repository.
+
+## Project
+
+`ngx-react-interop` is an npm library that lets **zoneless, signal-based Angular (≥ 22)** apps use **React (≥ 19)** components, with `@mui/material` as the reference ecosystem. The roadmap and architecture are in [`docs/plan.md`](docs/plan.md). Decisions are recorded in [`docs/adr/`](docs/adr). Read the relevant ADR before changing architecture, and add a new ADR when you make an architectural decision.
+
+## Layout
+
+```
+projects/ngx-react-interop/      library (built by @angular/build:library; entry points = package.json "exports")
+  src/                           core: provideReactInterop, scopes, injectReactComponent, slots
+  react/ forms/ router/          secondary entry points (each: src/public-api.ts)
+  react-router/ tanstack-router/ testing/
+  test/                          test setup + package-level tests
+projects/showcase/               Angular app hosting Storybook; MUI example bridges + stories
+  .storybook/                    Storybook 10 (@storybook/angular-vite)
+  src/stories/                   *.stories.ts + *.mdx (docs site)
+  src/testing/update-args.ts     updateArgs() for play functions
+docs/                            plan.md, adr/
+.claude/skills/                  project skills (tdd, create-bridge, add-react-hook, write-docs, verify, release)
+```
+
+Imports between entry points and from the showcase use the package name (`ngx-react-interop/react`). Root `tsconfig.json` `paths` map these names to the sources.
+
+## Commands
+
+| Task                                  | Command                                                                    |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| Library unit tests (Vitest, jsdom)    | `npm run test:watch` · single run: `npm test`                              |
+| One test file                         | `npx ng test ngx-react-interop --watch=false --include='**/scope.spec.ts'` |
+| Coverage (≥ 90% gate)                 | `npm run test:coverage`                                                    |
+| Story tests (render + play, Chromium) | `npm run test:stories`                                                     |
+| Storybook dev                         | `npm run storybook` (port 6006)                                            |
+| Showcase app                          | `npm start` (port 4200)                                                    |
+| Lint / format / types                 | `npm run lint` · `npm run format` · `npm run typecheck`                    |
+| Build library + package checks        | `npm run build && npm run check:package`                                   |
+| **All gates**                         | `npm run verify`                                                           |
+
+## Non-negotiable rules
+
+### Process
+
+- **TDD.** Write a failing test first, make it pass with the simplest code, then refactor. No production code without a test that needed it. Use the `tdd` skill.
+- **Definition of done** for a feature: tests green; TSDoc on every public symbol; a working MUI story with code shown, a `play` test and an args-reactivity check; the scenario registered in the showcase scenario matrix; an MDX guide section; a `CHANGELOG.md` entry under _Unreleased_.
+- Run `npm run verify` before declaring work complete.
+
+### Principles applied here
+
+- **SRP:** portal registry, root renderer, scope, bridge and props aggregation are separate units.
+- **OCP:** extend props through the props aggregator (forms, routing), never by editing a bridge.
+- **DIP:** React-side code depends on small interfaces (`PortalStore`, `Injector`), not on concrete Angular services.
+- **KISS / YAGNI:** small public API. No MUI wrappers inside the package. No speculative features, with one exception: the SSR-safety rules below.
+- **DRY:** share primitives (`subscribeToSignal`, `useAngularView`, `composeProviders`). Story code panels come from the real source files, never copied text.
+
+### Angular
+
+- Signal APIs only: `input()`, `output()`, `model()`, `viewChild()`, `contentChildren()`, `inject()`, `host: {}`. ESLint bans `@Input/@Output/@ViewChild/@HostBinding/@HostListener/NgZone`.
+- Zoneless: never rely on zone.js; state that drives templates must be signals.
+- Standalone, `ChangeDetectionStrategy.OnPush`, `@if/@for` control flow. File names have no type suffix (`react-scope.ts` → `ReactScope`).
+- Selector prefixes: library `react-`/`nri-`; showcase `app-`, MUI bridges `mui-`.
+
+### React
+
+- Function components and hooks only. Follow the Rules of Hooks (`eslint-plugin-react-hooks`).
+- Effects must be StrictMode-safe: subscribe and clean up symmetrically; never assume a single mount.
+- External state goes through `useSyncExternalStore`.
+
+### SSR-safety (SSR is not implemented, but must stay possible)
+
+- No `window` or `document` access at module top level. Get the DOM through `inject(DOCUMENT)`.
+- Create the React root only in the browser. On the server a bridge renders an empty host without throwing.
+
+## Testing notes
+
+- `IS_REACT_ACT_ENVIRONMENT` is set in `projects/ngx-react-interop/test/setup.ts`. Wrap React-visible updates in `act()` (`await act(async () => fixture.whenStable())`).
+- `.spec.tsx` is supported for React-side tests (`@testing-library/react`).
+- Storybook (see ADR 0005):
+  - Stories render through an explicit `render` template and are not driven by `component` args. With `component` set, Storybook overwrites signal `output()` fields with arg spies.
+  - Change args in `play` only through `updateArgs(ctx, {...})` from `src/testing/update-args.ts`. It works both in the real preview and under `addon-vitest`.
+  - `.storybook/main.ts` must keep the absolute `tsconfig` path. Otherwise signal inputs and outputs are silently not bound.
+
+## Don't
+
+- Add `@mui/*` (or any UI kit) to the library's dependencies. MUI is a showcase devDependency only.
+- Publish public API without TSDoc and a story.
+- Commit, push or publish unless asked.

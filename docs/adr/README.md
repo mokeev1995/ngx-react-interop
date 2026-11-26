@@ -1,0 +1,13 @@
+# Architecture Decision Records
+
+Short records of decisions that shape the library. Template: **Status · Context · Decision · Consequences**.
+Add a new numbered file for every architectural decision. Supersede old records instead of rewriting them.
+
+| #                                        | Title                                  | Status   |
+| ---------------------------------------- | -------------------------------------- | -------- |
+| [0001](0001-single-root-portals.md)      | One React root, bridges as portals     | Accepted |
+| [0002](0002-bridge-api.md)               | `injectReactComponent` bridge API      | Accepted |
+| [0003](0003-props-aggregation.md)        | Props aggregation for extensibility    | Accepted |
+| [0004](0004-ssr.md)                      | SSR deferred, code kept SSR-safe       | Accepted |
+| [0005](0005-toolchain.md)                | Toolchain (Phase 0 spike results)      | Accepted |
+| [0006](0006-routing-single-url-owner.md) | Angular Router as the single URL owner | Accepted |

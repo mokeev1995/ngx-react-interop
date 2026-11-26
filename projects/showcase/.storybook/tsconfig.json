@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler"
+  },
+  "exclude": ["../src/**/*.spec.ts", "../src/**/*.spec.tsx"],
+  "include": ["../src/**/*.ts", "../src/**/*.tsx", "./*.ts"],
+  "files": ["./typings.d.ts"]
+}

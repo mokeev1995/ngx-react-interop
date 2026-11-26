@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (latest versions)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+
+  compat:
+    name: Unit tests · Angular ${{ matrix.angular }} · React ${{ matrix.react }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: ['22', 'latest']
+        react: ['19', 'latest']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install version matrix
+        run: |
+          npm i --no-save \
+            @angular/core@${{ matrix.angular }} @angular/common@${{ matrix.angular }} \
+            @angular/compiler@${{ matrix.angular }} @angular/compiler-cli@${{ matrix.angular }} \
+            @angular/forms@${{ matrix.angular }} @angular/router@${{ matrix.angular }} \
+            @angular/platform-browser@${{ matrix.angular }} @angular/build@${{ matrix.angular }} \
+            react@${{ matrix.react }} react-dom@${{ matrix.react }}
+      - run: npm test
+      - run: npm run build

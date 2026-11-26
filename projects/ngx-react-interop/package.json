@@ -1,0 +1,50 @@
+{
+  "name": "ngx-react-interop",
+  "version": "0.0.1",
+  "description": "Use React components (e.g. MUI) in zoneless, signal-based Angular apps: shared React contexts, DI/signals/RxJS hooks, forms and routing bridges.",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "react",
+    "interop",
+    "signals",
+    "zoneless",
+    "mui",
+    "bridge"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=22.0.0",
+    "@angular/core": ">=22.0.0",
+    "@angular/forms": ">=22.0.0",
+    "@angular/router": ">=22.0.0",
+    "@tanstack/react-router": ">=1.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-router": ">=7.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/forms": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    },
+    "@tanstack/react-router": {
+      "optional": true
+    },
+    "react-router": {
+      "optional": true
+    }
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./react": "./react/src/public-api.ts",
+    "./forms": "./forms/src/public-api.ts",
+    "./router": "./router/src/public-api.ts",
+    "./react-router": "./react-router/src/public-api.ts",
+    "./tanstack-router": "./tanstack-router/src/public-api.ts",
+    "./testing": "./testing/src/public-api.ts"
+  }
+}

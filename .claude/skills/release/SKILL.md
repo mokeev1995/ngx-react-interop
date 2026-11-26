@@ -1,0 +1,23 @@
+---
+name: release
+description: Prepare a release of the ngx-react-interop npm package (version bump, changelog, package smoke test). Use only when the user asks to release or publish.
+---
+
+# Release
+
+Publishing is outward-facing: confirm with the user before `npm publish` or pushing tags.
+
+1. `npm run verify` must be green.
+2. Choose the version (SemVer; pre-1.0: breaking → minor). Bump it in `projects/ngx-react-interop`:
+   ```bash
+   npm version <x.y.z> --no-git-tag-version --prefix projects/ngx-react-interop
+   ```
+3. `CHANGELOG.md`: move _Unreleased_ entries under `## [x.y.z] - YYYY-MM-DD`; leave an empty _Unreleased_.
+4. Build and smoke-test the tarball:
+   ```bash
+   npm run build && npm run check:package
+   cd dist/ngx-react-interop && npm pack
+   ```
+   Install the `.tgz` into a fresh `ng new` (Angular 22, zoneless) app with `@mui/material`. Run the README quick start verbatim.
+5. Commit `chore(release): x.y.z`, tag `vx.y.z` (after user confirmation).
+6. Publish from `dist/ngx-react-interop` (`npm publish --provenance --access public`), or let the `release` GitHub workflow do it on the tag.

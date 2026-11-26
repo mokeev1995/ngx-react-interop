@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storybook",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ng", "run", "showcase:storybook", "--no-open", "--quiet"],
+      "port": 6006
+    },
+    {
+      "name": "showcase",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ng", "serve", "showcase"],
+      "port": 4200
+    }
+  ]
+}
