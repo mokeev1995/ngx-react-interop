@@ -59,6 +59,8 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 - Signal APIs only: `input()`, `output()`, `model()`, `viewChild()`, `contentChildren()`, `inject()`, `host: {}`. ESLint bans `@Input/@Output/@ViewChild/@HostBinding/@HostListener/NgZone`.
 - Zoneless: never rely on zone.js; state that drives templates must be signals.
 - Standalone, `ChangeDetectionStrategy.OnPush`, `@if/@for` control flow. File names have no type suffix (`react-scope.ts` → `ReactScope`).
+- Angular components and directives live in `.ts` files only, never `.tsx`: Storybook's Analog compiler drops signal input/output metadata of components in `.tsx`. Use `createElement` in bridges; keep JSX for pure React files.
+- Bridges that accept content or slots use `template: '<ng-content />'` (ADR 0008).
 - Selector prefixes: library `react-`/`nri-`; showcase `app-`, MUI bridges `mui-`.
 
 ### React

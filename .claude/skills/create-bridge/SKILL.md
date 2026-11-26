@@ -24,6 +24,9 @@ Bridges for examples live in `projects/showcase/src/bridges/mui/<name>.ts`. The 
    ```
    - Type inputs from the React props type (`ChipProps['x']`).
    - Name outputs as Angular events (past tense or noun) and map them to `onX` via `outputs`.
-   - Slots: `<ng-template reactSlot="icon">`. Forms: see the `/forms` helpers.
+   - Content and slots need `template: '<ng-content />'`: content becomes `children`, `<ng-template reactSlot="icon">` sets a prop, nested bridges see this component's React context (ADR 0008).
+   - Map callbacks with extra arguments via `outputs: { x: { prop: 'onX', map: (_event, value) => value } }`.
+   - Bridge files are `.ts` (Angular components never in `.tsx`); build React elements with `createElement`.
+   - Forms: see the `/forms` helpers.
 3. **Story + docs:** follow the `write-docs` skill (MUI example, code panel, `play`, args reactivity, scenario matrix).
 4. `npm run verify`.

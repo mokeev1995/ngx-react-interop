@@ -73,4 +73,37 @@ export const scenarios: readonly Scenario[] = [
     api: ['useResource'],
     stories: ['angular-data-in-react-resources--user-list'],
   },
+  {
+    name: 'ng-content → children',
+    api: ['injectReactComponent'],
+    stories: ['content-children-ng-content--button-content'],
+  },
+  {
+    name: 'Named slots and render props',
+    api: ['ReactSlot'],
+    stories: [
+      'content-slots-and-render-props--named-slots',
+      'content-slots-and-render-props--render-prop',
+    ],
+  },
+  {
+    name: 'Angular templates in React render props (AngularTemplate)',
+    api: ['AngularTemplate'],
+    stories: ['content-option-templates--autocomplete'],
+  },
+  {
+    name: 'Nested bridges see the parent React context',
+    api: ['injectReactComponent'],
+    stories: ['content-nested-bridges--list-and-radio-group'],
+  },
+  {
+    name: 'MUI portals (Dialog) with Angular content',
+    api: ['injectReactComponent'],
+    stories: ['content-dialog-portal-to-body--delete-confirmation'],
+  },
+  {
+    name: 'Angular components inside React (AngularComponent)',
+    api: ['AngularComponent'],
+    stories: ['angular-in-react-angularcomponent--price-tag'],
+  },
 ];

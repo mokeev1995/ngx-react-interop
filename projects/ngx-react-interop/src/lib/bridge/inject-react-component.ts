@@ -114,7 +114,9 @@ export function bridgeReactComponent<C extends AnyComponent>(
   const props = computed(() => {
     mapped ??= mapComponent(instance(), options as MappingOptions);
     const merged = { ...mapped(), ...contributed(), ...options.props?.(), ref: setRef };
-    return merged as unknown as Partial<ComponentProps<C>>;
+    // `undefined` means "not set" everywhere: it must not hide content children or React defaults.
+    const defined = Object.entries(merged).filter(([, value]) => value !== undefined);
+    return Object.fromEntries(defined) as Partial<ComponentProps<C>>;
   });
 
   renderReactBridge(component, props);

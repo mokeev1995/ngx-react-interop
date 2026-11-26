@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 
 /** Merges the props that directives contribute to the bridge on one host element (ADR 0003). */
-class ReactPropsAggregator {
+export class ReactPropsAggregator {
   private readonly contributions = signal<readonly Signal<object>[]>([]);
 
   /** All contributions merged in registration order (later ones win). */
@@ -33,6 +33,17 @@ class ReactPropsAggregator {
 @Injectable({ providedIn: 'root' })
 export class ReactPropsAggregators {
   private readonly byElement = new WeakMap<Element, ReactPropsAggregator>();
+  private readonly byScope = new WeakMap<object, ReactPropsAggregator>();
+
+  /** Links a bridge's scope (portal registry) to its aggregator, for slots found by DOM position. */
+  linkScope(scope: object, aggregator: ReactPropsAggregator): void {
+    this.byScope.set(scope, aggregator);
+  }
+
+  /** The aggregator of the bridge that owns `scope`, if `scope` belongs to a bridge. */
+  forScope(scope: object | null): ReactPropsAggregator | undefined {
+    return scope ? this.byScope.get(scope) : undefined;
+  }
 
   /** The aggregator of the current host element; call in an injection context. */
   forHost(): ReactPropsAggregator {

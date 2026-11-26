@@ -2,10 +2,13 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import Button, { type ButtonProps } from '@mui/material/Button';
 import { injectReactComponent } from 'ngx-react-interop';
 
-/** MUI `Button`: inputs become props, `clicked` becomes `onClick`. */
+/**
+ * MUI `Button`: inputs become props, `clicked` becomes `onClick`. Content (or `label`) is the
+ * button text; `<ng-template reactSlot="startIcon">` / `endIcon` add icons.
+ */
 @Component({
   selector: 'mui-button',
-  template: '',
+  template: '<ng-content />',
   host: { style: 'display: contents' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

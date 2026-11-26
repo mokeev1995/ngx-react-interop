@@ -10,9 +10,13 @@ import {
 import { StrictMode, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { composeProviders } from '../internal/compose-providers';
-import { PortalRegistry } from '../internal/portal-registry';
-import { ScopeOutlet, type PortalEntry } from '../internal/scope-outlet';
-import { useSignal, ɵInjectorContext as InjectorContext } from 'ngx-react-interop/react';
+import {
+  useSignal,
+  ɵInjectorContext as InjectorContext,
+  ɵPortalRegistry as PortalRegistry,
+  ɵScopeOutlet as ScopeOutlet,
+  type ɵPortalEntry as PortalEntry,
+} from 'ngx-react-interop/react';
 import { resolveReactProviders, type ReactiveProvider } from './react-provider';
 import { REACT_ROOT_PROVIDERS, REACT_STRICT_MODE } from './tokens';
 

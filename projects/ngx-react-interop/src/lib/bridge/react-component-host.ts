@@ -5,7 +5,8 @@ import { bridgeReactComponent } from './inject-react-component';
 /**
  * Renders any React component without writing a bridge class: for one-off usages and prototypes.
  * Props (callbacks included) are passed as one object and update in place; changing `component`
- * renders the new component. Props contributed by directives on the element are merged in.
+ * renders the new component. Content becomes `children`, `<ng-template reactSlot>` sets slot
+ * props, and props contributed by directives on the element are merged in.
  *
  * Prefer a typed bridge (`injectReactComponent`) for components used in more than one place.
  *
@@ -16,7 +17,7 @@ import { bridgeReactComponent } from './inject-react-component';
  */
 @Component({
   selector: 'react-component',
-  template: '',
+  template: '<ng-content />',
   host: { style: 'display: contents' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

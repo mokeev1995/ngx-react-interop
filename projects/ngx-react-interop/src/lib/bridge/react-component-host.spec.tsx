@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { flush } from '../../../test/act';
 import { ReactComponentHost } from './react-component-host';
 
@@ -59,5 +59,25 @@ describe('ReactComponentHost (<react-component>)', () => {
     await flush();
 
     expect(el.querySelector('react-component')?.innerHTML).toBe('<i>bye Ann</i>');
+  });
+
+  it('passes projected content as children', async () => {
+    function Box({ children }: { children?: ReactNode }) {
+      return <section>{children}</section>;
+    }
+    @Component({
+      imports: [ReactComponentHost],
+      template: '<react-component [component]="Box"><b>inside</b></react-component>',
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class WithContent {
+      protected readonly Box = Box;
+    }
+    const fixture = TestBed.createComponent(WithContent);
+    await flush();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('section b')?.textContent).toBe(
+      'inside',
+    );
   });
 });

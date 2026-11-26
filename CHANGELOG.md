@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Content: `ng-content` → `children` (Angular bindings and control flow stay live), `<ng-template reactSlot>` for named slots and, with `reactSlotParams`, render props; bridges nested in content render inside the parent's React tree and see its React context; `<react-component>` accepts content.
+- `ngx-react-interop/react`: `AngularTemplate` and `AngularComponent` render Angular templates and components inside React code.
 - `ngx-react-interop/react` hooks for React code rendered by a bridge: `useInjector`, `useInject` (services and tokens from the bridge's element injector, `{ optional }`), `useSignal`, `useWritableSignal`, `useObservable` (`toSignal` semantics: `initialValue` / `requireSync`) and `useResource` (snapshot, `isLoading`, `reload`).
 - `injectReactComponent(Component, options)`: Angular bridge components for React components. Signal inputs and `model()`s become props, outputs become `on<Output>` callbacks (renaming and argument mapping via `outputs`), `exclude` and a reactive `props` option; returns the props and the React ref as signals.
 - `contributeReactProps()`: directives on a bridge host add props without changing the bridge.
