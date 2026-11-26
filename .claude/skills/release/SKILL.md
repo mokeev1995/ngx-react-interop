@@ -18,6 +18,11 @@ Publishing is outward-facing: confirm with the user before `npm publish` or push
    npm run build && npm run check:package
    cd dist/ngx-react-interop && npm pack
    ```
-   Install the `.tgz` into a fresh `ng new` (Angular 22, zoneless) app with `@mui/material`. Run the README quick start verbatim.
+   Install the `.tgz` into a fresh Angular 22 zoneless app with `@mui/material`. Create it outside this workspace with a standalone CLI (the local `ng` refuses `new` inside a workspace):
+   ```bash
+   npx -y @angular/cli@22 new smoke --zoneless --defaults --skip-git --ssr=false --routing=false --skip-tests
+   cd smoke && npm i <path>/ngx-react-interop-x.y.z.tgz react react-dom @mui/material @emotion/react @emotion/styled && npm i -D @types/react @types/react-dom
+   ```
+   Run the README quick start verbatim, `ng build`, serve `dist/smoke/browser` and click the button (the Angular counter must update and the MUI theme must apply).
 5. Commit `chore(release): x.y.z`, tag `vx.y.z` (after user confirmation).
 6. Publish from `dist/ngx-react-interop` (`npm publish --provenance --access public`), or let the `release` GitHub workflow do it on the tag.
