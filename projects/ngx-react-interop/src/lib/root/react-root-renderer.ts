@@ -6,18 +6,17 @@ import {
   Injectable,
   PLATFORM_ID,
   inject,
+  signal,
 } from '@angular/core';
 import { StrictMode, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { composeProviders } from '../internal/compose-providers';
 import {
-  useSignal,
   ɵInjectorContext as InjectorContext,
   ɵPortalRegistry as PortalRegistry,
-  ɵScopeOutlet as ScopeOutlet,
   type ɵPortalEntry as PortalEntry,
 } from 'ngx-react-interop/react';
-import { resolveReactProviders, type ReactiveProvider } from './react-provider';
+import { ProvidersOutlet } from './providers-outlet';
+import { resolveReactProviders } from './react-provider';
 import { REACT_ROOT_PROVIDERS, REACT_STRICT_MODE } from './tokens';
 
 const noop = () => undefined;
@@ -79,10 +78,7 @@ export class ReactRootRenderer {
     const tree = createElement(
       InjectorContext,
       { value: this.injector },
-      composeProviders(
-        providers.map((provider) => ({ component: ReactiveProviderNode, props: { provider } })),
-        createElement(ScopeOutlet, { registry: this.registry }),
-      ),
+      createElement(ProvidersOutlet, { providers: signal(providers), registry: this.registry }),
     );
     return this.injector.get(REACT_STRICT_MODE) ? createElement(StrictMode, null, tree) : tree;
   }
@@ -93,16 +89,4 @@ export class ReactRootRenderer {
     this.mounted?.container.remove();
     this.mounted = undefined;
   }
-}
-
-/** Renders a provider whose props come from a signal, re-rendering when they change. */
-function ReactiveProviderNode({
-  provider,
-  children,
-}: {
-  provider: ReactiveProvider;
-  children?: ReactNode;
-}) {
-  const props = useSignal(provider.props);
-  return createElement(provider.component, props, children);
 }

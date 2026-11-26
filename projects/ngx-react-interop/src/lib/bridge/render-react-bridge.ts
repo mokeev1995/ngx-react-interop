@@ -15,7 +15,7 @@ import {
   ɵReactScopes as ReactScopes,
   type ɵPortalEntry as PortalEntry,
 } from 'ngx-react-interop/react';
-import { ReactRootRenderer } from '../root/react-root-renderer';
+import { injectParentScope } from '../scope/portal-host';
 import { AngularNodes, type ParkedContent } from './angular-nodes';
 import { ReactPropsAggregators } from './contribute-react-props';
 import { ReactSlotAnchors } from './react-slot';
@@ -40,7 +40,7 @@ export function renderReactBridge(
   props: Signal<object>,
 ): void {
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  const renderer = inject(ReactRootRenderer);
+  const parentOf = injectParentScope();
   const scopes = inject(ReactScopes);
   const injector = inject(Injector);
   const key = `nri-bridge-${nextKey++}`;
@@ -65,8 +65,7 @@ export function renderReactBridge(
       { value: injector },
       createElement(BridgeNode, { component, props, content }),
     );
-    const parent = scopes.closest(host) ?? renderer;
-    disposers.push(parent.add({ key, node: createPortal(node, host) }));
+    disposers.push(parentOf(host).add({ key, node: createPortal(node, host) }));
   });
   inject(DestroyRef).onDestroy(() => disposers.forEach((dispose) => dispose()));
 }

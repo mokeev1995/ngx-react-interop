@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Scopes: `<react-scope [providers]>` adds React providers for the bridges inside it; `provideReactScope()` adds them for a route (or any environment injector). Scopes nest in each other and in the root providers.
 - Content: `ng-content` → `children` (Angular bindings and control flow stay live), `<ng-template reactSlot>` for named slots and, with `reactSlotParams`, render props; bridges nested in content render inside the parent's React tree and see its React context; `<react-component>` accepts content.
 - `ngx-react-interop/react`: `AngularTemplate` and `AngularComponent` render Angular templates and components inside React code.
 - `ngx-react-interop/react` hooks for React code rendered by a bridge: `useInjector`, `useInject` (services and tokens from the bridge's element injector, `{ optional }`), `useSignal`, `useWritableSignal`, `useObservable` (`toSignal` semantics: `initialValue` / `requireSync`) and `useResource` (snapshot, `isLoading`, `reload`).

@@ -106,4 +106,14 @@ export const scenarios: readonly Scenario[] = [
     api: ['AngularComponent'],
     stories: ['angular-in-react-angularcomponent--price-tag'],
   },
+  {
+    name: 'Nested React scope (<react-scope>)',
+    api: ['ReactScope'],
+    stories: ['contexts-nested-scope--section-theme'],
+  },
+  {
+    name: 'Route-level React scope (provideReactScope)',
+    api: ['provideReactScope'],
+    stories: ['contexts-route-scope--lazy-route'],
+  },
 ];

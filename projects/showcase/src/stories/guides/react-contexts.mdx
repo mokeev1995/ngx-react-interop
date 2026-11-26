@@ -2,6 +2,8 @@ import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as RootProviders from '../contexts/root-providers.stories';
 import * as Strict from '../contexts/strict-mode.stories';
 import * as Errors from '../core/error-handling.stories';
+import * as NestedScope from '../contexts/nested-scope.stories';
+import * as RouteScope from '../contexts/route-scope.stories';
 
 <Meta title="Guides/React contexts" />
 
@@ -29,6 +31,30 @@ export const appConfig: ApplicationConfig = {
 - `provideReactInterop()` is optional: without it bridges work with no providers.
 
 <Canvas of={RootProviders.Theme} sourceState="shown" />
+
+## Nested scopes
+
+Wrap part of a template in `<react-scope [providers]>` to add React providers for the bridges inside it, like nesting providers around part of a React tree. Scopes nest: inner providers wrap the content under outer ones and under the root providers. Factory props run in the element's injection context and react to signals; a new `providers` array re-renders the subtree.
+
+<Canvas of={NestedScope.SectionTheme} sourceState="shown" />
+
+## Route scopes
+
+`provideReactScope(...providers)` in a route's `providers` (lazy or not) adds React providers for everything that route renders. A child route's scope nests in its parent's.
+
+```ts
+export const routes: Routes = [
+  {
+    path: 'admin',
+    loadComponent: () => import('./admin-page'),
+    providers: [provideReactScope(reactProvider(ThemeProvider, { theme: adminTheme }))],
+  },
+];
+```
+
+<Canvas of={RouteScope.LazyRoute} sourceState="shown" />
+
+A bridge renders into the closest `<react-scope>` (or bridge) around it in the DOM; without one, into its route scope; without one, into the root. Use context-only providers in scopes (themes, clients, i18n). A provider that wraps its children in a styling element (`ScopedCssBaseline`) does not wrap the Angular content.
 
 ## StrictMode
 
