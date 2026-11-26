@@ -79,7 +79,7 @@ export class MuiButton {
 | `useInject(token, opts?)`                                  | `inject()`-аналог: сервисы, `InjectionToken`, `{ optional }`                                                                |
 | `useSignal(sig)`                                           | значение любого `Signal` (`useSyncExternalStore`: snapshot = `untracked(sig)`, подписка = `effect` с injector из контекста) |
 | `useWritableSignal(sig)`                                   | `[value, set]` для `WritableSignal`/`model`                                                                                 |
-| `useComputed(fn, deps)`                                    | локальный `computed` поверх Angular-сигналов                                                                                |
+| ~~`useComputed(fn, deps)`~~                                | отказались (ADR 0007): вычисления прямо в рендере из значений `useSignal`                                                   |
 | `useObservable(obs$, { initialValue } \| { requireSync })` | семантика как у `toSignal`; ошибки → React error boundary; StrictMode-safe                                                  |
 | `useResource(ref)`                                         | `{ value, status, error, isLoading, hasValue, reload }` для `resource`/`rxResource`/`httpResource`                          |
 

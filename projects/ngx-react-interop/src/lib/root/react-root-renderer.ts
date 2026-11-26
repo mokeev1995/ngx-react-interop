@@ -6,14 +6,13 @@ import {
   Injectable,
   PLATFORM_ID,
   inject,
-  type Injector,
 } from '@angular/core';
 import { StrictMode, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { composeProviders } from '../internal/compose-providers';
 import { PortalRegistry } from '../internal/portal-registry';
 import { ScopeOutlet, type PortalEntry } from '../internal/scope-outlet';
-import { useSignalValue } from '../internal/use-signal-value';
+import { useSignal, ɵInjectorContext as InjectorContext } from 'ngx-react-interop/react';
 import { resolveReactProviders, type ReactiveProvider } from './react-provider';
 import { REACT_ROOT_PROVIDERS, REACT_STRICT_MODE } from './tokens';
 
@@ -73,12 +72,13 @@ export class ReactRootRenderer {
 
   private createTree(): ReactNode {
     const providers = resolveReactProviders(this.injector.get(REACT_ROOT_PROVIDERS), this.injector);
-    const tree = composeProviders(
-      providers.map((provider) => ({
-        component: ReactiveProviderNode,
-        props: { provider, injector: this.injector },
-      })),
-      createElement(ScopeOutlet, { registry: this.registry }),
+    const tree = createElement(
+      InjectorContext,
+      { value: this.injector },
+      composeProviders(
+        providers.map((provider) => ({ component: ReactiveProviderNode, props: { provider } })),
+        createElement(ScopeOutlet, { registry: this.registry }),
+      ),
     );
     return this.injector.get(REACT_STRICT_MODE) ? createElement(StrictMode, null, tree) : tree;
   }
@@ -94,13 +94,11 @@ export class ReactRootRenderer {
 /** Renders a provider whose props come from a signal, re-rendering when they change. */
 function ReactiveProviderNode({
   provider,
-  injector,
   children,
 }: {
   provider: ReactiveProvider;
-  injector: Injector;
   children?: ReactNode;
 }) {
-  const props = useSignalValue(provider.props, injector);
+  const props = useSignal(provider.props);
   return createElement(provider.component, props, children);
 }

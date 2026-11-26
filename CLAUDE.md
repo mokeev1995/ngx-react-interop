@@ -76,8 +76,9 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 
 - `IS_REACT_ACT_ENVIRONMENT` is set in `projects/ngx-react-interop/test/setup.ts`.
 - To flush Angular effects/CD and React renders together, use `await flush()` from `projects/ngx-react-interop/test/act.ts` (it calls `TestBed.tick()` inside `act()`).
-- Signal → React subscriptions go through `subscribeToSignal` (internal) / `useSignalValue`. They compare against the value at subscription time, because React subscribes after commit and a change can land before Angular's first effect run.
-- `.spec.tsx` is supported for React-side tests (`@testing-library/react`).
+- Signal → React subscriptions go through `subscribeToSignal` (internal) and the public `useSignal` (`ngx-react-interop/react`, which the core imports by package name; ADR 0007). Effects are root effects on the `EnvironmentInjector`, so React keeps updating inside detached views. Subscriptions compare against the value at subscription time, because React subscribes after commit and a change can land before Angular's first effect run.
+- `.spec.tsx` is supported for React-side tests (`@testing-library/react`). Wrap hooks with `withInjector()` from `projects/ngx-react-interop/test/with-injector.tsx` (StrictMode + injector context).
+- Resource loaders settle over several microtasks: wait a macrotask (`setTimeout`) before `flush()`.
 - Storybook (see ADR 0005):
   - Stories render through an explicit `render` template and are not driven by `component` args. With `component` set, Storybook overwrites signal `output()` fields with arg spies.
   - Change args in `play` only through `updateArgs(ctx, {...})` from `src/testing/update-args.ts`. It works both in the real preview and under `addon-vitest`.

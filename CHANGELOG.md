@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- `ngx-react-interop/react` hooks for React code rendered by a bridge: `useInjector`, `useInject` (services and tokens from the bridge's element injector, `{ optional }`), `useSignal`, `useWritableSignal`, `useObservable` (`toSignal` semantics: `initialValue` / `requireSync`) and `useResource` (snapshot, `isLoading`, `reload`).
 - `injectReactComponent(Component, options)`: Angular bridge components for React components. Signal inputs and `model()`s become props, outputs become `on<Output>` callbacks (renaming and argument mapping via `outputs`), `exclude` and a reactive `props` option; returns the props and the React ref as signals.
 - `contributeReactProps()`: directives on a bridge host add props without changing the bridge.
 - `<react-component [component] [props]>` (`ReactComponentHost`): render any React component without a bridge class.

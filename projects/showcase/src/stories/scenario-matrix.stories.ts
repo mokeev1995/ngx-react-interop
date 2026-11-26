@@ -76,7 +76,8 @@ export const Complete: StoryObj = {
 
     const covered = new Set(scenarios.flatMap((s) => s.api));
     const exports = [core, react, forms, router, reactRouter, tanstackRouter].flatMap((m) =>
-      Object.keys(m),
+      // `ɵ` exports are framework plumbing (Angular's convention), not user-facing API.
+      Object.keys(m).filter((name) => !name.startsWith('ɵ')),
     );
     await expect(exports.filter((name) => !covered.has(name))).toEqual([]);
   },

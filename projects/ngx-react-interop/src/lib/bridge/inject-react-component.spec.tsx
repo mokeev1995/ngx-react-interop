@@ -5,6 +5,7 @@ import {
   // eslint-disable-next-line no-restricted-imports -- verifies the error for decorator inputs
   Input,
   ErrorHandler,
+  InjectionToken,
   PLATFORM_ID,
   input,
   model,
@@ -14,6 +15,7 @@ import {
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { useEffect, type Ref } from 'react';
+import { useInject } from 'ngx-react-interop/react';
 import { flush } from '../../../test/act';
 import { injectReactComponent } from './inject-react-component';
 
@@ -320,6 +322,27 @@ describe('injectReactComponent', () => {
     await flush();
 
     expect(String(errors[0])).toContain('input "text" of Decorated must be a signal input');
+  });
+
+  it('gives React hooks the element injector of the bridge', async () => {
+    const TONE = new InjectionToken<string>('TONE');
+    function ToneProbe() {
+      return <i>{useInject(TONE)}</i>;
+    }
+    @Component({
+      selector: 'test-tone',
+      template: '',
+      providers: [{ provide: TONE, useValue: 'from the bridge component' }],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class ToneBridge {
+      readonly react = injectReactComponent(ToneProbe);
+    }
+
+    const fixture = TestBed.createComponent(ToneBridge);
+    await flush();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toBe('from the bridge component');
   });
 
   it('renders nothing on the server', async () => {

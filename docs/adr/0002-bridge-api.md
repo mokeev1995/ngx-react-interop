@@ -15,7 +15,7 @@ Angular must know a component's inputs and outputs at compile time (`input()` / 
 - Overrides: `outputs` rename map, `exclude`, and `props: () => ({...})` for custom computed mapping.
   An `outputs` entry may be `{ prop, map }`: `map` gets the React callback arguments (typed from the prop) and returns the emitted value, e.g. MUI `onChange(event, value)`.
 - Emitting to a `model()` calls `set()`, so the bridge's own value updates even without two-way binding.
-- Props are a `computed` signal; the React side subscribes through `useSignalValue` (`useSyncExternalStore`), the primitive the public `useSignal` hook will share.
+- Props are a `computed` signal; the React side subscribes through the public `useSignal` hook (`useSyncExternalStore`; ADR 0007).
 - An ad-hoc `<react-component [component] [props]>` is built on the same internal function.
 - `injectReactComponent` returns `{ props, ref }`; `ref` is a signal of the React ref (React 19 passes `ref` as a prop).
 

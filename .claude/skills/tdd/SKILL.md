@@ -44,11 +44,7 @@ import { renderHook, act } from '@testing-library/react';
 import { StrictMode } from 'react';
 
 const { result, unmount } = renderHook(() => useSignal(sig), {
-  wrapper: ({ children }) => (
-    <StrictMode>
-      <InjectorContext value={TestBed.inject(Injector)}>{children}</InjectorContext>
-    </StrictMode>
-  ),
+  wrapper: withInjector(), // test/with-injector.tsx: StrictMode + TestBed injector
 });
 ```
 

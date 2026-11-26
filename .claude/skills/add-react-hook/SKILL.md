@@ -5,14 +5,18 @@ description: Add a React-side hook or component to ngx-react-interop/react (Angu
 
 # Add a React hook
 
-Location: `projects/ngx-react-interop/react/src/<name>.ts(x)`, exported from `react/src/public-api.ts`.
+Location: `projects/ngx-react-interop/react/src/lib/<name>.ts(x)`, exported from `react/src/public-api.ts`. This entry point never imports the core (ADR 0007).
 
 1. **Spec first** (`<name>.spec.tsx`, `@testing-library/react` `renderHook`), always covering:
    - initial value / synchronous snapshot;
    - update → re-render (wrap in `act`);
    - unsubscribe on unmount (no leaked Angular `effect`/subscription);
    - `<StrictMode>` double mount/unmount;
-   - missing `InjectorContext` → clear error message.
+   - missing injector context → clear error message (`useInjector()` provides it);
+   - types, with `expectTypeOf` when inference matters (overloads, options).
+
+   Wrap with `withInjector()` from `projects/ngx-react-interop/test/with-injector.tsx`.
+
 2. **Implementation rules:**
    - external stores → `useSyncExternalStore`; snapshots read with `untracked()`;
    - reuse `subscribeToSignal` / existing primitives (DRY); the injector comes from `useInjector()`;

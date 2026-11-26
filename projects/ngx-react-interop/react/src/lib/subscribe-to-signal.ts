@@ -1,4 +1,4 @@
-import { effect, untracked, type Injector, type Signal } from '@angular/core';
+import { EnvironmentInjector, effect, untracked, type Injector, type Signal } from '@angular/core';
 
 /**
  * Calls `onChange` (untracked) whenever the value of `source` differs from the last value seen.
@@ -7,9 +7,12 @@ import { effect, untracked, type Injector, type Signal } from '@angular/core';
  * e.g. through `useSyncExternalStore` snapshots).
  *
  * Notifications run on Angular's effect schedule (during change detection), which in zoneless
- * apps is triggered automatically by the signal write.
+ * apps is triggered automatically by the signal write. The effect is always a root effect (created
+ * on the injector's `EnvironmentInjector`): React components mount and unmount independently of
+ * Angular views, and must keep updating inside detached or OnPush-skipped views.
  *
  * @returns an unsubscribe function.
+ * @internal
  */
 export function subscribeToSignal<T>(
   source: Signal<T>,
@@ -26,7 +29,7 @@ export function subscribeToSignal<T>(
       lastSeen = value;
       untracked(onChange);
     },
-    { injector, manualCleanup: true },
+    { injector: injector.get(EnvironmentInjector), manualCleanup: true },
   );
   return () => ref.destroy();
 }

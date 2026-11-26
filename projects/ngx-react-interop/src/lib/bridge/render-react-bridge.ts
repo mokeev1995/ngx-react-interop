@@ -1,15 +1,14 @@
 import {
   DestroyRef,
   ElementRef,
-  EnvironmentInjector,
+  Injector,
   afterNextRender,
   inject,
-  type Injector,
   type Signal,
 } from '@angular/core';
 import { createElement, type ComponentType } from 'react';
 import { createPortal } from 'react-dom';
-import { useSignalValue } from '../internal/use-signal-value';
+import { useSignal, ɵInjectorContext as InjectorContext } from 'ngx-react-interop/react';
 import { ReactRootRenderer } from '../root/react-root-renderer';
 
 let nextKey = 0;
@@ -28,12 +27,17 @@ export function renderReactBridge(
 ): void {
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const renderer = inject(ReactRootRenderer);
-  const injector = inject(EnvironmentInjector);
+  const injector = inject(Injector);
   const key = `nri-bridge-${nextKey++}`;
   let remove: (() => void) | undefined;
 
   afterNextRender(() => {
-    const node = createElement(BridgeNode, { component, props, injector });
+    // The bridge's element injector: React hooks see this component's providers too.
+    const node = createElement(
+      InjectorContext,
+      { value: injector },
+      createElement(BridgeNode, { component, props }),
+    );
     remove = renderer.add({ key, node: createPortal(node, host) });
   });
   inject(DestroyRef).onDestroy(() => remove?.());
@@ -42,13 +46,11 @@ export function renderReactBridge(
 function BridgeNode({
   component,
   props,
-  injector,
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   component: Signal<ComponentType<any>>;
   props: Signal<object>;
-  injector: Injector;
 }) {
-  const Component = useSignalValue(component, injector);
-  return createElement(Component, useSignalValue(props, injector));
+  const Component = useSignal(component);
+  return createElement(Component, useSignal(props));
 }

@@ -1,4 +1,13 @@
-import { EnvironmentInjector, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  EnvironmentInjector,
+  Injector,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { subscribeToSignal } from './subscribe-to-signal';
 
@@ -50,6 +59,38 @@ describe('subscribeToSignal', () => {
     TestBed.tick();
 
     other.set('y');
+    TestBed.tick();
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps notifying when the view of an element injector is detached', () => {
+    @Component({
+      selector: 'nri-probe',
+      template: '',
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class Probe {
+      readonly injector = inject(Injector);
+    }
+    @Component({
+      imports: [Probe],
+      template: '<nri-probe />',
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class Detached {
+      readonly probe = viewChild.required(Probe);
+      readonly cdr = inject(ChangeDetectorRef);
+    }
+    const fixture = TestBed.createComponent(Detached);
+    TestBed.tick();
+    fixture.componentInstance.cdr.detach();
+    const source = signal(1);
+    const onChange = vi.fn();
+    subscribeToSignal(source, onChange, fixture.componentInstance.probe().injector);
+    TestBed.tick();
+
+    source.set(2);
     TestBed.tick();
 
     expect(onChange).toHaveBeenCalledTimes(1);

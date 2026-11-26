@@ -53,4 +53,24 @@ export const scenarios: readonly Scenario[] = [
     api: ['provideReactInterop'],
     stories: ['core-error-handling--render-error'],
   },
+  {
+    name: 'Angular DI in React (services, tokens, component providers)',
+    api: ['useInject', 'useInjector'],
+    stories: ['angular-data-in-react-dependency-injection--snackbar'],
+  },
+  {
+    name: 'Angular signals in React',
+    api: ['useSignal', 'useWritableSignal'],
+    stories: ['angular-data-in-react-signals--shared-counter'],
+  },
+  {
+    name: 'RxJS Observables in React',
+    api: ['useObservable'],
+    stories: ['angular-data-in-react-observables--progress'],
+  },
+  {
+    name: 'Angular resource() in React',
+    api: ['useResource'],
+    stories: ['angular-data-in-react-resources--user-list'],
+  },
 ];
