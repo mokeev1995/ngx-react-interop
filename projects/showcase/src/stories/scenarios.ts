@@ -126,4 +126,27 @@ export const scenarios: readonly Scenario[] = [
     api: ['formErrorProps'],
     stories: ['forms-signal-forms--signup'],
   },
+  {
+    name: 'Angular Router from React (links, location, route params, guards)',
+    api: [
+      'AngularLocationSource',
+      'AngularLink',
+      'useAngularLocation',
+      'useAngularNavigate',
+      'useRouteParams',
+      'useQueryParams',
+      'useRouteData',
+    ],
+    stories: ['routing-angular-router-in-react--tabs-and-guard'],
+  },
+  {
+    name: 'React Router sub-app under the Angular Router',
+    api: ['AngularRouter', 'withReactRouter'],
+    stories: ['routing-react-router--sub-app'],
+  },
+  {
+    name: 'TanStack Router sub-app under the Angular Router',
+    api: ['createAngularHistory'],
+    stories: ['routing-tanstack-router--sub-app'],
+  },
 ];

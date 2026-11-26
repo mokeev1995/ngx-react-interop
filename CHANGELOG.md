@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Routing (Angular Router owns the URL, ADR 0006/0010): `ngx-react-interop/router` (`AngularLocationSource`, `useAngularLocation`, `useAngularNavigate`, `useRouteParams`, `useQueryParams`, `useRouteData`, `AngularLink`), `ngx-react-interop/react-router` (`AngularRouter`, `withReactRouter`) and `ngx-react-interop/tanstack-router` (`createAngularHistory`). Navigation from React runs Angular guards and resolvers; cancelled navigation never reaches React.
 - `ngx-react-interop/forms`: `ReactValueAccessor` makes a bridged React field a `ControlValueAccessor` (`formControl`, `formControlName`, `ngModel`); `formErrorProps()` shows Signal Forms errors as `error`/`helperText`. Bridges that implement `FormValueControl` / `FormCheckboxControl` work with `[formField]`. React callbacks now flush Angular synchronously, so controlled inputs keep fast keystrokes.
 - Scopes: `<react-scope [providers]>` adds React providers for the bridges inside it; `provideReactScope()` adds them for a route (or any environment injector). Scopes nest in each other and in the root providers.
 - Content: `ng-content` → `children` (Angular bindings and control flow stay live), `<ng-template reactSlot>` for named slots and, with `reactSlotParams`, render props; bridges nested in content render inside the parent's React tree and see its React context; `<react-component>` accepts content.

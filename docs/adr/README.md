@@ -15,3 +15,4 @@ Add a new numbered file for every architectural decision. Supersede old records 
 | [0008](0008-content-slots-nested-scopes.md) | Content, slots, nested bridges, Angular in React         | Accepted |
 | [0009](0009-nested-and-route-scopes.md)     | Nested scopes: `<react-scope>` and `provideReactScope()` | Accepted |
 | [0010](0010-forms.md)                       | Forms: `ReactValueAccessor`, Signal Forms, sync flush    | Accepted |
+| [0011](0011-routing-adapters.md)            | Routing adapters (`/router`, React Router, TanStack)     | Accepted |
