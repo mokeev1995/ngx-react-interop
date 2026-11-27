@@ -6,18 +6,13 @@ import {
   Injectable,
   PLATFORM_ID,
   inject,
-  signal,
 } from '@angular/core';
-import { StrictMode, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
-  ɵInjectorContext as InjectorContext,
   ɵPortalRegistry as PortalRegistry,
   type ɵPortalEntry as PortalEntry,
 } from 'ngx-react-interop/react';
-import { ProvidersOutlet } from './providers-outlet';
-import { resolveReactProviders } from './react-provider';
-import { REACT_ROOT_PROVIDERS, REACT_STRICT_MODE } from './tokens';
+import { createRootTree } from './create-root-tree';
 
 const noop = () => undefined;
 
@@ -69,18 +64,8 @@ export class ReactRootRenderer {
       onUncaughtError: report,
       onRecoverableError: report,
     });
-    root.render(this.createTree());
+    root.render(createRootTree(this.injector, this.registry));
     this.mounted = { root, container };
-  }
-
-  private createTree(): ReactNode {
-    const providers = resolveReactProviders(this.injector.get(REACT_ROOT_PROVIDERS), this.injector);
-    const tree = createElement(
-      InjectorContext,
-      { value: this.injector },
-      createElement(ProvidersOutlet, { providers: signal(providers), registry: this.registry }),
-    );
-    return this.injector.get(REACT_STRICT_MODE) ? createElement(StrictMode, null, tree) : tree;
   }
 
   private destroy(): void {

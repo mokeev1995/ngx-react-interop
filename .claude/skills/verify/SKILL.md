@@ -22,6 +22,7 @@ It runs, in order, and stops at the first failure:
 | Package correctness             | `check:package` (publint + attw)       |
 | Storybook build                 | `build-storybook`                      |
 | Stories + play tests (Chromium) | `test:stories`                         |
+| SSR app build + E2E (Node)      | `test:ssr`                             |
 
 First run on a machine: `npx playwright install chromium`.
 Report failures with their output; never skip a gate silently.

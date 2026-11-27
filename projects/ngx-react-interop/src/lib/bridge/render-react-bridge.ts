@@ -1,13 +1,6 @@
-import {
-  DestroyRef,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  inject,
-  type Signal,
-} from '@angular/core';
+import { DestroyRef, ElementRef, Injector, PLATFORM_ID, inject, type Signal } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { createElement, type ComponentType } from 'react';
-import { createPortal } from 'react-dom';
 import {
   useSignal,
   ɵInjectorContext as InjectorContext,
@@ -15,12 +8,15 @@ import {
   ɵReactScopes as ReactScopes,
   type ɵPortalEntry as PortalEntry,
 } from 'ngx-react-interop/react';
+import { afterHostRender } from '../internal/after-host-render';
+import { REACT_SERVER_RENDERING, SSR_HOST_ATTRIBUTE } from '../root/tokens';
 import { injectParentScope } from '../scope/portal-host';
 import { AngularNodes, type ParkedContent } from './angular-nodes';
 import { ReactPropsAggregators } from './contribute-react-props';
 import { ReactSlotAnchors } from './react-slot';
 
 let nextKey = 0;
+const TEXT_NODE = 3; // `Node` does not exist on the server
 
 /**
  * Renders a React component, with props from a signal, as a portal into the current host element.
@@ -46,17 +42,27 @@ export function renderReactBridge(
   const key = `nri-bridge-${nextKey++}`;
   const slotAnchors = inject(ReactSlotAnchors);
   const registry = new PortalRegistry<PortalEntry>();
+  const serverRendering = isPlatformServer(inject(PLATFORM_ID))
+    ? inject(REACT_SERVER_RENDERING, { optional: true })
+    : null;
+  if (serverRendering) {
+    // Before the application is stable, so Angular does not annotate the bridge subtree for
+    // hydration: the client re-creates it when React takes over (ADR 0013).
+    host.setAttribute('ngSkipHydration', '');
+    host.setAttribute(SSR_HOST_ATTRIBUTE, '');
+  }
   const disposers = [scopes.register(host, registry)];
   const aggregators = inject(ReactPropsAggregators);
   aggregators.linkScope(registry, aggregators.forHost());
 
-  afterNextRender(() => {
+  afterHostRender(() => {
     const content = parkContent(
       host,
       registry,
       (node) => !slotAnchors.has(node) && isContent(node),
     );
     if (content) {
+      serverRendering?.parked(host, content.parking);
       disposers.push(scopes.register(content.parking, registry));
     }
     // The bridge's element injector: React hooks see this component's providers too.
@@ -65,8 +71,8 @@ export function renderReactBridge(
       { value: injector },
       createElement(BridgeNode, { component, props, content }),
     );
-    disposers.push(parentOf(host).add({ key, node: createPortal(node, host) }));
-  });
+    disposers.push(parentOf(host).add({ key, node, container: host }));
+  }, host);
   inject(DestroyRef).onDestroy(() => disposers.forEach((dispose) => dispose()));
 }
 
@@ -76,18 +82,19 @@ function parkContent(
   registry: PortalRegistry<PortalEntry>,
   isContent: (node: Node) => boolean,
 ): ParkedContent | undefined {
-  const nodes = [...host.childNodes];
+  // `Array.from` and `appendChild` only: the server DOM has neither iterable lists nor `append()`.
+  const nodes = Array.from(host.childNodes);
   if (!nodes.some(isContent)) {
     return undefined;
   }
   const parking = host.ownerDocument.createDocumentFragment();
-  parking.append(...nodes);
+  nodes.forEach((node) => parking.appendChild(node));
   return { parking, registry };
 }
 
 /** Whitespace-only text is not content. */
 function isContent(node: Node): boolean {
-  return node.nodeType !== Node.TEXT_NODE || (node as Text).data.trim() !== '';
+  return node.nodeType !== TEXT_NODE || (node as Text).data.trim() !== '';
 }
 
 function BridgeNode({

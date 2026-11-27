@@ -3,7 +3,7 @@ import {
   ɵReactScopes as ReactScopes,
   type ɵPortalEntry as PortalEntry,
 } from 'ngx-react-interop/react';
-import { ReactRootRenderer } from '../root/react-root-renderer';
+import { REACT_ROOT_HOST } from '../root/root-host';
 import { ReactEnvironmentScope } from './react-environment-scope';
 
 /** Something bridges and scopes render into: the root, a scope registry or a route scope. */
@@ -21,6 +21,6 @@ export interface PortalHost {
 export function injectParentScope(): (element: Node) => PortalHost {
   const scopes = inject(ReactScopes);
   const environment = inject(ReactEnvironmentScope, { optional: true });
-  const root = inject(ReactRootRenderer);
+  const root = inject(REACT_ROOT_HOST);
   return (element) => scopes.closest(element) ?? environment ?? root;
 }

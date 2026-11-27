@@ -12,6 +12,7 @@ const entryPointLoaders: Record<string, () => Promise<unknown>> = {
   './react-router': () => import('ngx-react-interop/react-router'),
   './tanstack-router': () => import('ngx-react-interop/tanstack-router'),
   './testing': () => import('ngx-react-interop/testing'),
+  './server': () => import('ngx-react-interop/server'),
 };
 
 describe('package entry points', () => {

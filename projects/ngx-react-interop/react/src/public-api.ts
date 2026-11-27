@@ -13,3 +13,7 @@ export { InjectorContext as ɵInjectorContext } from './lib/injector-context';
 export { PortalRegistry as ɵPortalRegistry } from './lib/portal-registry';
 export { ReactScopes as ɵReactScopes } from './lib/react-scopes';
 export { ScopeOutlet as ɵScopeOutlet, type PortalEntry as ɵPortalEntry } from './lib/scope-outlet';
+export {
+  ServerRenderContext as ɵServerRenderContext,
+  type ServerRenderState as ɵServerRenderState,
+} from './lib/server-render-context';

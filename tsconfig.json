@@ -30,10 +30,23 @@
   },
   "files": [],
   "references": [
-    { "path": "./projects/ngx-react-interop/tsconfig.lib.json" },
-    { "path": "./projects/ngx-react-interop/tsconfig.spec.json" },
-    { "path": "./projects/showcase/tsconfig.app.json" },
-    { "path": "./projects/showcase/tsconfig.spec.json" },
-    { "path": "./projects/showcase/.storybook/tsconfig.json" }
+    {
+      "path": "./projects/ngx-react-interop/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ngx-react-interop/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/showcase/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/showcase/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/showcase/.storybook/tsconfig.json"
+    },
+    {
+      "path": "./projects/ssr-app/tsconfig.app.json"
+    }
   ]
 }

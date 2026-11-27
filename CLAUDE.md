@@ -14,6 +14,7 @@ projects/ngx-react-interop/      library (built by @angular/build:library; entry
   react/ forms/ router/          secondary entry points (each: src/public-api.ts)
   react-router/ tanstack-router/ testing/
   test/                          test setup + package-level tests
+projects/ssr-app/                SSR/prerender test app (English literals, no i18n) + E2E in e2e/ (ADR 0013)
 projects/showcase/               Angular app hosting Storybook; MUI example bridges + stories
   .storybook/                    Storybook 10 (@storybook/angular-vite)
   src/stories/                   *.stories.ts + *.mdx (docs site)
@@ -76,6 +77,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 
 ## Testing notes
 
+- The library test target runs with `isolate: true` (angular.json): the server React renderer (`react-dom/static`) shares the `react` module with the client renderer and made other files flaky when they shared one context (ADR 0013).
 - `IS_REACT_ACT_ENVIRONMENT` is set in `projects/ngx-react-interop/test/setup.ts`.
 - To flush Angular effects/CD and React renders together, use `await flush()` from `projects/ngx-react-interop/test/act.ts` (it calls `TestBed.tick()` inside `act()`).
 - Signal → React subscriptions go through `subscribeToSignal` (internal) and the public `useSignal` (`ngx-react-interop/react`, which the core imports by package name; ADR 0007). Effects are root effects on the `EnvironmentInjector`, so React keeps updating inside detached views. Subscriptions compare against the value at subscription time, because React subscribes after commit and a change can land before Angular's first effect run.

@@ -3,7 +3,6 @@ import {
   ElementRef,
   Injectable,
   TemplateRef,
-  afterNextRender,
   computed,
   inject,
   input,
@@ -11,6 +10,7 @@ import {
 } from '@angular/core';
 import { AngularTemplate, ɵReactScopes as ReactScopes } from 'ngx-react-interop/react';
 import { createElement, type ReactNode } from 'react';
+import { afterHostRender } from '../internal/after-host-render';
 import { ReactPropsAggregators } from './contribute-react-props';
 
 /**
@@ -73,7 +73,7 @@ export class ReactSlot {
     const props = computed(() => ({ [this.reactSlot()]: value() }));
     let remove: (() => void) | undefined;
 
-    afterNextRender(() => {
+    afterHostRender(() => {
       const aggregator = aggregators.forScope(scopes.closest(anchor));
       if (!aggregator) {
         throw new Error(

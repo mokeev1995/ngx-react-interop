@@ -16,6 +16,7 @@
     "@angular/common": ">=22.0.0",
     "@angular/core": ">=22.0.0",
     "@angular/forms": ">=22.0.0",
+    "@angular/platform-server": ">=22.0.0",
     "@angular/router": ">=22.0.0",
     "@tanstack/react-router": ">=1.0.0",
     "react": ">=19.0.0",
@@ -25,6 +26,9 @@
   },
   "peerDependenciesMeta": {
     "@angular/forms": {
+      "optional": true
+    },
+    "@angular/platform-server": {
       "optional": true
     },
     "@angular/router": {
@@ -45,6 +49,7 @@
     "./router": "./router/src/public-api.ts",
     "./react-router": "./react-router/src/public-api.ts",
     "./tanstack-router": "./tanstack-router/src/public-api.ts",
-    "./testing": "./testing/src/public-api.ts"
+    "./testing": "./testing/src/public-api.ts",
+    "./server": "./server/src/public-api.ts"
   }
 }

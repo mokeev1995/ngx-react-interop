@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, type HTMLAttributes, type Ref } from 'react';
+import { use, useId, useLayoutEffect, useRef, type HTMLAttributes, type Ref } from 'react';
 import {
   ɵScopeOutlet as ScopeOutlet,
+  ɵServerRenderContext as ServerRenderContext,
   type ɵPortalEntry as PortalEntry,
   type ɵPortalRegistry as PortalRegistry,
 } from 'ngx-react-interop/react';
@@ -30,6 +31,10 @@ export function AngularNodes({
   ...rest
 }: { parked: ParkedContent; ref?: Ref<HTMLSpanElement> } & HTMLAttributes<HTMLSpanElement>) {
   const container = useRef<HTMLSpanElement | null>(null);
+  const server = use(ServerRenderContext);
+  const id = useId();
+  // Server: the content is moved into this position after rendering (ADR 0013).
+  if (server) server.contents.set(id, parked.parking);
 
   useLayoutEffect(() => {
     const element = container.current as HTMLSpanElement;
@@ -48,6 +53,7 @@ export function AngularNodes({
       }}
       style={{ display: 'contents', ...rest.style }}
       data-nri-content=""
+      data-nri-content-id={server ? id : undefined}
     >
       <ScopeOutlet registry={parked.registry} />
     </span>

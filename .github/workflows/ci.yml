@@ -45,6 +45,7 @@ jobs:
             @angular/compiler@${{ matrix.angular }} @angular/compiler-cli@${{ matrix.angular }} \
             @angular/forms@${{ matrix.angular }} @angular/router@${{ matrix.angular }} \
             @angular/platform-browser@${{ matrix.angular }} @angular/build@${{ matrix.angular }} \
+            @angular/platform-server@${{ matrix.angular }} @angular/ssr@${{ matrix.angular }} \
             react@${{ matrix.react }} react-dom@${{ matrix.react }}
       - run: npm test
       - run: npm run build

@@ -4,7 +4,6 @@ import {
   DestroyRef,
   ElementRef,
   Injector,
-  afterNextRender,
   computed,
   inject,
   input,
@@ -16,7 +15,7 @@ import {
   type ɵPortalEntry as PortalEntry,
 } from 'ngx-react-interop/react';
 import { createElement } from 'react';
-import { createPortal } from 'react-dom';
+import { afterHostRender } from '../internal/after-host-render';
 import { ProvidersOutlet } from '../root/providers-outlet';
 import { resolveReactProviders, type ReactProviderDefinition } from '../root/react-provider';
 import { injectParentScope } from './portal-host';
@@ -60,16 +59,14 @@ export class ReactScope {
     const resolved = computed(() => resolveReactProviders(this.providers(), injector));
     const disposers = [inject(ReactScopes).register(host, registry)];
 
-    afterNextRender(() => {
+    afterHostRender(() => {
       const node = createElement(
         InjectorContext,
         { value: injector },
         createElement(ProvidersOutlet, { providers: resolved, registry }),
       );
-      disposers.push(
-        parentOf(host).add({ key: `nri-scope-${nextKey++}`, node: createPortal(node, host) }),
-      );
-    });
+      disposers.push(parentOf(host).add({ key: `nri-scope-${nextKey++}`, node, container: host }));
+    }, host);
     inject(DestroyRef).onDestroy(() => disposers.forEach((dispose) => dispose()));
   }
 }

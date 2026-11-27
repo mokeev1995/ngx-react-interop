@@ -14,7 +14,7 @@ import {
 import { createElement } from 'react';
 import { ProvidersOutlet } from '../root/providers-outlet';
 import { resolveReactProviders, type ReactProviderDefinition } from '../root/react-provider';
-import { ReactRootRenderer } from '../root/react-root-renderer';
+import { REACT_ROOT_HOST } from '../root/root-host';
 
 /** React providers of an environment (route) scope; multi, one group per `provideReactScope`. */
 export const REACT_SCOPE_PROVIDERS = new InjectionToken<readonly ReactProviderDefinition[][]>(
@@ -34,7 +34,7 @@ let nextKey = 0;
 export class ReactEnvironmentScope {
   private readonly registry = new PortalRegistry<PortalEntry>();
   private readonly parent: { add(entry: PortalEntry): () => void } =
-    inject(ReactEnvironmentScope, { skipSelf: true, optional: true }) ?? inject(ReactRootRenderer);
+    inject(ReactEnvironmentScope, { skipSelf: true, optional: true }) ?? inject(REACT_ROOT_HOST);
   private readonly injector = inject(EnvironmentInjector);
   private readonly definitions = inject(REACT_SCOPE_PROVIDERS).flat();
   private unmount?: () => void;

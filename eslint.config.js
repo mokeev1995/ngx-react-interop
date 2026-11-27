@@ -69,6 +69,41 @@ module.exports = defineConfig([
     },
   },
   {
+    // ADR 0013: bridges, scopes and slots mount through afterHostRender(), never afterNextRender().
+    files: ['projects/ngx-react-interop/**/*.ts', 'projects/ngx-react-interop/**/*.tsx'],
+    ignores: ['projects/ngx-react-interop/src/lib/internal/after-host-render.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@angular/core',
+              importNames: [
+                'Input',
+                'Output',
+                'ViewChild',
+                'ViewChildren',
+                'ContentChild',
+                'ContentChildren',
+                'HostBinding',
+                'HostListener',
+                'NgZone',
+              ],
+              message:
+                'Use signal APIs (input(), output(), model(), viewChild(), contentChildren(), host: {}) — the library is zoneless and signal-only.',
+            },
+            {
+              name: '@angular/core',
+              importNames: ['afterNextRender'],
+              message: 'Mount through afterHostRender() (ADR 0013).',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['projects/showcase/**/*.ts', 'projects/showcase/**/*.tsx'],
     rules: {
       '@angular-eslint/directive-selector': [

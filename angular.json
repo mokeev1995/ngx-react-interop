@@ -44,6 +44,7 @@
             "tsConfig": "projects/ngx-react-interop/tsconfig.spec.json",
             "include": ["**/*.spec.ts", "**/*.spec.tsx"],
             "setupFiles": ["projects/ngx-react-interop/test/setup.ts"],
+            "isolate": true,
             "coverageInclude": ["projects/ngx-react-interop/**/*.{ts,tsx}"],
             "coverageExclude": [
               "**/*.spec.{ts,tsx}",
@@ -144,6 +145,97 @@
             "browserTarget": "showcase:build",
             "outputDir": "dist/storybook/showcase"
           }
+        }
+      }
+    },
+    "ssr-app": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:component": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:interceptor": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:resolver": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+        }
+      },
+      "root": "projects/ssr-app",
+      "sourceRoot": "projects/ssr-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/ssr-app/src/main.ts",
+            "tsConfig": "projects/ssr-app/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/ssr-app/public"
+              }
+            ],
+            "styles": ["projects/ssr-app/src/styles.css"],
+            "server": "projects/ssr-app/src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": ["localhost"]
+            },
+            "ssr": {
+              "entry": "projects/ssr-app/src/server.ts"
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1.5MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "ssr-app:build:production"
+            },
+            "development": {
+              "buildTarget": "ssr-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
         }
       }
     }

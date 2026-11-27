@@ -7,7 +7,8 @@
     "projects/ngx-react-interop/router/src/public-api.ts",
     "projects/ngx-react-interop/react-router/src/public-api.ts",
     "projects/ngx-react-interop/tanstack-router/src/public-api.ts",
-    "projects/ngx-react-interop/testing/src/public-api.ts"
+    "projects/ngx-react-interop/testing/src/public-api.ts",
+    "projects/ngx-react-interop/server/src/public-api.ts"
   ],
   "tsconfig": "projects/ngx-react-interop/tsconfig.lib.json",
   "out": "dist/api",
