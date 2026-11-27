@@ -11,7 +11,7 @@ import { t } from '../i18n/t';
     <mui-list [dense]="dense()" aria-label="Folders">
       @for (folder of folders; track folder) {
         <mui-list-item
-          [primary]="folderLabels[folder]()"
+          [primary]="folderLabels[folder]?.()"
           [selected]="folder === selected()"
           (clicked)="selected.set(folder)"
         />
