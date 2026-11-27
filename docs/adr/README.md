@@ -17,3 +17,4 @@ Add a new numbered file for every architectural decision. Supersede old records 
 | [0010](0010-forms.md)                       | Forms: `ReactValueAccessor`, Signal Forms, sync flush    | Accepted |
 | [0011](0011-routing-adapters.md)            | Routing adapters (`/router`, React Router, TanStack)     | Accepted |
 | [0012](0012-storybook-localization.md)      | Storybook localization (English / Russian)               | Accepted |
+| [0013](0013-server-rendering.md)            | Server rendering and prerendering of bridges             | Proposed |
