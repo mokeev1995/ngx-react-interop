@@ -39,6 +39,11 @@ export const scenarios: readonly Scenario[] = [
     stories: ['bridges-props-from-directives--loading'],
   },
   {
+    name: 'Children that a React parent clones (collected by the parent bridge)',
+    api: ['injectReactProps'],
+    stories: ['bridges-collected-children--tabs'],
+  },
+  {
     name: 'Root React contexts, reactive provider props',
     api: ['provideReactInterop', 'withReactProviders', 'reactProvider'],
     stories: ['contexts-root-providers--theme'],

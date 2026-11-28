@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `injectReactProps(Component, options?)`: the props a bridge would pass to a React component (inputs, outputs, `model()`s, contributed props, the `props` option) as a signal, without rendering it. For children that a parent bridge renders itself: React parents that clone their children (MUI `Tabs`, `Stepper`), lists, tables and SVG composition ([#1](https://github.com/mokeev1995/ngx-react-interop/issues/1)). Story _Bridges/Collected children_, guide section _Children that a React parent clones_.
+
 ## [1.0.0] - 2026-11-28
 
 First stable release.
