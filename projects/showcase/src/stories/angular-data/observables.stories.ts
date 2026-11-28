@@ -46,10 +46,12 @@ export const Progress: StoryObj<Args> = {
     const bar = await canvas.findByRole('progressbar', { name: t('busy.label') });
     await waitFor(() => expect(progressOf(bar)).toBeGreaterThanOrEqual(20));
 
-    // A new period is a new Observable: React resubscribes and the upload starts over.
-    await updateArgs(ctx, { period: 150 });
-    await waitFor(() => expect(progressOf(bar)).toBeLessThan(20));
-    await waitFor(() => expect(progressOf(bar)).toBeGreaterThanOrEqual(20));
+    // A new period is a new Observable: React resubscribes and the upload starts over. The period
+    // is long, so the "below 20" state lasts about a second and a slow poll (the interactions
+    // panel instruments every call) cannot miss it.
+    await updateArgs(ctx, { period: 800 });
+    await waitFor(() => expect(progressOf(bar)).toBeLessThan(20), { timeout: 3000 });
+    await waitFor(() => expect(progressOf(bar)).toBeGreaterThanOrEqual(20), { timeout: 3000 });
     await expect(canvas.getByRole('progressbar', { name: t('busy.label') })).toBe(bar);
   },
 };

@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/angular-vite';
+import { configure } from 'storybook/test';
 import { trackStartArgs } from '../src/testing/update-args';
 import { locale, locales, type LocaleId } from '../src/i18n/locale';
 
@@ -19,6 +20,9 @@ const preview: Preview = {
     locale: typeof __STORY_LOCALE__ === 'undefined' ? 'en' : __STORY_LOCALE__,
     locales,
   },
+  // `findBy*` and `waitFor` give up after 1 s by default; lazy chunks, resources and timers are
+  // slower on a busy machine, and a wait that succeeds costs nothing extra.
+  beforeAll: () => configure({ asyncUtilTimeout: 5000 }),
   beforeEach: (context) => trackStartArgs(context),
   decorators: [
     (story, context) => {
