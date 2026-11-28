@@ -24,7 +24,7 @@ import { En, Ru } from '../../i18n/docs';
 
 **Storybook shows a dependency optimization error (NG0203) after adding imports.** The Vite cache is stale; restart Storybook. `.storybook/main.ts` pre-bundles the packages found in imports.
 
-**Does it work with SSR?** Not yet; see _SSR status_.
+**Does it work with SSR?** Yes: add `provideReactInteropServer()` to the server config; see the _Server rendering_ guide.
 
 **Can the React root be Shadow DOM?** No: Emotion styles live in `document.head`.
 
@@ -50,7 +50,7 @@ import { En, Ru } from '../../i18n/docs';
 
 **Storybook показывает ошибку оптимизации зависимостей (NG0203) после добавления импортов.** Кэш Vite устарел; перезапустите Storybook. `.storybook/main.ts` заранее собирает пакеты, найденные в импортах.
 
-**Работает ли это с SSR?** Пока нет; см. _SSR status_.
+**Работает ли это с SSR?** Да: добавьте `provideReactInteropServer()` в серверный конфиг; см. гайд _Server rendering_.
 
 **Может ли корень React быть в Shadow DOM?** Нет: стили Emotion живут в `document.head`.
 

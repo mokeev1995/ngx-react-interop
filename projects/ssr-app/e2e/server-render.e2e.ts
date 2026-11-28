@@ -36,3 +36,23 @@ describe('server rendering', () => {
     expect(html).not.toContain('MuiButton-root');
   });
 });
+
+describe('ecosystem on the server', () => {
+  it('prerendered /products/:id gives route params and location to React', async () => {
+    const html = await (await fetch(`${BASE_URL}/products/2`)).text();
+    expect(html).toMatch(/Product (<!-- -->)?2</);
+    expect(html).toMatch(/class="location">\/products\/2</);
+    expect(html).toMatch(/<a [^>]*href="\/products\/3"/);
+  });
+
+  it('reads query params on a request-time (SSR) URL', async () => {
+    const html = await (await fetch(`${BASE_URL}/items/1?tab=reviews`)).text();
+    expect(html).toMatch(/Product (<!-- -->)?1</);
+    expect(html).toMatch(/class="tab">reviews</);
+  });
+
+  it('renders the Signal Forms value in the text field', async () => {
+    const html = await (await fetch(`${BASE_URL}/forms`)).text();
+    expect(html).toMatch(/<input[^>]*value="Ada"/);
+  });
+});

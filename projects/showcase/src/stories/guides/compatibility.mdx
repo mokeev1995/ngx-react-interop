@@ -22,6 +22,7 @@ Install only what the entry points you use need:
 - `ngx-react-interop/router`: `@angular/router`
 - `ngx-react-interop/react-router`: `@angular/router`, `react-router` (7+)
 - `ngx-react-interop/tanstack-router`: `@angular/router`, `@tanstack/react-router` (1+)
+- `ngx-react-interop/server`: `@angular/platform-server`
 
 UI kits such as MUI are never dependencies of the library.
 
@@ -31,9 +32,9 @@ UI kits such as MUI are never dependencies of the library.
 - Shadow DOM encapsulation is not supported.
 - `injectReactComponent` reads the component instance through an internal Angular API (ADR 0002); the test suite guards it against Angular upgrades.
 
-# SSR status
+# SSR
 
-Server-side rendering and hydration are **not implemented** yet. The code is kept SSR-safe: no `window` or `document` at module level, the React root is created only in the browser, and on the server a bridge renders an empty host without throwing. So an app using the library can run under Angular SSR; the React content appears after the client starts. Hydration is described in ADR 0004.
+Server-side rendering and prerendering are supported through `ngx-react-interop/server`; see the _Server rendering_ guide. Without `provideReactInteropServer()` the code stays SSR-safe: no `window` or `document` at module level, the React root is created only in the browser, and on the server a bridge renders an empty host without throwing.
 
 </En>
 
@@ -55,6 +56,7 @@ Server-side rendering and hydration are **not implemented** yet. The code is kep
 - `ngx-react-interop/router`: `@angular/router`
 - `ngx-react-interop/react-router`: `@angular/router`, `react-router` (7+)
 - `ngx-react-interop/tanstack-router`: `@angular/router`, `@tanstack/react-router` (1+)
+- `ngx-react-interop/server`: `@angular/platform-server`
 
 UI-киты вроде MUI никогда не входят в зависимости библиотеки.
 
@@ -64,8 +66,8 @@ UI-киты вроде MUI никогда не входят в зависимо�
 - Инкапсуляция Shadow DOM не поддерживается.
 - `injectReactComponent` читает экземпляр компонента через внутренний API Angular (ADR 0002); набор тестов защищает это от обновлений Angular.
 
-# Статус SSR
+# SSR
 
-Серверный рендеринг и гидрация **ещё не реализованы**. Код сохраняется SSR-безопасным: никаких `window` и `document` на уровне модуля, корень React создаётся только в браузере, а на сервере мост рендерит пустой хост без ошибок. Приложение с библиотекой может работать под Angular SSR; содержимое React появляется после запуска клиента. Гидрация описана в ADR 0004.
+Серверный рендеринг и prerender поддерживаются через `ngx-react-interop/server`; см. гайд _Server rendering_. Без `provideReactInteropServer()` код остаётся SSR-безопасным: никаких `window` и `document` на уровне модуля, корень React создаётся только в браузере, а на сервере мост рендерит пустой хост без ошибок.
 
 </Ru>
