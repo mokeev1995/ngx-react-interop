@@ -1,6 +1,6 @@
 {
   "name": "ngx-react-interop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Use React 19 components (MUI and others) in zoneless, signal-based Angular 22+ apps: signal inputs become props, shared React context, DI/signals/RxJS hooks, forms, routing and SSR/prerendering.",
   "license": "MIT",
   "author": "Andrey Mokeev (https://github.com/mokeev1995)",

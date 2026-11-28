@@ -17,17 +17,17 @@ Wrapping React components in Angular is easy once. It gets hard at scale:
 
 ## Features
 
-| Area             | What you get                                                                                                      |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Bridges          | `injectReactComponent(Button)`: signal `input()`s become props, `output()`s become `onX` callbacks                |
-| Contexts         | `provideReactInterop(withReactProviders(...))`, nested `<react-scope>`, route-level `provideReactScope()`         |
-| Nested bridges   | A bridge inside another bridge sees the parent's React context (`List` → `ListItem`)                              |
-| Angular → React  | `useInject`, `useSignal`, `useWritableSignal`, `useObservable`, `useResource`                                     |
-| Content          | `ng-content` → `children`, `<ng-template reactSlot>` → named slots and render props                               |
-| Angular in React | `<AngularComponent component={...} />`                                                                            |
-| Forms            | `ControlValueAccessor` (Reactive and template-driven) and Signal Forms `FormValueControl` / `FormCheckboxControl` |
-| Routing          | Angular Router owns the URL; adapters for **React Router** and **TanStack Router**                                |
-| Testing          | `ngx-react-interop/testing` helpers                                                                               |
+| Area             | What you get                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bridges          | `injectReactComponent(Button)`: signal `input()`s become props, `output()`s become `onX` callbacks; `injectReactProps()` for children a parent renders itself |
+| Contexts         | `provideReactInterop(withReactProviders(...))`, nested `<react-scope>`, route-level `provideReactScope()`                                                     |
+| Nested bridges   | A bridge inside another bridge sees the parent's React context (`List` → `ListItem`)                                                                          |
+| Angular → React  | `useInject`, `useSignal`, `useWritableSignal`, `useObservable`, `useResource`                                                                                 |
+| Content          | `ng-content` → `children`, `<ng-template reactSlot>` → named slots and render props                                                                           |
+| Angular in React | `<AngularComponent component={...} />`                                                                                                                        |
+| Forms            | `ControlValueAccessor` (Reactive and template-driven) and Signal Forms `FormValueControl` / `FormCheckboxControl`                                             |
+| Routing          | Angular Router owns the URL; adapters for **React Router** and **TanStack Router**                                                                            |
+| Testing          | `ngx-react-interop/testing` helpers                                                                                                                           |
 
 ## Requirements
 

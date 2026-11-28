@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
 ### Added
 
 - `injectReactProps(Component, options?)`: the props a bridge would pass to a React component (inputs, outputs, `model()`s, contributed props, the `props` option) as a signal, without rendering it. For children that a parent bridge renders itself: React parents that clone their children (MUI `Tabs`, `Stepper`), lists, tables and SVG composition ([#1](https://github.com/mokeev1995/ngx-react-interop/issues/1)). Story _Bridges/Collected children_, guide section _Children that a React parent clones_.
@@ -37,5 +39,6 @@ First stable release.
 - Workspace: Angular 22 library (`ngx-react-interop` with entry points `react`, `forms`, `router`, `react-router`, `tanstack-router`, `testing`) and the `showcase` app that hosts Storybook.
 - Tooling: Vitest unit tests, Storybook 10 (Vite) with story tests in Chromium, ESLint, Prettier, CI.
 
-[Unreleased]: https://github.com/mokeev1995/ngx-react-interop/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mokeev1995/ngx-react-interop/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/mokeev1995/ngx-react-interop/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mokeev1995/ngx-react-interop/releases/tag/v1.0.0
