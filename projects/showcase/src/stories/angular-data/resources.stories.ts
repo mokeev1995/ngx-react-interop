@@ -10,6 +10,7 @@ import { muiProviders } from '../../examples/theme-settings';
 import { UserDirectory } from '../../examples/user-directory';
 import userDirectorySource from '../../examples/user-directory.ts?raw';
 import userListSource from '../../examples/user-list.tsx?raw';
+import { t } from '../../i18n/t';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
 
@@ -50,13 +51,15 @@ export const UserList: StoryObj<Args> = {
     const card = list.closest('.MuiCard-root');
 
     await updateArgs(ctx, { fail: true });
-    await canvas.findByText('Directory unavailable', {}, { timeout: 2000 });
+    await canvas.findByText(t('users.unavailable'), {}, { timeout: 2000 });
 
     await updateArgs(ctx, { fail: false, delay: 100 });
     await canvas.findByRole('list', { name: 'Users' }, { timeout: 2000 });
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Reload' }));
-    await waitFor(() => expect(canvas.getByRole('button', { name: 'Reload' })).toBeEnabled());
+    await userEvent.click(canvas.getByRole('button', { name: t('users.reload') }));
+    await waitFor(() =>
+      expect(canvas.getByRole('button', { name: t('users.reload') })).toBeEnabled(),
+    );
     await expect(canvas.getByRole('list', { name: 'Users' })).toHaveTextContent('Ada Lovelace');
     await expect(canvas.getByRole('list', { name: 'Users' }).closest('.MuiCard-root')).toBe(card);
   },

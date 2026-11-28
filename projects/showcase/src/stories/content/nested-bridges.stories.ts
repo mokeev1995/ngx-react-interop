@@ -61,7 +61,12 @@ export const ListAndRadioGroup: StoryObj<Args> = {
     await userEvent.click(drafts);
     await userEvent.click(canvas.getByRole('radio', { name: t('folders.date') }));
     await waitFor(() =>
-      expect(canvas.getByRole('status')).toHaveTextContent('Drafts, sorted by date'),
+      expect(canvas.getByRole('status')).toHaveTextContent(
+        t('folders.state', {
+          selected: 'Drafts',
+          sort: 'date',
+        }),
+      ),
     );
     await expect(drafts).toHaveClass('Mui-selected');
 

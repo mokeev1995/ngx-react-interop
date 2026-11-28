@@ -2,6 +2,9 @@ import type { Preview } from '@storybook/angular-vite';
 import { trackStartArgs } from '../src/testing/update-args';
 import { locale, locales, type LocaleId } from '../src/i18n/locale';
 
+/** Set by `vitest.config.mts` for the per-language story test projects; absent in Storybook. */
+declare const __STORY_LOCALE__: LocaleId | undefined;
+
 const preview: Preview = {
   parameters: {
     controls: {
@@ -12,7 +15,10 @@ const preview: Preview = {
     },
   },
   // `storybook-i18n` adds the language selector to the toolbar and keeps it in the URL.
-  initialGlobals: { locale: 'en', locales },
+  initialGlobals: {
+    locale: typeof __STORY_LOCALE__ === 'undefined' ? 'en' : __STORY_LOCALE__,
+    locales,
+  },
   beforeEach: (context) => trackStartArgs(context),
   decorators: [
     (story, context) => {
