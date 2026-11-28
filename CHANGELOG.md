@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
+First stable release.
+
 ### Added
 
 - Server rendering and prerendering (ADR 0013): `ngx-react-interop/server` with `provideReactInteropServer({ timeout })` puts the markup of bridged React components into SSR and prerendered HTML (root providers, scopes, parent React context, Angular content as `children`, slots, `AngularTemplate`/`AngularComponent`, routing and forms hooks). The browser takes over without a flash of empty hosts; errors and timeouts never break the response. New optional peer dependency: `@angular/platform-server`. Guide: _Server rendering_.
@@ -28,3 +32,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Shared React root (internal): created lazily in the browser only, isolates render errors per bridge and reports React errors to Angular `ErrorHandler`, unmounted with the injector.
 - Workspace: Angular 22 library (`ngx-react-interop` with entry points `react`, `forms`, `router`, `react-router`, `tanstack-router`, `testing`) and the `showcase` app that hosts Storybook.
 - Tooling: Vitest unit tests, Storybook 10 (Vite) with story tests in Chromium, ESLint, Prettier, CI.
+
+[Unreleased]: https://github.com/mokeev1995/ngx-react-interop/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/mokeev1995/ngx-react-interop/releases/tag/v1.0.0

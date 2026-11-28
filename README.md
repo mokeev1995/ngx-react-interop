@@ -2,8 +2,7 @@
 
 > Use React components — for example [`@mui/material`](https://mui.com/material-ui/) — in **zoneless, signal-based Angular** applications.
 
-> [!NOTE]
-> **Pre-release.** The API is complete for 1.0 but not published yet. See [`docs/plan.md`](docs/plan.md) for the roadmap and [`CHANGELOG.md`](CHANGELOG.md).
+> **[Live examples and guides (Storybook)](https://mokeev1995.github.io/ngx-react-interop/)** · [Changelog](CHANGELOG.md) · [Roadmap](docs/plan.md)
 
 ## Why
 
