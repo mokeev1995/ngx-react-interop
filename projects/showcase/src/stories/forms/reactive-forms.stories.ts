@@ -12,6 +12,7 @@ import { ProfileForm } from '../../examples/profile-form';
 import profileSource from '../../examples/profile-form.ts?raw';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-profile-form [disabled]="disabled" />`;
 
@@ -40,7 +41,7 @@ export const TextField: StoryObj<Args> = {
   }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const input = await canvas.findByLabelText('Email');
+    const input = await canvas.findByLabelText(t('profile.email'));
     await expect(input).toHaveValue('ann@example.com');
 
     await userEvent.clear(input);
@@ -48,10 +49,10 @@ export const TextField: StoryObj<Args> = {
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('bob@example.com'));
 
     await userEvent.tab();
-    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('touched'));
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent(t('profile.touched')));
 
     await updateArgs(ctx, { disabled: true });
     await waitFor(() => expect(input).toBeDisabled());
-    await expect(canvas.getByLabelText('Email')).toBe(input);
+    await expect(canvas.getByLabelText(t('profile.email'))).toBe(input);
   },
 };

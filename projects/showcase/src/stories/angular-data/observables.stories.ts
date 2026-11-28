@@ -12,6 +12,7 @@ import uploadProgressSource from '../../examples/upload-progress.tsx?raw';
 import uploadSource from '../../examples/upload.ts?raw';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-upload [period]="period" />`;
 
@@ -42,13 +43,13 @@ export const Progress: StoryObj<Args> = {
   }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const bar = await canvas.findByRole('progressbar', { name: 'Upload' });
+    const bar = await canvas.findByRole('progressbar', { name: t('busy.label') });
     await waitFor(() => expect(progressOf(bar)).toBeGreaterThanOrEqual(20));
 
     // A new period is a new Observable: React resubscribes and the upload starts over.
     await updateArgs(ctx, { period: 150 });
     await waitFor(() => expect(progressOf(bar)).toBeLessThan(20));
     await waitFor(() => expect(progressOf(bar)).toBeGreaterThanOrEqual(20));
-    await expect(canvas.getByRole('progressbar', { name: 'Upload' })).toBe(bar);
+    await expect(canvas.getByRole('progressbar', { name: t('busy.label') })).toBe(bar);
   },
 };

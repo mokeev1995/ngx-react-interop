@@ -13,6 +13,7 @@ import productSource from '../../examples/product.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-product [name]="name" [price]="price" />`;
 
@@ -48,10 +49,10 @@ export const PriceTag: StoryObj<Args> = {
     const canvas = within(ctx.canvasElement);
     const price = await canvas.findByText('$200.00');
     // The chip is a bridge inside the Angular component: it mounts one render later.
-    const chip = await canvas.findByText('Angular inside React');
+    const chip = await canvas.findByText(t('price.chip'));
     await expect(chip.closest('.MuiChip-root')).toHaveClass('MuiChip-colorPrimary');
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Apply SAVE10' }));
+    await userEvent.click(canvas.getByRole('button', { name: t('price.apply') }));
     await waitFor(() => expect(canvas.getByLabelText('React state')).toHaveTextContent('SAVE10'));
     await expect(price).toHaveTextContent('$180.00');
 

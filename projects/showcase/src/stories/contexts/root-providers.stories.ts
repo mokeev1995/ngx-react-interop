@@ -56,8 +56,8 @@ export const Theme: StoryObj<Args> = {
   }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const button = await canvas.findByRole('button', { name: 'Themed button' });
-    const chip = canvas.getByText('Themed chip').closest('.MuiChip-root') as HTMLElement;
+    const button = await canvas.findByRole('button', { name: t('theme.button') });
+    const chip = canvas.getByText(t('theme.chip')).closest('.MuiChip-root') as HTMLElement;
     await expect(getComputedStyle(button).backgroundColor).toBe('rgb(25, 118, 210)');
     await expect(getComputedStyle(chip).backgroundColor).toBe('rgb(25, 118, 210)');
 
@@ -68,6 +68,6 @@ export const Theme: StoryObj<Args> = {
     await waitFor(() =>
       expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(18, 18, 18)'),
     );
-    await expect(canvas.getByRole('button', { name: 'Themed button' })).toBe(button);
+    await expect(canvas.getByRole('button', { name: t('theme.button') })).toBe(button);
   },
 };

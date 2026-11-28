@@ -54,20 +54,20 @@ export const RenderError: StoryObj<Args> = {
   }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    await canvas.findByText('Rendering fine');
-    const neighbour = canvas.getByRole('button', { name: 'Unaffected neighbour' });
+    await canvas.findByText(t('errors.fine'));
+    const neighbour = canvas.getByRole('button', { name: t('errors.neighbour') });
     await expect(canvas.getByRole('list', { name: 'Reported errors' })).toHaveTextContent(
-      'No errors',
+      t('errorLog.none'),
     );
 
     await updateArgs(ctx, { fail: true });
-    await waitFor(() => expect(canvas.queryByText('Rendering fine')).toBeNull());
+    await waitFor(() => expect(canvas.queryByText(t('errors.fine'))).toBeNull());
     await waitFor(() =>
       expect(canvas.getByRole('list', { name: 'Reported errors' })).toHaveTextContent(
-        'UnstableCard failed to render',
+        t('errors.unstable'),
       ),
     );
     await expect(neighbour).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Unaffected neighbour' })).toBe(neighbour);
+    await expect(canvas.getByRole('button', { name: t('errors.neighbour') })).toBe(neighbour);
   },
 };

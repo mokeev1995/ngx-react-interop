@@ -11,7 +11,7 @@ export function UploadProgress({ progress$ }: { progress$: Observable<number> })
   const progress = useObservable(progress$, { initialValue: 0 });
   return (
     <Box sx={{ maxWidth: 360 }}>
-      <LinearProgress variant="determinate" value={progress} aria-label="Upload" />
+      <LinearProgress variant="determinate" value={progress} aria-label={t('busy.label')} />
       <Typography variant="body2">{t('upload.done', { progress })}</Typography>
     </Box>
   );

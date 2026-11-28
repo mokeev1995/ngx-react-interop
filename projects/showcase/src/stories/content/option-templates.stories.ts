@@ -12,6 +12,7 @@ import countryPickerSource from '../../examples/country-picker.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-country-picker [showCapitals]="showCapitals" />`;
 
@@ -44,7 +45,7 @@ export const Autocomplete: StoryObj<Args> = {
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
     const body = within(ctx.canvasElement.ownerDocument.body);
-    const input = await canvas.findByRole('combobox', { name: 'Country' });
+    const input = await canvas.findByRole('combobox', { name: t('countryPicker.label') });
 
     await userEvent.click(input);
     const kenya = await body.findByRole('option', { name: /KE\s*Kenya/ });

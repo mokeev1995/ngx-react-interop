@@ -12,6 +12,7 @@ import { muiProviders } from '../../examples/theme-settings';
 import { SignupForm } from '../../examples/signup-form';
 import signupSource from '../../examples/signup-form.ts?raw';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-signup-form />`;
 
@@ -35,18 +36,18 @@ export const Signup: StoryObj = {
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const name = await canvas.findByLabelText(/^Name/);
+    const name = await canvas.findByLabelText(new RegExp(`^${t('signup.name')}`));
     const model = canvas.getByRole('status');
 
     await userEvent.type(name, 'Al');
     await userEvent.tab();
-    await waitFor(() => expect(canvas.getByText('At least 3 characters')).toBeVisible());
+    await waitFor(() => expect(canvas.getByText(t('signup.minLength'))).toBeVisible());
 
     await userEvent.type(name, 'ice');
     await waitFor(() => expect(model).toHaveTextContent('Alice|false'));
-    await expect(canvas.queryByText('At least 3 characters')).toBeNull();
+    await expect(canvas.queryByText(t('signup.minLength'))).toBeNull();
 
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'I agree' }));
+    await userEvent.click(canvas.getByRole('checkbox', { name: t('signup.agree') }));
     await waitFor(() => expect(model).toHaveTextContent('Alice|true'));
   },
 };

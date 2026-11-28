@@ -12,6 +12,7 @@ import counterSource from '../../examples/counter.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-counter [count]="start" />`;
 
@@ -43,10 +44,10 @@ export const SharedCounter: StoryObj<Args> = {
     const reactCount = await canvas.findByLabelText('React count');
     const angularCount = canvas.getByLabelText('Angular count');
 
-    await userEvent.click(canvas.getByRole('button', { name: 'React +1' }));
+    await userEvent.click(canvas.getByRole('button', { name: t('counter.reactPlus') }));
     await waitFor(() => expect(angularCount).toHaveTextContent('1'));
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Angular +1' }));
+    await userEvent.click(canvas.getByRole('button', { name: t('counter.angularPlus') }));
     await waitFor(() => expect(reactCount).toHaveTextContent('2'));
 
     await updateArgs(ctx, { start: 10 });

@@ -30,9 +30,9 @@ export const Focus: StoryObj = {
   parameters: sourceCode({ 'mui-button.ts': buttonSource, 'usage.html': template }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const muiButton = await canvas.findByRole('button', { name: 'Save' });
+    const muiButton = await canvas.findByRole('button', { name: t('ref.label') });
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Focus the MUI button' }));
+    await userEvent.click(canvas.getByRole('button', { name: t('ref.focus') }));
 
     await expect(muiButton).toHaveFocus();
   },

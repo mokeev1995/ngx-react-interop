@@ -37,7 +37,7 @@ export const Loading: StoryObj<Args> = {
   parameters: sourceCode({ 'mui-busy.ts': busySource, 'usage.html': template }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const button = await canvas.findByRole('button', { name: 'Upload' });
+    const button = await canvas.findByRole('button', { name: t('busy.label') });
     await expect(button).toBeEnabled();
 
     await updateArgs(ctx, { busy: true });

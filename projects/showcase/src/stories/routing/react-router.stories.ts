@@ -13,6 +13,7 @@ import { CatalogShell, catalogRoutes } from '../../examples/catalog-shell';
 import catalogShellSource from '../../examples/catalog-shell.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-catalog-shell />`;
 
@@ -41,21 +42,21 @@ export const SubApp: StoryObj = {
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await canvas.findByText('Start page (Angular)');
+    await canvas.findByText(t('catalog.startPage'));
 
-    await userEvent.click(canvas.getByRole('link', { name: 'Catalog' }));
-    await canvas.findByText('All products');
+    await userEvent.click(canvas.getByRole('link', { name: t('catalog.catalog') }));
+    await canvas.findByText(t('catalog.allProducts'));
 
-    await userEvent.click(canvas.getByRole('link', { name: 'Phones' }));
-    await canvas.findByText('Phones catalog');
+    await userEvent.click(canvas.getByRole('link', { name: t('catalog.phones') }));
+    await canvas.findByText(t('catalog.phonesPage'));
     await waitFor(() =>
-      expect(canvas.getByRole('link', { name: 'Phones' })).toHaveClass('Mui-selected'),
+      expect(canvas.getByRole('link', { name: t('catalog.phones') })).toHaveClass('Mui-selected'),
     );
 
-    await userEvent.click(canvas.getByRole('link', { name: 'Start' }));
-    await canvas.findByText('Start page (Angular)');
+    await userEvent.click(canvas.getByRole('link', { name: t('catalog.start') }));
+    await canvas.findByText(t('catalog.startPage'));
 
-    await userEvent.click(canvas.getByRole('link', { name: 'Catalog' }));
-    await canvas.findByText('All products');
+    await userEvent.click(canvas.getByRole('link', { name: t('catalog.catalog') }));
+    await canvas.findByText(t('catalog.allProducts'));
   },
 };

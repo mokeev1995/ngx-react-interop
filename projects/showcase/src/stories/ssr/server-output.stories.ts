@@ -8,6 +8,7 @@ import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
 import serverConfigSource from '../../../../ssr-app/src/app/app.config.server.ts?raw';
 import serverRoutesSource from '../../../../ssr-app/src/app/app.routes.server.ts?raw';
+import { t } from '../../i18n/t';
 
 const template = `<app-server-output [html]="html" />`;
 
@@ -56,7 +57,7 @@ export const Prerendered: StoryObj<Args> = {
       ),
     );
     // The same iframe element: the story updated in place.
-    await expect(within(ctx.canvasElement).getByTitle('Server-rendered page')).toBe(iframe);
+    await expect(within(ctx.canvasElement).getByTitle(t('ssr.iframeTitle'))).toBe(iframe);
   },
 };
 

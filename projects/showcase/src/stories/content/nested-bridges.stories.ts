@@ -13,6 +13,7 @@ import foldersSource from '../../examples/folders.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-folders [dense]="dense" [sort]="sort" />`;
 
@@ -49,14 +50,16 @@ export const ListAndRadioGroup: StoryObj<Args> = {
   }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const drafts = await canvas.findByRole('button', { name: 'Drafts' });
+    const drafts = await canvas.findByRole('button', { name: t('folders.drafts') });
     await expect(drafts).toHaveClass('MuiListItemButton-dense');
 
     await updateArgs(ctx, { sort: 'sender' });
-    await waitFor(() => expect(canvas.getByRole('radio', { name: 'Sender' })).toBeChecked());
+    await waitFor(() =>
+      expect(canvas.getByRole('radio', { name: t('folders.sender') })).toBeChecked(),
+    );
 
     await userEvent.click(drafts);
-    await userEvent.click(canvas.getByRole('radio', { name: 'Date' }));
+    await userEvent.click(canvas.getByRole('radio', { name: t('folders.date') }));
     await waitFor(() =>
       expect(canvas.getByRole('status')).toHaveTextContent('Drafts, sorted by date'),
     );
@@ -64,6 +67,6 @@ export const ListAndRadioGroup: StoryObj<Args> = {
 
     await updateArgs(ctx, { dense: false });
     await waitFor(() => expect(drafts).not.toHaveClass('MuiListItemButton-dense'));
-    await expect(canvas.getByRole('button', { name: 'Drafts' })).toBe(drafts);
+    await expect(canvas.getByRole('button', { name: t('folders.drafts') })).toBe(drafts);
   },
 };

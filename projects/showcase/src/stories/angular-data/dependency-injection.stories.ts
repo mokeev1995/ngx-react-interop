@@ -12,6 +12,7 @@ import notifierSource from '../../examples/notifier.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-notifier-demo [message]="message" />`;
 
@@ -43,15 +44,15 @@ export const Snackbar: StoryObj<Args> = {
   }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const notify = await canvas.findByRole('button', { name: 'Notify from Angular' });
-    await expect(canvas.queryByText(/Showcase:/)).toBeNull();
+    const notify = await canvas.findByRole('button', { name: t('notifier.notify') });
+    await expect(canvas.queryByText(new RegExp(`${t('notifier.title')}:`))).toBeNull();
 
     await userEvent.click(notify);
-    const snackbar = await canvas.findByText('Showcase: Saved');
+    const snackbar = await canvas.findByText(`${t('notifier.title')}: Saved`);
 
     await updateArgs(ctx, { message: 'Published' });
     await userEvent.click(notify);
-    await waitFor(() => expect(snackbar).toHaveTextContent('Showcase: Published'));
-    await expect(canvas.getByText('Showcase: Published')).toBe(snackbar);
+    await waitFor(() => expect(snackbar).toHaveTextContent(`${t('notifier.title')}: Published`));
+    await expect(canvas.getByText(`${t('notifier.title')}: Published`)).toBe(snackbar);
   },
 };

@@ -11,6 +11,7 @@ import themedSectionSource from '../../examples/themed-section.ts?raw';
 import { muiProviders } from '../../examples/theme-settings';
 import { updateArgs } from '../../testing/update-args';
 import { sourceCode } from '../source';
+import { t } from '../../i18n/t';
 
 const template = `<app-themed-section [mode]="mode" [accent]="accent" />`;
 
@@ -41,14 +42,14 @@ export const SectionTheme: StoryObj<Args> = {
   parameters: sourceCode({ 'themed-section.ts': themedSectionSource, 'usage.html': template }),
   play: async (ctx) => {
     const canvas = within(ctx.canvasElement);
-    const app = await canvas.findByRole('button', { name: 'App theme' });
-    const section = await canvas.findByRole('button', { name: 'Section theme' });
+    const app = await canvas.findByRole('button', { name: t('themed.app') });
+    const section = await canvas.findByRole('button', { name: t('themed.section') });
     await waitFor(() => expect(background(app)).toBe('rgb(25, 118, 210)'));
     await waitFor(() => expect(background(section)).toBe('rgb(255, 152, 0)'));
 
     await updateArgs(ctx, { accent: '#2e7d32' });
     await waitFor(() => expect(background(section)).toBe('rgb(46, 125, 50)'));
     await expect(background(app)).toBe('rgb(25, 118, 210)');
-    await expect(canvas.getByRole('button', { name: 'Section theme' })).toBe(section);
+    await expect(canvas.getByRole('button', { name: t('themed.section') })).toBe(section);
   },
 };
