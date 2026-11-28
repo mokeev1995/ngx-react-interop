@@ -26,4 +26,4 @@ Publishing is outward-facing: confirm with the user before `npm publish` or push
    Run the README quick start verbatim, `ng build`, serve `dist/smoke/browser` and click the button (the Angular counter must update and the MUI theme must apply).
    Also smoke-test SSR: create a second app with `--ssr`, add `provideReactInteropServer()` to `app.config.server.ts`, `ng build`, start `node dist/smoke/server/server.mjs` and check with `curl` that the HTML contains the React markup (for example `MuiButton-root`).
 5. Commit `chore(release): x.y.z`, tag `vx.y.z` (after user confirmation).
-6. Publish from `dist/ngx-react-interop` (`npm publish --provenance --access public`), or let the `release` GitHub workflow do it on the tag.
+6. Let the `release` GitHub workflow publish on the tag. It uses npm trusted publishing (OIDC, no token): the trusted publisher on npmjs.com must match repo `mokeev1995/ngx-react-interop`, workflow `release.yml` and environment `github-pages`, and the job needs `id-token: write` and npm ≥ 11.5.1. Do not publish from a laptop.
