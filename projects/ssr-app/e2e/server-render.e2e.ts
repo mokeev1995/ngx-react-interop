@@ -14,6 +14,11 @@ describe('server rendering', () => {
     expect(html).not.toContain('nri-ssr-portal');
   });
 
+  it('renders a reactSlot template at the slot position without JavaScript', async () => {
+    const html = await (await fetch(`${BASE_URL}/`)).text();
+    expect(html).toMatch(/MuiButton-startIcon[^>]*>(?:<[^>]*>)*<span class="slot-icon">/);
+  });
+
   it('keeps the component styles on every request (per-request Emotion cache)', async () => {
     for (let i = 0; i < 3; i++) {
       const html = await (await fetch(`${BASE_URL}/`)).text();
