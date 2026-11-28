@@ -89,7 +89,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 - Resource loaders settle over several microtasks: wait a macrotask (`setTimeout`) before `flush()`.
 - Storybook (see ADR 0005):
   - Stories render through an explicit `render` template and are not driven by `component` args. With `component` set, Storybook overwrites signal `output()` fields with arg spies.
-  - Change args in `play` only through `updateArgs(ctx, {...})` from `src/testing/update-args.ts`. It works both in the real preview and under `addon-vitest`.
+  - Change args in `play` only through `updateArgs(ctx, {...})` from `src/testing/update-args.ts`. It works both in the real preview and under `addon-vitest`. The manager keeps changed args in the URL; `preview.ts` resets them once `play` has finished (`trackStartArgs`), so a reload does not start a story with args the test changed. To check stories by hand, give the preview focus first (`userEvent` needs it).
   - `.storybook/main.ts` must keep the absolute `tsconfig` path. Otherwise signal inputs and outputs are silently not bound.
   - Every story is listed in `src/stories/scenarios.ts`; the test-only story `scenario-matrix.stories.ts` (tag `!dev`) enforces it.
 - `injectReactComponent` reads the component instance from its `ChangeDetectorRef` view context (internal Angular API, ADR 0002); keep that in `injectComponentInstance()` only.

@@ -1,5 +1,11 @@
 import type { StoryContext } from '@storybook/angular-vite';
-import { STORY_ARGS_UPDATED, UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
+import {
+  RESET_STORY_ARGS,
+  STORY_FINISHED,
+  STORY_RENDER_PHASE_CHANGED,
+  STORY_ARGS_UPDATED,
+  UPDATE_STORY_ARGS,
+} from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
 
 type RenderToCanvas = (renderContext: object, canvasElement: HTMLElement) => Promise<unknown>;
@@ -30,6 +36,7 @@ export async function updateArgs<TArgs>(
         }
       };
       channel.on(STORY_ARGS_UPDATED, onUpdated);
+      dirtyStories.add(context.id);
       channel.emit(UPDATE_STORY_ARGS, { storyId: context.id, updatedArgs });
     });
     return;
@@ -58,4 +65,55 @@ export async function updateArgs<TArgs>(
     },
     context.canvasElement,
   );
+}
+
+/** Stories whose args differ from the initial ones (set by `updateArgs` or taken from the URL). */
+const dirtyStories = new Set<string>();
+
+/**
+ * Global `beforeEach`: remembers that a story starts with args that differ from the initial ones
+ * (the Storybook manager keeps changed args in the URL).
+ */
+export function trackStartArgs<TArgs>(context: StoryContext<TArgs>): void {
+  resetArgsWhenStoryFinishes();
+  const args = context.args as Record<string, unknown>;
+  const initialArgs = context.initialArgs as Record<string, unknown>;
+  if (
+    Object.keys(initialArgs).some((n) => JSON.stringify(args[n]) !== JSON.stringify(initialArgs[n]))
+  ) {
+    dirtyStories.add(context.id);
+  }
+}
+
+interface RenderPhase {
+  readonly storyId: string;
+  readonly newPhase: string;
+}
+
+let listening = false;
+/**
+ * A `play` function changes args (`updateArgs`) and the Storybook manager keeps changed args in
+ * the URL, so reloading the page or coming back to the link would start the story with the
+ * changed args and fail the first assertion. When the `play` function of a story has finished, this
+ * resets the args, and with them the URL and the Controls panel. Registered by the first `trackStartArgs`
+ * call (the preview does not exist yet when `preview.ts` is evaluated).
+ * The preview applies a reset only after the render finished, so it cannot be done before `play`
+ * without breaking it, and `afterEach` is no use: it also runs after every args re-render.
+ * Only in a real preview: test runs always start from the initial args.
+ */
+function resetArgsWhenStoryFinishes(): void {
+  if (listening || !('__STORYBOOK_PREVIEW__' in globalThis)) return;
+  listening = true;
+  const channel = addons.getChannel();
+  const played = new Set<string>();
+  channel.on(STORY_RENDER_PHASE_CHANGED, ({ storyId, newPhase }: RenderPhase) => {
+    if (newPhase === 'played') played.add(storyId);
+  });
+  // `storyFinished` also follows every args re-render made by `play` itself, so a reset is only
+  // safe once `play` has finished (phase `played`) or has failed.
+  channel.on(STORY_FINISHED, ({ storyId, status }: { storyId: string; status: string }) => {
+    if ((played.delete(storyId) || status !== 'success') && dirtyStories.delete(storyId)) {
+      channel.emit(RESET_STORY_ARGS, { storyId });
+    }
+  });
 }
