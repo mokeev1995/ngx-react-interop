@@ -22,8 +22,12 @@ jobs:
           node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
-      - name: Use npm with trusted publishing support (11.5.1+)
-        run: npm install -g npm@^11.5.1
+      - name: Ensure npm supports trusted publishing (11.5.1+)
+        run: |
+          if ! npx --yes semver -r '>=11.5.1' "$(npm -v)" > /dev/null; then
+            npm install -g npm@latest
+          fi
+          npm -v
       - run: npm ci
       - name: Check tag matches package version
         run: test "v$(node -p "require('./projects/ngx-react-interop/package.json').version")" = "${GITHUB_REF_NAME}"
