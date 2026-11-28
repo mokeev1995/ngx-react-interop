@@ -1,16 +1,34 @@
 {
   "name": "ngx-react-interop",
   "version": "0.0.1",
-  "description": "Use React components (e.g. MUI) in zoneless, signal-based Angular apps: shared React contexts, DI/signals/RxJS hooks, forms and routing bridges.",
+  "description": "Use React 19 components (MUI and others) in zoneless, signal-based Angular 22+ apps: signal inputs become props, shared React context, DI/signals/RxJS hooks, forms, routing and SSR/prerendering.",
   "license": "MIT",
+  "author": "Andrey Mokeev (https://github.com/mokeev1995)",
+  "homepage": "https://github.com/mokeev1995/ngx-react-interop#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mokeev1995/ngx-react-interop.git",
+    "directory": "projects/ngx-react-interop"
+  },
+  "bugs": {
+    "url": "https://github.com/mokeev1995/ngx-react-interop/issues"
+  },
   "keywords": [
     "angular",
     "react",
     "interop",
+    "angular-react",
+    "react-in-angular",
     "signals",
     "zoneless",
     "mui",
-    "bridge"
+    "material-ui",
+    "bridge",
+    "ssr",
+    "prerender",
+    "react-router",
+    "tanstack-router",
+    "typescript"
   ],
   "peerDependencies": {
     "@angular/common": ">=22.0.0",
