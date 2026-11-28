@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-29
+
 ### Changed
 
 - Release workflow publishes with npm trusted publishing (OIDC) instead of a long-lived `NPM_TOKEN`.
