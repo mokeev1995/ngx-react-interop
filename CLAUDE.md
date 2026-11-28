@@ -98,6 +98,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 
 - Showcase texts are English/Russian. No literal user-visible strings in `projects/showcase/src/examples`: add the key to both languages in `src/i18n/messages.ts`, use `t()` (Angular, expose it as `protected readonly t = t`) or `useT()` (React).
 - Guides are MDX with `<En>` and `<Ru>` bodies (`src/i18n/docs.tsx`). Story tests and `play` functions run in English; Russian variants are `globals: { locale: 'ru' }` stories tagged `!dev`.
+- Sidebar labels are translated in the manager (`.storybook/manager.ts`) from `src/i18n/sidebar.ts`, keyed by the English name. A new story title, story name or guide needs an entry there; the scenario matrix fails on a missing story label.
 
 ## Don't
 

@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - Server rendering and prerendering (ADR 0013): `ngx-react-interop/server` with `provideReactInteropServer({ timeout })` puts the markup of bridged React components into SSR and prerendered HTML (root providers, scopes, parent React context, Angular content as `children`, slots, `AngularTemplate`/`AngularComponent`, routing and forms hooks). The browser takes over without a flash of empty hosts; errors and timeouts never break the response. New optional peer dependency: `@angular/platform-server`. Guide: _Server rendering_.
+- Showcase: Storybook sidebar labels (groups, components, stories, guides) follow the toolbar language.
 - Documentation: Getting started, Core concepts, Recipes, Troubleshooting and Compatibility/SSR guides; TypeDoc API reference (`npm run docs:api`).
 - `ngx-react-interop/testing`: `provideReactInteropTesting()` (act environment and StrictMode) and `flushReact()` for testing bridge components.
 - Routing (Angular Router owns the URL, ADR 0006/0010): `ngx-react-interop/router` (`AngularLocationSource`, `useAngularLocation`, `useAngularNavigate`, `useRouteParams`, `useQueryParams`, `useRouteData`, `AngularLink`), `ngx-react-interop/react-router` (`AngularRouter`, `withReactRouter`) and `ngx-react-interop/tanstack-router` (`createAngularHistory`). Navigation from React runs Angular guards and resolvers; cancelled navigation never reaches React.

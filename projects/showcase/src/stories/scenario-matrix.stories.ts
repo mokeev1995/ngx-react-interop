@@ -8,6 +8,7 @@ import * as server from 'ngx-react-interop/server';
 import * as tanstackRouter from 'ngx-react-interop/tanstack-router';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import { expect } from 'storybook/test';
+import { sidebarRu } from '../i18n/sidebar';
 import { scenarios } from './scenarios';
 
 interface StoryAnnotations {
@@ -77,6 +78,17 @@ export const Complete: StoryObj = {
         .map(([name]) => `${id}: ${name}`),
     );
     await expect(argsWithoutControls).toEqual([]);
+
+    // Every sidebar label (title segments and story names) has a Russian translation.
+    const labels = new Set(
+      Object.values(modules).flatMap((module) => [
+        ...module.default.title.split('/'),
+        ...Object.keys(module)
+          .filter((name) => name !== 'default' && name !== '__namedExportsOrder')
+          .filter((name) => !name.startsWith('_')),
+      ]),
+    );
+    await expect([...labels].filter((label) => !(label in sidebarRu))).toEqual([]);
 
     const covered = new Set(scenarios.flatMap((s) => s.api));
     const exports = [core, react, forms, router, reactRouter, tanstackRouter, server].flatMap((m) =>
