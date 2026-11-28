@@ -7,6 +7,10 @@ description: Write Storybook stories, MDX guides and TSDoc for ngx-react-interop
 
 Every supported scenario has at least one **working MUI story** with its code shown.
 
+## SSR fixtures
+
+The `SSR/Server output` story shows real prerendered output of `projects/ssr-app` (`stories/ssr/fixtures/*.html`). After changing server rendering or `ssr-app` pages regenerate them with `UPDATE_SSR_FIXTURES=1 npm run test:ssr`.
+
 ## Story rules (see ADR 0005 for why)
 
 - File: `projects/showcase/src/stories/<area>/<scenario>.stories.ts`. Title: `<Area>/<Scenario>`.

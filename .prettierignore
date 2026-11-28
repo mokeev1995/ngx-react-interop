@@ -4,3 +4,4 @@ storybook-static
 .angular
 node_modules
 package-lock.json
+projects/showcase/src/stories/ssr/fixtures/

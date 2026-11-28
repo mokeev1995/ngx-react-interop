@@ -4,6 +4,7 @@ import * as forms from 'ngx-react-interop/forms';
 import * as react from 'ngx-react-interop/react';
 import * as reactRouter from 'ngx-react-interop/react-router';
 import * as router from 'ngx-react-interop/router';
+import * as server from 'ngx-react-interop/server';
 import * as tanstackRouter from 'ngx-react-interop/tanstack-router';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import { expect } from 'storybook/test';
@@ -78,7 +79,7 @@ export const Complete: StoryObj = {
     await expect(argsWithoutControls).toEqual([]);
 
     const covered = new Set(scenarios.flatMap((s) => s.api));
-    const exports = [core, react, forms, router, reactRouter, tanstackRouter].flatMap((m) =>
+    const exports = [core, react, forms, router, reactRouter, tanstackRouter, server].flatMap((m) =>
       // `ɵ` exports are framework plumbing (Angular's convention), not user-facing API.
       Object.keys(m).filter((name) => !name.startsWith('ɵ')),
     );

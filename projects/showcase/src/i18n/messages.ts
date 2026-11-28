@@ -22,6 +22,8 @@ const en = {
   'errors.unstable': 'UnstableCard failed to render',
   'errors.fine': 'Rendering fine',
   'errors.neighbour': 'Unaffected neighbour',
+  'ssr.caption': 'Server output, shown without JavaScript:',
+  'ssr.iframeTitle': 'Server-rendered page',
   'folders.state': '{selected}, sorted by {sort}',
   'folders.state.label': 'Angular state:',
   'folders.date': 'Date',
@@ -170,6 +172,8 @@ const ru: Record<MessageKey, string> = {
   'store.filter': 'Фильтр',
   'store.sections': 'Разделы',
   'store.store': 'Магазин',
+  'ssr.caption': 'Ответ сервера, показан без JavaScript:',
+  'ssr.iframeTitle': 'Страница, отрендеренная на сервере',
 };
 
 /** All user-visible strings of the examples, per language. Add a key to `en` and `ru` together. */

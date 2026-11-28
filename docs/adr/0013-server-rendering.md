@@ -1,8 +1,8 @@
 # 0013 — Server rendering and prerendering of bridges
 
-**Status:** Proposed · 2026-11-27 · will supersede [0004](0004-ssr.md) when accepted
+**Status:** Accepted · 2026-11-28 · supersedes [0004](0004-ssr.md)
 
-Implementation plan: [`docs/ssr-plan.md`](../ssr-plan.md). This record becomes _Accepted_ after the Phase S0 spikes; their results go into _Spike results_ below.
+Implementation plan: [`docs/ssr-plan.md`](../ssr-plan.md). The Phase S0 spikes passed (see _Spike results_) and the design is implemented.
 
 ## Context
 

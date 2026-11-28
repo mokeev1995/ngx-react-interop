@@ -118,7 +118,7 @@ browser history ⇄ Angular Router (владелец)
 - **Распределение URL между роутерами (документируется как основной паттерн):** Angular владеет верхними сегментами; React-подприложение монтируется на wildcard-маршрут (`{ path: 'catalog', children: [{ path: '**', component: CatalogReactApp }] }`), `basename/basepath` вычисляется из `ActivatedRoute` автоматически (`basename: 'auto'`), переходы между зонами — обычные ссылки любого роутера.
 - Каждый адаптер — отдельный entry point со своими тестами, stories и гайдом; никакого смешения в одном модуле (SRP, tree-shaking, optional peer deps).
 
-### 7. SSR — только задел (не реализуем)
+### 7. SSR — задел, позже реализован (см. [`ssr-plan.md`](ssr-plan.md), ADR 0013)
 
 - ADR `docs/adr/0004-ssr.md`: почему порталы не работают в `renderToString`, варианты будущего (per-host `renderToString` на сервере + `hydrateRoot`/миграция в единый root на клиенте).
 - Требования к коду уже сейчас: никакого `window/document` на уровне модуля; DOM только через `DOCUMENT`; создание root — только в браузере (`afterNextRender`/`isPlatformBrowser`); на сервере мост рендерит пустой хост без ошибок (покрыть тестом с `PLATFORM_ID = 'server'`).
@@ -277,7 +277,7 @@ angular-react-interop/
 
 ### Бэклог (post-MVP, вне плана)
 
-SSR + гидратация · React Router data mode (loaders/actions) и TanStack loaders поверх Angular resolvers · schematics `ng add ngx-react-interop` и `ng g ngx-react-interop:bridge` (генерация моста из React-компонента) · интеграция `resource` с React Suspense · DevTools-хелперы.
+SSR и prerender реализованы (ADR 0013, [`ssr-plan.md`](ssr-plan.md)); настоящая React-гидрация — фаза H того плана · React Router data mode (loaders/actions) и TanStack loaders поверх Angular resolvers · schematics `ng add ngx-react-interop` и `ng g ngx-react-interop:bridge` (генерация моста из React-компонента) · интеграция `resource` с React Suspense · DevTools-хелперы.
 
 ---
 

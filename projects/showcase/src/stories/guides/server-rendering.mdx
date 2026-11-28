@@ -1,4 +1,5 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ServerOutput from '../ssr/server-output.stories';
 
 import { En, Ru } from '../../i18n/docs';
 
@@ -38,6 +39,16 @@ export const config = mergeApplicationConfig(appConfig, serverConfig);
 3. In the browser Angular hydrates the page and clears the bridge hosts; React renders them again in the same task, so no frame shows an empty host. There is no React hydration: the React DOM is re-created.
 
 A render error or a timeout never breaks the response: the problem is reported to `ErrorHandler` and the bridge keeps its Angular content.
+
+## What the server sends
+
+The page below is the real prerendered output of the SSR test app, shown without running any script.
+
+<Canvas of={ServerOutput.Prerendered} sourceState="shown" />
+
+## Prerendering
+
+`RenderMode.Prerender` runs the same code at build time (`outputMode: 'static'`); use `getPrerenderParams` for routes with parameters. Add `provideClientHydration()` (with `withEventReplay()` / `withIncrementalHydration()` if you like) as usual.
 
 ## Limits
 
@@ -114,6 +125,16 @@ export const config = mergeApplicationConfig(appConfig, serverConfig);
 3. В браузере Angular гидрирует страницу и очищает хосты мостов; React рендерит их заново в той же задаче, поэтому ни один кадр не показывает пустой хост. Гидрации React нет: DOM React пересоздаётся.
 
 Ошибка рендера или таймаут никогда не ломают ответ: проблема уходит в `ErrorHandler`, а мост остаётся с Angular-контентом.
+
+## Что отправляет сервер
+
+Страница ниже — настоящий prerender-вывод тестового SSR-приложения, показанный без запуска скриптов.
+
+<Canvas of={ServerOutput.PrerenderedRussian} sourceState="shown" />
+
+## Prerender
+
+`RenderMode.Prerender` выполняет тот же код на этапе сборки (`outputMode: 'static'`); для маршрутов с параметрами используйте `getPrerenderParams`. `provideClientHydration()` (при желании с `withEventReplay()` / `withIncrementalHydration()`) добавляется как обычно.
 
 ## Ограничения
 

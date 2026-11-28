@@ -26,6 +26,12 @@ import { En, Ru } from '../../i18n/docs';
 
 **Does it work with SSR?** Yes: add `provideReactInteropServer()` to the server config; see the _Server rendering_ guide.
 
+**Why is Angular content inside a bridge re-created in the browser?** Bridge hosts are marked `ngSkipHydration` on the server, so Angular does not hydrate them; React renders them again when the client starts. Keep bridges as leaves and build the layout from Angular elements.
+
+**Why did my `<title>` or `<meta>` from React disappear?** React 19 hoists them to the document head, which the server render ignores. Use Angular's `Title` and `Meta`.
+
+**The server responds slowly.** React waits for Suspense data on the server, up to `provideReactInteropServer({ timeout })` (5000 ms by default). Components still pending then render nothing and keep their Angular content; the timeout is reported to `ErrorHandler`.
+
 **Can the React root be Shadow DOM?** No: Emotion styles live in `document.head`.
 
 </En>
@@ -51,6 +57,12 @@ import { En, Ru } from '../../i18n/docs';
 **Storybook показывает ошибку оптимизации зависимостей (NG0203) после добавления импортов.** Кэш Vite устарел; перезапустите Storybook. `.storybook/main.ts` заранее собирает пакеты, найденные в импортах.
 
 **Работает ли это с SSR?** Да: добавьте `provideReactInteropServer()` в серверный конфиг; см. гайд _Server rendering_.
+
+**Почему Angular-контент внутри моста пересоздаётся в браузере?** Хосты мостов помечены `ngSkipHydration` на сервере, поэтому Angular их не гидрирует; React рендерит их заново при запуске клиента. Делайте мосты «листьями», а раскладку собирайте из Angular-элементов.
+
+**Почему пропал `<title>` или `<meta>` из React?** React 19 поднимает их в head документа, а серверный рендер это игнорирует. Используйте `Title` и `Meta` из Angular.
+
+**Сервер отвечает медленно.** На сервере React ждёт Suspense-данные не дольше `provideReactInteropServer({ timeout })` (по умолчанию 5000 мс). Компоненты, которые ещё ждут, ничего не рендерят и сохраняют Angular-контент; таймаут уходит в `ErrorHandler`.
 
 **Может ли корень React быть в Shadow DOM?** Нет: стили Emotion живут в `document.head`.
 

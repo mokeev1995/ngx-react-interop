@@ -37,6 +37,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 | Showcase app                          | `npm start` (port 4200)                                                    |
 | Lint / format / types                 | `npm run lint` · `npm run format` · `npm run typecheck`                    |
 | Build library + package checks        | `npm run build && npm run check:package`                                   |
+| SSR app build + E2E (Node, Chromium)  | `npm run test:ssr`                                                         |
 | **All gates**                         | `npm run verify`                                                           |
 
 ## Non-negotiable rules
@@ -70,10 +71,13 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 - Effects must be StrictMode-safe: subscribe and clean up symmetrically; never assume a single mount.
 - External state goes through `useSyncExternalStore`.
 
-### SSR-safety (SSR is not implemented, but must stay possible)
+### SSR (ADR 0013)
 
-- No `window` or `document` access at module top level. Get the DOM through `inject(DOCUMENT)`.
-- Create the React root only in the browser. On the server a bridge renders an empty host without throwing.
+- Server rendering lives in `ngx-react-interop/server`. Server-only code (`react-dom/static`, `@angular/platform-server`) is imported there and nowhere else.
+- Bridges, scopes and slots mount only through `afterHostRender()`; ESLint bans `afterNextRender` in the library.
+- Side effects during React render are allowed only in the server branch, where `use(ɵServerRenderContext) !== null`.
+- No `window` or `document` access at module top level. Get the DOM through `inject(DOCUMENT)`. The server DOM (domino) has no `Element.append()`/`prepend()`/`replaceWith()`, no iterable `NodeList` and no global `Node`: use `appendChild`, `insertBefore`, `removeChild`, `Array.from` in code that runs on the server.
+- Check a bridge with a new kind of content or slots on a page of `projects/ssr-app` (`npm run test:ssr`).
 
 ## Testing notes
 

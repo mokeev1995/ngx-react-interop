@@ -83,6 +83,22 @@ export class MuiButton {
 <mui-button variant="contained" (clicked)="save()">Save</mui-button>
 ```
 
+## SSR and prerendering
+
+Add `provideReactInteropServer()` to the server config and the HTML that Angular SSR and prerendering produce contains the markup of your React components, with their providers and context applied. The browser takes over without a flash; nothing changes for client-side rendering.
+
+```ts
+// app.config.server.ts
+import { provideServerRendering, withRoutes } from '@angular/ssr';
+import { provideReactInteropServer } from 'ngx-react-interop/server';
+
+const serverConfig: ApplicationConfig = {
+  providers: [provideServerRendering(withRoutes(serverRoutes)), provideReactInteropServer()],
+};
+```
+
+It needs `@angular/platform-server` (an optional peer dependency). See the _Server rendering_ guide for how it works, limits and recipes (MUI and Emotion included).
+
 ## Entry points
 
 | Import                              | Contents                                        |
@@ -94,6 +110,7 @@ export class MuiButton {
 | `ngx-react-interop/react-router`    | React Router adapter                            |
 | `ngx-react-interop/tanstack-router` | TanStack Router adapter                         |
 | `ngx-react-interop/testing`         | test helpers                                    |
+| `ngx-react-interop/server`          | SSR and prerendering of bridges                 |
 
 ## Documentation
 

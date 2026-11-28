@@ -14,6 +14,10 @@ description: Red-green-refactor workflow for ngx-react-interop. Use before writi
 4. **Refactor.** Remove duplication and improve names with the tests green. Re-run the file, then `npm test`.
 5. Repeat until the list is done. Then `npm run test:coverage` (≥ 90% gate).
 
+## Server rendering tests
+
+To test server output use `renderOnServer(Component, providers)` from `projects/ngx-react-interop/test/server.ts` (jsdom DOM, `PLATFORM_ID = 'server'`, `provideReactInteropServer()`). Specs that need the real server DOM (`renderApplication`) are named `*.server.spec.ts`, one scenario per file (Angular keeps hydration state in module globals).
+
 ## Templates
 
 Angular host + React (zoneless):

@@ -12,7 +12,11 @@ afterAll(async () => browser.close());
  * Counts painted frames in which a bridge host is empty. The check runs in a task after the
  * frame (all animation-frame callbacks, Angular's included, have run and the frame is painted).
  */
+/** Root element of each kind of bridge on the demo page. */
+const REACT_ROOT = '.MuiButton-root, .MuiList-root, .MuiListItemButton-root';
+
 const FRAME_RECORDER = `
+  const REACT_ROOT = '${REACT_ROOT}';
   window.__badFrames = 0;
   window.__frames = 0;
   (function frame() {
@@ -20,7 +24,7 @@ const FRAME_RECORDER = `
       setTimeout(() => {
         window.__frames++;
         const hosts = document.querySelectorAll('[data-nri-ssr]');
-        if ([...hosts].some((host) => !host.querySelector('.MuiButton-root'))) window.__badFrames++;
+        if ([...hosts].some((host) => !host.querySelector(REACT_ROOT))) window.__badFrames++;
       }, 0);
       frame();
     });
@@ -53,11 +57,14 @@ describe.each(['/', '/prerendered'])('takeover of %s', (path) => {
     expect(problems.filter((p) => !/favicon/.test(p))).toEqual([]);
     expect(await page.locator('nri-ssr-portal').count()).toBe(0);
     for (const host of await page.locator('[data-nri-ssr]').all()) {
-      expect(await host.locator('.MuiButton-root').count()).toBe(1);
+      // One React root per host (style elements are Emotion's, not content).
+      expect(await host.locator(':scope > :not(style)').count()).toBe(1);
     }
 
-    await page.locator('mui-button button').click();
-    await expect.poll(() => page.locator('mui-button button').textContent()).toContain('Clicked 1');
+    await page.locator('mui-button button').first().click();
+    await expect
+      .poll(() => page.locator('mui-button button').first().textContent())
+      .toContain('Clicked 1');
     await context.close();
   });
 

@@ -149,4 +149,9 @@ export const scenarios: readonly Scenario[] = [
     api: ['createAngularHistory'],
     stories: ['routing-tanstack-router--sub-app'],
   },
+  {
+    name: 'Server-side rendering and prerendering',
+    api: ['provideReactInteropServer'],
+    stories: ['ssr-server-output--prerendered'],
+  },
 ];

@@ -1,6 +1,6 @@
 # План: SSR и prerender в `ngx-react-interop`
 
-> Статус: **в реализации: S0–S6 выполнены** (S7 впереди; ssr-app пока содержит маршруты `/`, `/prerendered`, `/client`). Решение записано в черновике ADR [0013](adr/0013-server-rendering.md) (_Proposed_). Заменяет раздел «SSR — только задел» из [`plan.md`](plan.md) и ADR [0004](adr/0004-ssr.md) (после реализации 0004 получает статус _Superseded by 0013_).
+> Статус: **реализовано: S0–S7 выполнены**, фаза H — бэклог ( ssr-app пока содержит маршруты `/`, `/prerendered`, `/client`). Решение записано в черновике ADR [0013](adr/0013-server-rendering.md) (_Proposed_). Заменяет раздел «SSR — только задел» из [`plan.md`](plan.md) и ADR [0004](adr/0004-ssr.md) (после реализации 0004 получает статус _Superseded by 0013_).
 > Язык кода, TSDoc, ADR и сообщений коммитов — английский (как во всём репозитории). Этот документ — на русском, как `plan.md`.
 
 ---
@@ -877,18 +877,18 @@ E2E (`projects/ssr-app/e2e/takeover.e2e.ts`):
 
 ## 9. Итоговый чек-лист (Definition of Done всей работы)
 
-- [ ] Все тесты фаз S2–S7 существуют и зелёные; покрытие библиотеки ≥ 90 % (включая `/server`).
-- [ ] `npm run verify` зелёный, включая `test:ssr`.
-- [ ] Ни одного существующего теста, проверяющего CSR, не пришлось ослабить.
-- [ ] `ngx-react-interop/server` в `exports`, `typedoc.json`, `entry-points.spec.ts`; `publint` и `attw` без ошибок; `@angular/platform-server` — optional peer.
-- [ ] Браузерный бандл `ssr-app` не содержит серверного кода React.
-- [ ] TSDoc у `provideReactInteropServer` и `ReactInteropServerOptions` с примером; у всех `ɵ`-экспортов — `@internal`.
-- [ ] Story `SSR/Server output` с кодом, `play`, проверкой args без ремаунта, русским вариантом; сценарий в `scenarios.ts`; матрица зелёная.
-- [ ] MDX-гайд (En/Ru), обновлённые Compatibility/Troubleshooting, README.
-- [ ] ADR 0013 Accepted, ADR 0004 Superseded, таблица ADR обновлена.
-- [ ] `CHANGELOG.md` (_Unreleased_), `CLAUDE.md`, скиллы обновлены.
-- [ ] Ручная проверка: `ng serve ssr-app` — все страницы из таблицы S1 работают; с выключенным JS в Chrome DevTools страница `/` показывает MUI-разметку.
-- [ ] Ничего не закоммичено без просьбы пользователя.
+- [x] Все тесты фаз S2–S7 существуют и зелёные; покрытие библиотеки ≥ 90 % (включая `/server`).
+- [x] `npm run verify` зелёный, включая `test:ssr`.
+- [x] Ни одного существующего теста, проверяющего CSR, не пришлось ослабить.
+- [x] `ngx-react-interop/server` в `exports`, `typedoc.json`, `entry-points.spec.ts`; `publint` и `attw` без ошибок; `@angular/platform-server` — optional peer.
+- [x] Браузерный бандл `ssr-app` не содержит серверного кода React.
+- [x] TSDoc у `provideReactInteropServer` и `ReactInteropServerOptions` с примером; у всех `ɵ`-экспортов — `@internal`.
+- [x] Story `SSR/Server output` с кодом, `play`, проверкой args без ремаунта, русским вариантом; сценарий в `scenarios.ts`; матрица зелёная.
+- [x] MDX-гайд (En/Ru), обновлённые Compatibility/Troubleshooting, README.
+- [x] ADR 0013 Accepted, ADR 0004 Superseded, таблица ADR обновлена.
+- [x] `CHANGELOG.md` (_Unreleased_), `CLAUDE.md`, скиллы обновлены.
+- [x] Ручная проверка: `ng serve ssr-app` — все страницы из таблицы S1 работают; с выключенным JS в Chrome DevTools страница `/` показывает MUI-разметку.
+- [x] Ничего не закоммичено без просьбы пользователя.
 
 ---
 
