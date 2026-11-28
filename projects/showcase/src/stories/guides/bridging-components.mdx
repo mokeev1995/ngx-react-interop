@@ -4,6 +4,7 @@ import * as TwoWay from '../bridges/two-way-binding.stories';
 import * as AdHoc from '../bridges/ad-hoc.stories';
 import * as Ref from '../bridges/ref.stories';
 import * as Directives from '../bridges/props-from-directives.stories';
+import * as Collected from '../bridges/collected-children.stories';
 
 import { En, Ru } from '../../i18n/docs';
 
@@ -60,6 +61,14 @@ For one-off usages, `<react-component [component] [props]>` renders any React co
 Directives on a bridge host can add props with `contributeReactProps(() => props)`, without changing the bridge. This is how integrations (forms, routing) plug in. Merge order, later wins: mapped inputs and outputs → contributed props (in directive creation order) → the bridge's `props` option.
 
 <Canvas of={Directives.Loading} sourceState="shown" />
+
+## Children that a React parent clones
+
+Some React parents clone, count or index their children: MUI `Tabs`, `Select`, `Stepper`, `FormControlLabel` (its `control`). A bridged child renders as its own portal, so such a parent sees one opaque child. The same approach helps where the DOM structure matters: lists (`ul > li`), tables and SVG composition.
+
+Let the parent render its children. The child calls `injectReactProps(Component)` instead of `injectReactComponent`: it gets the same props (inputs, outputs, `model()`s, props contributed by directives, the `props` option) as a signal and renders nothing. The parent collects the children with `contentChildren()` and passes `createElement(Component, child.props())` as `children`. `@for` and `@if` over the children keep working.
+
+<Canvas of={Collected.Tabs} sourceState="shown" />
 
 ## Notes
 
@@ -121,6 +130,14 @@ Props обновляются **на месте**: React-компонент пе�
 Директивы на хосте моста могут добавлять props через `contributeReactProps(() => props)`, не меняя сам мост. Так подключаются интеграции (формы, роутинг). Порядок слияния, последний побеждает: отображённые inputs и outputs → добавленные props (в порядке создания директив) → опция `props` моста.
 
 <Canvas of={Directives.Loading} sourceState="shown" />
+
+## Дети, которых клонирует React-родитель
+
+Некоторые React-родители клонируют, считают или нумеруют своих детей: MUI `Tabs`, `Select`, `Stepper`, `FormControlLabel` (его `control`). Дочерний мост рендерится отдельным порталом, и такой родитель видит одного непрозрачного ребёнка. Тот же подход помогает там, где важна структура DOM: списки (`ul > li`), таблицы и композиция SVG.
+
+Пусть детей рендерит родитель. Ребёнок вызывает `injectReactProps(Component)` вместо `injectReactComponent`: он получает те же props (inputs, outputs, `model()`, props от директив, опцию `props`) в виде сигнала и сам ничего не рендерит. Родитель собирает детей через `contentChildren()` и передаёт `createElement(Component, child.props())` в `children`. `@for` и `@if` над детьми работают как обычно.
+
+<Canvas of={Collected.Tabs} sourceState="shown" />
 
 ## Заметки
 
