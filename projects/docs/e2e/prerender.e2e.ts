@@ -23,6 +23,7 @@ describe('prerendered docs', () => {
 
   it('prerenders the root as the English introduction and Russian pages with lang="ru"', () => {
     expect(read('index.html')).toContain('lang="en"');
+    expect(read('index.html')).toContain('data-theme="auto"');
     expect(read('index.html')).toContain('Introduction');
     expect(read('ru/introduction/index.html')).toContain('lang="ru"');
   });

@@ -79,6 +79,53 @@ describe('docs site', () => {
     }
   });
 
+  it('cycles auto, light and dark, keeps the text readable and remembers the theme', async () => {
+    const context = await browser.newContext({ colorScheme: 'dark' });
+    const page = await context.newPage();
+    await page.goto(BASE_URL + '/en/introduction');
+    const toggle = page.locator('ng-doc-theme-toggle button');
+    const html = page.locator('html');
+    const colors = async () => ({
+      background: await html.evaluate((el) => getComputedStyle(el).backgroundColor),
+      heading: await page
+        .locator('h1')
+        .first()
+        .evaluate((el) => getComputedStyle(el).color),
+    });
+    await page.locator('h1').first().waitFor();
+
+    // Auto is the default and follows the system (dark here).
+    await expect.poll(() => html.getAttribute('data-theme')).toBe('auto');
+    const auto = await colors();
+    expect(auto.background).not.toBe('rgb(255, 255, 255)');
+
+    await toggle.click();
+    await expect.poll(() => html.getAttribute('data-theme')).toBeNull();
+    expect((await colors()).background).toBe('rgb(255, 255, 255)');
+
+    await toggle.click();
+    await expect.poll(() => html.getAttribute('data-theme')).toBe('dark');
+    // The page text is light on the dark background, not MUI's dark text.
+    expect(await colors()).toEqual(auto);
+
+    await page.reload();
+    await expect.poll(() => html.getAttribute('data-theme')).toBe('dark');
+    await context.close();
+  });
+
+  it('follows the system colour scheme in the auto theme', async () => {
+    const context = await browser.newContext({ colorScheme: 'light' });
+    const page = await context.newPage();
+    await page.goto(BASE_URL + '/en/introduction');
+    await expect.poll(() => page.locator('html').getAttribute('data-theme')).toBe('auto');
+    const background = () =>
+      page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+    expect(await background()).toBe('rgb(255, 255, 255)');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect.poll(background).not.toBe('rgb(255, 255, 255)');
+    await context.close();
+  });
+
   it('shows the repository as an icon link', async () => {
     const { page } = await open('/en/introduction');
     const link = page.getByRole('link', { name: 'GitHub repository' });

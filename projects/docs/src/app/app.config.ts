@@ -16,7 +16,7 @@ import { NG_DOC_ROUTING, provideNgDocContext } from '@ng-doc/generated';
 import { routes } from './app.routes';
 import { provideLocaleFromUrl, provideRootLocaleRedirect } from './locale-from-url';
 import { provideReactInterop, withStrictMode } from 'ngx-react-interop';
-import { muiProviders } from '@showcase/examples/theme-settings';
+import { docsMuiProviders } from './docs-mui';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -36,6 +36,6 @@ export const appConfig: ApplicationConfig = {
     provideMainPageProcessor(NG_DOC_DEFAULT_PAGE_PROCESSORS),
     provideNgDocTitle(({ page, title }) => (page ? `${page} · ngx-react-interop` : title)),
     // One shared React tree for every demo of the site; StrictMode checks them all (ADR 0014).
-    provideReactInterop(muiProviders, withStrictMode()),
+    provideReactInterop(docsMuiProviders, withStrictMode()),
   ],
 };
