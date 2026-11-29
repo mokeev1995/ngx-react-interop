@@ -256,6 +256,13 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - Временные страницы `docs/en/introduction` и `docs/ru/introduction` (заглушки) заменит фаза 5.
 - Пререндер: 5 маршрутов (`/`, `/en/introduction`, `/ru/introduction`, …); `typecheck`, `eslint`, `prettier` зелёные.
 
+## 5d. Результаты фазы 3 (выполнена 2026-11-29)
+
+- `docs/api/ng-doc.api.ts` с 8 областями (по `public-api.ts` каждой точки входа). Пререндер: 64 маршрута.
+- URL страниц: `/api/<вид>/<область>/<имя>`, например `/api/functions/core/provideReactInterop` (не `/api/core/...`).
+- Страница `provideReactInterop` показывает описание, сигнатуру, параметры и `@example`; инлайн-код `` `provideReactInterop` `` в гайде стал ссылкой на неё.
+- Удалены `typedoc.json`, скрипт `docs:api`, зависимость `typedoc`; в `verify` шаг `docs:api` заменён на `docs:build`. Ссылки в README и CONTRIBUTING поправлены коротко; полная переработка текстов — фаза 10.
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).

@@ -113,7 +113,7 @@ It needs `@angular/platform-server` (an optional peer dependency). See the _Serv
 
 ## Documentation
 
-Guides (getting started, core concepts, contexts, content, forms, routing, testing, recipes, troubleshooting) and live MUI examples for every scenario are in Storybook (`npm run storybook`; the story code panels show the real source). The API reference is generated from TSDoc (`npm run docs:api`). Architecture decisions are recorded in [`docs/adr`](docs/adr).
+Guides (getting started, core concepts, contexts, content, forms, routing, testing, recipes, troubleshooting) and live MUI examples for every scenario are in Storybook (`npm run storybook`; the story code panels show the real source). The API reference is generated from TSDoc (`npm run docs:build`, the ng-doc site in `projects/docs`). Architecture decisions are recorded in [`docs/adr`](docs/adr).
 
 ## Contributing
 
