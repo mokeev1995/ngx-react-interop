@@ -263,6 +263,14 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - Страница `provideReactInterop` показывает описание, сигнатуру, параметры и `@example`; инлайн-код `` `provideReactInterop` `` в гайде стал ссылкой на неё.
 - Удалены `typedoc.json`, скрипт `docs:api`, зависимость `typedoc`; в `verify` шаг `docs:api` заменён на `docs:build`. Ссылки в README и CONTRIBUTING поправлены коротко; полная переработка текстов — фаза 10.
 
+## 5e. Результаты фазы 4 (выполнена 2026-11-29)
+
+- 29 демок в `projects/docs/docs/demos/<area>/<kebab-name>.ts` (areas: `bridges`, `content`, `angular-data`, `contexts`, `core`, `forms`, `routing`, `ssr`) + `demos/routing/embedded-showcase.ts`. Проверено на временной странице со всеми демками (`dev` и пререндер, 94 маршрута, страница потом удалена): все 29 рендерятся, вкладки исходников показывают реальные файлы, `ReactiveFormsDemo` выдаёт известное предупреждение Angular про `disabled` (оно же есть в Storybook).
+- Демки 21 и 26–28 — **iframe на showcase** (план Б), компонент `EmbeddedShowcase`: `src = <BASE_URL>showcase/?demo=<id>&lang=<язык>`. Раздел 9.3 с дочерними маршрутами **не используется**. В dev-сервере docs (`npm run docs`) showcase не раздаётся, там iframe показывает сам сайт; нормально работает после деплоя (фаза 8: сборка showcase в `showcase/`).
+- `ErrorHandlingDemo` (№23) **обязательно регистрировать с `{ isolated: true }`**: `ErrorLog` подменяет `ErrorHandler` только в `demo.providers.ts`; на обычной странице журнал остаётся пустым.
+- Подводные камни: (а) `?raw` в docs резолвится относительно файла, алиасы (`@showcase/...?raw`) не работают, нужен относительный путь; (б) `demos: { ...ns }` не поддерживается, нужен литеральный объект с идентификаторами; (в) `document.baseURI` не реализован в серверном DOM (NotYetImplemented) → использовать `import.meta.env.BASE_URL`.
+- Демки регистрируются на страницах гайдов в фазе 5 (сейчас ни на одной странице не подключены).
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).
