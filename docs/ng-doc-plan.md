@@ -299,6 +299,12 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - `release.yml`: job `storybook` заменён на `docs` (`DOCS_BASE_HREF=/ngx-react-interop/`, `npm run docs:build`, upload-pages-artifact из `dist/docs/browser`). `ci.yml` не менялся: `verify` включает `test:docs`, которая вызывает `docs:build`.
 - Проверено при `DOCS_BASE_HREF=/ngx-react-interop/` на статике с подпутём: `<base href>` во всех страницах (`showcase/` — `/ngx-react-interop/showcase/`), страницы, iframe-демки (`showcase/?demo=…`), `demo-preview` отдаются, ошибок консоли нет.
 
+### 5j. Результат фазы 9 (чистка Storybook)
+
+- Удалены `Introduction.mdx`, `getting-started.mdx`, `stories/guides/` (12 MDX) и `src/i18n/docs.tsx`; из `.storybook/main.ts` убран glob `*.mdx`, из `storySort` — `Introduction`/`Getting started`/`Guides`, из `sidebar.ts` — группа и секция гайдов. `addon-docs` и `storybook-i18n` оставлены.
+- `build-storybook` и `test:stories` (все языки: 56 файлов, 66 тестов) зелёные; матрица сценариев не потребовала новых переводов.
+- Ссылки на MDX в `CLAUDE.md`, skill `write-docs`, ADR 0005/0012, `docs/plan.md` и `ssr-plan.md` обновляются в фазе 10.
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).
