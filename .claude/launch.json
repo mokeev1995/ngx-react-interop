@@ -18,6 +18,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["ng", "serve", "docs"],
       "port": 4300
+    },
+    {
+      "name": "docs-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4310", "-d", "dist/docs/browser"],
+      "port": 4310
     }
   ]
 }
