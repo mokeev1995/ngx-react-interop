@@ -25,7 +25,8 @@
     "test:ssr": "npm run build:ssr-app && vitest run --config projects/ssr-app/vitest.e2e.config.mts",
     "docs": "ng serve docs",
     "docs:generate": "ng-doc generate --project docs --workspace . --config projects/docs/ng-doc.config.ts --docs-root projects/docs/docs --tsconfig projects/docs/tsconfig.app.json --output-root ng-doc/docs --cache-root .cache/ng-doc/docs",
-    "docs:build": "ng build docs",
+    "docs:build": "node scripts/build-docs-site.mjs",
+    "docs:build:app": "ng build docs",
     "test:docs": "npm run docs:build && vitest run --config projects/docs/vitest.docs.config.mts"
   },
   "private": true,

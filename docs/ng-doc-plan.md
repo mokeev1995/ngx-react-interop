@@ -293,6 +293,12 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - Исправлена ошибка фазы 4–5: `expanded: true` в `NgDocActions.demo` открывает вкладку с кодом, а превью прячет. Опция удалена из всех страниц, теперь по умолчанию открыто превью, код во вкладках.
 - Отличия от плана: нет проверки `prerendered-routes.json` (файла нет), вместо неё проверяется файл `api/functions/core/provideReactInterop/index.html`. Путь изолированной демки: `/demo-preview/<lang>/guides/<page>/<Demo>`.
 
+### 5i. Результат фазы 8 (деплой)
+
+- `scripts/build-docs-site.mjs` (`npm run docs:build`): `ng build docs` (пререндер) → `ng build showcase --base-href=<base>showcase/` → копия в `dist/docs/browser/showcase/` → `404.html` ← `index.csr.html`, `.nojekyll`. `DOCS_BASE_HREF` задаёт подпуть (по умолчанию `/`). Прежний `ng build docs` — `npm run docs:build:app`.
+- `release.yml`: job `storybook` заменён на `docs` (`DOCS_BASE_HREF=/ngx-react-interop/`, `npm run docs:build`, upload-pages-artifact из `dist/docs/browser`). `ci.yml` не менялся: `verify` включает `test:docs`, которая вызывает `docs:build`.
+- Проверено при `DOCS_BASE_HREF=/ngx-react-interop/` на статике с подпутём: `<base href>` во всех страницах (`showcase/` — `/ngx-react-interop/showcase/`), страницы, iframe-демки (`showcase/?demo=…`), `demo-preview` отдаются, ошибок консоли нет.
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).

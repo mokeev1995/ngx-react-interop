@@ -57,8 +57,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  storybook:
-    name: Deploy Storybook to GitHub Pages
+  docs:
+    name: Deploy documentation to GitHub Pages
     needs: publish
     runs-on: ubuntu-latest
     permissions:
@@ -73,8 +73,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build-storybook
+      # ng-doc site (prerendered) + the showcase at /showcase/ + 404.html (client-rendered shell).
+      - run: npm run docs:build
+        env:
+          DOCS_BASE_HREF: /ngx-react-interop/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist/storybook/showcase
+          path: dist/docs/browser
       - uses: actions/deploy-pages@v4
