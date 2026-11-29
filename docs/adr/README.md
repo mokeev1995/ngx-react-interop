@@ -18,3 +18,4 @@ Add a new numbered file for every architectural decision. Supersede old records 
 | [0011](0011-routing-adapters.md)            | Routing adapters (`/router`, React Router, TanStack)     | Accepted           |
 | [0012](0012-storybook-localization.md)      | Storybook localization (English / Russian)               | Accepted           |
 | [0013](0013-server-rendering.md)            | Server rendering and prerendering of bridges             | Accepted           |
+| [0014](0014-docs-engine-ng-doc.md)          | Documentation engine: ng-doc, Storybook as test harness  | Accepted           |

@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation site moved from Storybook to ng-doc (English/Russian, live MUI demos, API reference generated from TSDoc, prerendered, deployed to GitHub Pages); TypeDoc removed. Storybook stays as the internal scenario test harness (ADR 0014).
+- Docs site language: the root redirects to the English Introduction (a saved choice or the browser language may pick Russian), the sidebar and the navbar show one language and are translated with it, the language switcher is a globe menu, and the GitHub link is an icon.
+- Docs site theme: the default is Auto (follows the system), the toggle cycles Auto, Light, Dark, the dark theme no longer gets MUI's dark text from `CssBaseline`, and the MUI demos follow the site theme.
+
 ## [1.1.1] - 2026-11-29
 
 ### Changed

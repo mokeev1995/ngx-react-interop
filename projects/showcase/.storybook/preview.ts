@@ -9,27 +9,10 @@ declare const __STORY_LOCALE__: LocaleId | undefined;
 const preview: Preview = {
   parameters: {
     options: {
-      // Reading order, not alphabetical: orientation first, then guides, then the examples from
+      // Reading order, not alphabetical: the examples from
       // the basics (bridges, content) to the specifics. Unlisted groups follow, test-only last.
       storySort: {
         order: [
-          'Introduction',
-          'Getting started',
-          'Guides',
-          [
-            'Core concepts',
-            'Bridging components',
-            'Content and Angular in React',
-            'Angular data in React',
-            'React contexts',
-            'Forms',
-            'Routing',
-            'Server rendering',
-            'Compatibility and SSR',
-            'Testing your bridges',
-            'Recipes',
-            'Troubleshooting and FAQ',
-          ],
           'Bridges',
           'Content',
           'Angular data in React',

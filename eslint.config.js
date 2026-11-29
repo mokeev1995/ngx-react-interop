@@ -8,7 +8,15 @@ const storybook = require('eslint-plugin-storybook');
 
 module.exports = defineConfig([
   {
-    ignores: ['dist/**', 'coverage/**', 'storybook-static/**', '.angular/**', 'out-tsc/**'],
+    ignores: [
+      'dist/**',
+      'coverage/**',
+      'storybook-static/**',
+      '.angular/**',
+      'out-tsc/**',
+      'ng-doc/**',
+      '.cache/**',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.tsx'],
@@ -113,6 +121,19 @@ module.exports = defineConfig([
       '@angular-eslint/component-selector': [
         'error',
         { type: 'element', prefix: ['app', 'mui'], style: 'kebab-case' },
+      ],
+    },
+  },
+  {
+    files: ['projects/docs/**/*.ts'],
+    rules: {
+      '@angular-eslint/directive-selector': [
+        'error',
+        { type: 'attribute', prefix: ['docs'], style: 'camelCase' },
+      ],
+      '@angular-eslint/component-selector': [
+        'error',
+        { type: 'element', prefix: ['docs', 'demo'], style: 'kebab-case' },
       ],
     },
   },

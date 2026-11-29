@@ -1,5 +1,5 @@
 /**
- * Russian labels of the Storybook sidebar (groups, components, stories, guides), keyed by the
+ * Russian labels of the Storybook sidebar (groups, components, stories), keyed by the
  * English name. The manager (`.storybook/manager.ts`) swaps them in when the toolbar language is
  * Russian; a missing key falls back to the English name. Plain data, no Angular imports, so the
  * manager bundle stays small. `scenario-matrix.stories.ts` fails when a story title or name is missing.
@@ -13,10 +13,8 @@ export const sidebarRu: Readonly<Record<string, string>> = {
   Contexts: 'Контексты',
   Core: 'Ядро',
   Forms: 'Формы',
-  Guides: 'Руководства',
   Routing: 'Маршрутизация',
   SSR: 'SSR',
-  Introduction: 'Введение',
   // Components
   'Dependency injection': 'Внедрение зависимостей',
   Observables: 'Observable',
@@ -77,15 +75,4 @@ export const sidebarRu: Readonly<Record<string, string>> = {
   TextField: 'Текстовое поле',
   Theme: 'Тема',
   UserList: 'Список пользователей',
-  // Guides
-  'Bridging components': 'Мосты для компонентов',
-  'Compatibility and SSR': 'Совместимость и SSR',
-  'Content and Angular in React': 'Содержимое и Angular в React',
-  'Core concepts': 'Основные понятия',
-  'Getting started': 'Начало работы',
-  'React contexts': 'Контексты React',
-  Recipes: 'Рецепты',
-  'Server rendering': 'Серверный рендеринг',
-  'Testing your bridges': 'Тестирование мостов',
-  'Troubleshooting and FAQ': 'Проблемы и FAQ',
 };

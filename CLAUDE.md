@@ -15,9 +15,14 @@ projects/ngx-react-interop/      library (built by @angular/build:library; entry
   react-router/ tanstack-router/ testing/
   test/                          test setup + package-level tests
 projects/ssr-app/                SSR/prerender test app (English literals, no i18n) + E2E in e2e/ (ADR 0013)
-projects/showcase/               Angular app hosting Storybook; MUI example bridges + stories
+projects/showcase/               Angular app hosting Storybook; MUI example bridges + stories (internal test harness)
   .storybook/                    Storybook 10 (@storybook/angular-vite)
-  src/stories/                   *.stories.ts + *.mdx (docs site)
+  src/stories/                   *.stories.ts (scenario tests)
+projects/docs/                   ng-doc site: public guides, demos, API reference (ADR 0014)
+  docs/{en,ru}/                  mirrored page trees (`ng-doc.page.ts` + `index.md`)
+  docs/demos/<area>/             demo components over the showcase examples (`.ts` only)
+  docs/api/ng-doc.api.ts         API reference from TSDoc
+  e2e/ test/                     docs tests (`npm run test:docs`)
   src/testing/update-args.ts     updateArgs() for play functions
 docs/                            plan.md, adr/
 .claude/skills/                  project skills (tdd, create-bridge, add-react-hook, write-docs, verify, release)
@@ -33,7 +38,10 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 | One test file                         | `npx ng test ngx-react-interop --watch=false --include='**/scope.spec.ts'` |
 | Coverage (≥ 90% gate)                 | `npm run test:coverage`                                                    |
 | Story tests (render + play, Chromium) | `npm run test:stories` (every language) · one: `-- --project storybook-ru` |
-| Storybook dev                         | `npm run storybook` (port 6006)                                            |
+| Storybook dev (internal)              | `npm run storybook` (port 6006)                                            |
+| Docs site dev (ng-doc)                | `npm run docs` (port 4300)                                                 |
+| Docs site build (+ showcase)          | `npm run docs:build` · tests: `npm run test:docs`                          |
+| Regenerate ng-doc sources             | `npm run docs:generate` (`typecheck` runs it first)                        |
 | Showcase app                          | `npm start` (port 4200)                                                    |
 | Lint / format / types                 | `npm run lint` · `npm run format` · `npm run typecheck`                    |
 | Build library + package checks        | `npm run build && npm run check:package`                                   |
@@ -45,7 +53,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 ### Process
 
 - **TDD.** Write a failing test first, make it pass with the simplest code, then refactor. No production code without a test that needed it. Use the `tdd` skill.
-- **Definition of done** for a feature: tests green; TSDoc on every public symbol; a working MUI story with code shown, a `play` test and an args-reactivity check; the scenario registered in the showcase scenario matrix; an MDX guide section; a `CHANGELOG.md` entry under _Unreleased_.
+- **Definition of done** for a feature: tests green; TSDoc on every public symbol; a working MUI story with a `play` test and an args-reactivity check (Storybook); the scenario registered in the scenario matrix (`scenarios.ts`) and in `projects/docs/docs/scenario-pages.ts`; an ng-doc demo and a guide section **in both languages** (`docs/en` and `docs/ru`); a `CHANGELOG.md` entry under _Unreleased_.
 - Run `npm run verify` before declaring work complete.
 
 ### Principles applied here
@@ -94,10 +102,17 @@ Imports between entry points and from the showcase use the package name (`ngx-re
   - Every story is listed in `src/stories/scenarios.ts`; the test-only story `scenario-matrix.stories.ts` (tag `!dev`) enforces it.
 - `injectReactComponent` reads the component instance from its `ChangeDetectorRef` view context (internal Angular API, ADR 0002); keep that in `injectComponentInstance()` only.
 
+### ng-doc (ADR 0014)
+
+- Generated sources live in `ng-doc/docs` (git-ignored); `ng build docs` runs the generator, `npm run docs:generate` does it alone. `npm run typecheck` runs it first, so a clean checkout (CI) type-checks too.
+- A page is a folder with `ng-doc.page.ts` and `index.md`, mirrored in `en` and `ru`. Keywords are unique: `XPage` in `en`, `XRuPage` in `ru`. A broken `*` keyword reference breaks the build.
+- Demos are `.ts` components in `docs/demos/<area>/`, registered in `demos: {...}` of both pages and shown with `{{ NgDocActions.demo("X") }}`. Never `expanded: true`. Code comes from real files (`// snippet-from-file=...`). `?raw` paths must be relative; `document.baseURI` does not exist on the server (use `import.meta.env.BASE_URL`).
+- Routing demos run in the showcase app embedded as an iframe (`demo-embedded-showcase`); in `npm run docs` the iframe shows the docs site itself, use `npm run docs:build` to see it.
+
 ### Localization (ADR 0012)
 
 - Showcase texts are English/Russian. No literal user-visible strings in `projects/showcase/src/examples`: add the key to both languages in `src/i18n/messages.ts`, use `t()` (Angular, expose it as `protected readonly t = t`) or `useT()` (React).
-- Guides are MDX with `<En>` and `<Ru>` bodies (`src/i18n/docs.tsx`). `npm run test:stories` runs every story once per language (a vitest project per key of `locales`, `__STORY_LOCALE__` sets the `locale` global), so `play` functions must pass in all languages: take texts that come from `messages.ts` with `t('key')` in `play`, and keep literals only for story args and data. Russian variants are `globals: { locale: 'ru' }` stories tagged `!dev`.
+- Guides are ng-doc pages in two mirrored trees, `projects/docs/docs/en` and `docs/ru` (ADR 0014). `npm run test:stories` runs every story once per language (a vitest project per key of `locales`, `__STORY_LOCALE__` sets the `locale` global), so `play` functions must pass in all languages: take texts that come from `messages.ts` with `t('key')` in `play`, and keep literals only for story args and data. Russian variants are `globals: { locale: 'ru' }` stories tagged `!dev`.
 - Sidebar labels are translated in the manager (`.storybook/manager.ts`) from `src/i18n/sidebar.ts`, keyed by the English name. A new story title, story name or guide needs an entry there; the scenario matrix fails on a missing story label.
 
 ## Don't

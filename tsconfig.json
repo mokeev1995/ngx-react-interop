@@ -12,7 +12,10 @@
     "jsx": "react-jsx",
     "paths": {
       "ngx-react-interop": ["./projects/ngx-react-interop/src/public-api.ts"],
-      "ngx-react-interop/*": ["./projects/ngx-react-interop/*/src/public-api.ts"]
+      "ngx-react-interop/*": ["./projects/ngx-react-interop/*/src/public-api.ts"],
+      "@ng-doc/generated": ["./ng-doc/docs/index.ts"],
+      "@ng-doc/generated/*": ["./ng-doc/docs/*"],
+      "@showcase/*": ["./projects/showcase/src/*"]
     },
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -47,6 +50,9 @@
     },
     {
       "path": "./projects/ssr-app/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/docs/tsconfig.app.json"
     }
   ]
 }

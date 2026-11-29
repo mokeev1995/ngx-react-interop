@@ -29,5 +29,6 @@ Bridges for examples live in `projects/showcase/src/bridges/mui/<name>.ts`. The 
    - Bridge files are `.ts` (Angular components never in `.tsx`); build React elements with `createElement`.
    - Forms: see the `/forms` helpers.
 3. **Story + docs:** follow the `write-docs` skill (MUI example, code panel, `play`, args reactivity, scenario matrix).
-4. If the bridge has a new kind of content or slots, add it to a page of `projects/ssr-app` and check it in `npm run test:ssr` (server rendering, ADR 0013).
-5. `npm run verify`.
+4. **ng-doc demo + guide section in both languages:** a demo in `projects/docs/docs/demos/<area>/`, a section in `docs/en` and `docs/ru`, an entry in `docs/scenario-pages.ts` (`write-docs` skill).
+5. If the bridge has a new kind of content or slots, add it to a page of `projects/ssr-app` and check it in `npm run test:ssr` (server rendering, ADR 0013).
+6. `npm run verify`.

@@ -5,3 +5,6 @@ storybook-static
 node_modules
 package-lock.json
 projects/showcase/src/stories/ssr/fixtures/
+ng-doc
+.cache
+projects/docs/docs/**/*.md

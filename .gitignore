@@ -64,3 +64,7 @@ debug-storybook.log
 *.tgz
 *.tsbuildinfo
 .angulardoc.json
+
+# NgDoc (generated)
+/ng-doc
+/.cache/ng-doc
