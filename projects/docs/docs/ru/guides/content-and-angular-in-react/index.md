@@ -12,29 +12,29 @@ keyword: ContentRuPage
 - Явный prop `children` из моста (например, `props: () => ({ children: this.label() })`) побеждает, если он не `undefined`.
 - Контент лежит в `<span style="display: contents">`. Компонентам, которые измеряют своего потомка (привязка `Tooltip`), нужно давать элемент с рамкой.
 
-{{ NgDocActions.demo("ChildrenDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ChildrenDemo") }}
 
 ## Именованные слоты
 
 `<ng-template reactSlot="startIcon">` передаёт шаблон как prop типа `ReactNode`. Размещайте его прямо в контенте моста, при желании внутри `@if`/`@for`: когда шаблон исчезает, исчезает и prop.
 
-{{ NgDocActions.demo("NamedSlotsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("NamedSlotsDemo") }}
 
 ## Render props
 
 Добавьте `[reactSlotParams]="['value']"`, и prop станет функцией. Её аргументы — контекст шаблона: первый — `$implicit` (`let-value`), каждое имя доступно как `let-x="name"`.
 
-{{ NgDocActions.demo("RenderPropDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RenderPropDemo") }}
 
 Некоторые render props должны раскрывать props компонента в результат, как `Autocomplete.renderOption(props, option)`. Пишите их в опции `props` моста и рендерите шаблон Angular через `AngularTemplate` из `ngx-react-interop/react`:
 
-{{ NgDocActions.demo("OptionTemplatesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("OptionTemplatesDemo") }}
 
 ## Вложенные мосты и контекст React
 
 Мост внутри контента другого моста рендерится внутри его дерева React, поэтому получает его React-контекст: MUI `List` → `ListItemButton` (`dense`), `RadioGroup` → `Radio` (`name`, `value`, `onChange`), тема везде. Настраивать ничего не нужно. Это работает через компоненты Angular, слоты и шаблоны между ними, потому что решает позиция в DOM.
 
-{{ NgDocActions.demo("NestedBridgesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("NestedBridgesDemo") }}
 
 Компоненты, которые изучают или клонируют свои `children` (`Tabs`, `Select`, `ToggleButtonGroup`, `Stepper`), видят один непрозрачный элемент, а не ваши пункты. Для них передавайте пункты данными через input моста.
 
@@ -42,7 +42,7 @@ keyword: ContentRuPage
 
 MUI рендерит `Dialog`, `Menu` и `Popover` в портале в конце `<body>`. Контент Angular и вложенные мосты уходят вместе с ними и продолжают работать.
 
-{{ NgDocActions.demo("DialogDemo", { expanded: true }) }}
+{{ NgDocActions.demo("DialogDemo") }}
 
 ## Angular внутри React
 
@@ -53,4 +53,4 @@ React-код, который рендерит мост, может рендер�
 
 Оба используют injector окружающего моста и уничтожаются при размонтировании. Мосты внутри них рендерятся в этой позиции дерева React.
 
-{{ NgDocActions.demo("AngularComponentDemo", { expanded: true }) }}
+{{ NgDocActions.demo("AngularComponentDemo") }}

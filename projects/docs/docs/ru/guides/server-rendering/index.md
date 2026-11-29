@@ -37,7 +37,7 @@ export const config = mergeApplicationConfig(appConfig, serverConfig);
 
 Страница ниже — настоящий prerender-вывод тестового SSR-приложения, показанный без запуска скриптов.
 
-{{ NgDocActions.demo("ServerOutputDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ServerOutputDemo") }}
 
 ## Prerender
 

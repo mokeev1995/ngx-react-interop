@@ -37,7 +37,7 @@ A render error or a timeout never breaks the response: the problem is reported t
 
 The page below is the real prerendered output of the SSR test app, shown without running any script.
 
-{{ NgDocActions.demo("ServerOutputDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ServerOutputDemo") }}
 
 ## Prerendering
 

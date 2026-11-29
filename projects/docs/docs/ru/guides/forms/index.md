@@ -8,7 +8,7 @@ React-поля работают с обоими API форм Angular. Импор
 
 Добавьте `reactValueAccessor` на элемент моста. Он работает как `ControlValueAccessor`, поэтому подходят `formControl`, `formControlName` и `ngModel`, включая значение, disabled и touched по blur.
 
-{{ NgDocActions.demo("ReactiveFormsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ReactiveFormsDemo") }}
 
 Значения по умолчанию подходят для DOM-подобных полей: prop `value`, callback `onChange(event)` (значение — `event.target.value`), `onBlur`, `disabled`. Для других компонентов передайте опции:
 
@@ -23,7 +23,7 @@ React-поля работают с обоими API форм Angular. Импор
 
 Мост, который объявляет контракт `FormValueControl` (`value = model()`, необязательные `errors`, `disabled`, `touch`) или `FormCheckboxControl` (`checked = model()`), привязывается через `[formField]`. Дополнительная директива не нужна. `formErrorProps(errors, { touched })` превращает ошибки валидации в `error` и `helperText` MUI.
 
-{{ NgDocActions.demo("SignalFormsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("SignalFormsDemo") }}
 
 ## Заметки
 

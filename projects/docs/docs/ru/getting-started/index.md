@@ -33,7 +33,7 @@ export const appConfig: ApplicationConfig = {
 
 Мост — это компонент Angular, который вызывает `injectReactComponent` в инициализаторе поля. Компоненты Angular живут в файлах `.ts` (не `.tsx`).
 
-{{ NgDocActions.demo("ButtonDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ButtonDemo") }}
 
 ## 3. Используйте его
 

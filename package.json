@@ -19,13 +19,14 @@
     "storybook": "ng run showcase:storybook",
     "build-storybook": "ng run showcase:build-storybook",
     "check:package": "publint dist/ngx-react-interop && attw --pack dist/ngx-react-interop --profile esm-only",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm test && npm run build && npm run check:package && npm run docs:build && npm run build-storybook && npm run test:stories && npm run test:ssr",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm test && npm run build && npm run check:package && npm run build-storybook && npm run test:stories && npm run test:ssr && npm run test:docs",
     "serve:ssr:ssr-app": "node dist/ssr-app/server/server.mjs",
     "build:ssr-app": "ng build ssr-app",
     "test:ssr": "npm run build:ssr-app && vitest run --config projects/ssr-app/vitest.e2e.config.mts",
     "docs": "ng serve docs",
     "docs:generate": "ng-doc generate --project docs --workspace . --config projects/docs/ng-doc.config.ts --docs-root projects/docs/docs --tsconfig projects/docs/tsconfig.app.json --output-root ng-doc/docs --cache-root .cache/ng-doc/docs",
-    "docs:build": "ng build docs"
+    "docs:build": "ng build docs",
+    "test:docs": "npm run docs:build && vitest run --config projects/docs/vitest.docs.config.mts"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

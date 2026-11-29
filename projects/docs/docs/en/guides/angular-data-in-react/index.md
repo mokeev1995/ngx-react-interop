@@ -25,7 +25,7 @@ The hooks follow React's rules (call them at the top level of a component) and a
 
 Use `useInject(token, { optional: true })` for optional tokens (`null` when missing), and `useInjector()` for the injector itself.
 
-{{ NgDocActions.demo("DependencyInjectionDemo", { expanded: true }) }}
+{{ NgDocActions.demo("DependencyInjectionDemo") }}
 
 ## Signals
 
@@ -33,7 +33,7 @@ Use `useInject(token, { optional: true })` for optional tokens (`null` when miss
 
 Derive values in render (`useSignal(price) * quantity`) or with a `computed` in Angular code.
 
-{{ NgDocActions.demo("SignalsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("SignalsDemo") }}
 
 ## Observables
 
@@ -45,10 +45,10 @@ Derive values in render (`useSignal(price) * quantity`) or with a `computed` in 
 
 Errors are thrown during render, so they reach the bridge's error boundary and Angular's `ErrorHandler`. A new Observable instance means a new subscription: keep sources stable (a service field, or a `computed` in the Angular component, as below).
 
-{{ NgDocActions.demo("ObservablesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ObservablesDemo") }}
 
 ## Resources
 
 `useResource(resource)` reads `resource()`, `rxResource()` and `httpResource()`. It returns the resource snapshot, narrowed by `status` (`value` unless the status is `'error'`, which has `error`), plus `isLoading` and `reload()`. Errors are returned, not thrown, so the component can show them.
 
-{{ NgDocActions.demo("ResourcesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ResourcesDemo") }}

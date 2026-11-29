@@ -8,7 +8,7 @@ React form fields work with both Angular form APIs. Import from `ngx-react-inter
 
 Add `reactValueAccessor` to a bridge element. It acts as a `ControlValueAccessor`, so `formControl`, `formControlName` and `ngModel` work, including value, disabled state and touched on blur.
 
-{{ NgDocActions.demo("ReactiveFormsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ReactiveFormsDemo") }}
 
 The defaults fit DOM-style fields: prop `value`, callback `onChange(event)` (the value is `event.target.value`), `onBlur`, `disabled`. For other components pass options:
 
@@ -23,7 +23,7 @@ The defaults fit DOM-style fields: prop `value`, callback `onChange(event)` (the
 
 A bridge that declares the `FormValueControl` contract (`value = model()`, optional `errors`, `disabled`, `touch`) or `FormCheckboxControl` (`checked = model()`) is bound with `[formField]`. No extra directive is needed. `formErrorProps(errors, { touched })` turns validation errors into MUI's `error` and `helperText`.
 
-{{ NgDocActions.demo("SignalFormsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("SignalFormsDemo") }}
 
 ## Notes
 

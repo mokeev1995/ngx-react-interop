@@ -16,7 +16,7 @@ Call `injectReactComponent(Component, options?)` in a field initializer. It read
 
 Props update **in place**: the React component re-renders, it is not remounted. Use signal inputs: decorator `@Input()`s are reported as an error.
 
-{{ NgDocActions.demo("ButtonDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ButtonDemo") }}
 
 Options:
 
@@ -24,31 +24,31 @@ Options:
 - `exclude`: inputs and outputs that are not passed to React.
 - `props: () => ({...})`: extra props, re-evaluated when the signals they read change; merged last. Use it to compute props, e.g. `children` from a `label` input, or to pass a callback only sometimes:
 
-{{ NgDocActions.demo("ChipDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ChipDemo") }}
 
 ## Two-way binding
 
 A `model()` is an input and an output (`valueChange`). React callbacks often carry the value in another argument (MUI: `onChange(event, value)`), so map it: `{ prop: 'onChange', map: (_event, value) => value }`. The arguments of `map` are typed from the React prop. Emitting **sets** the model, so the bridge's own value updates even without `[( )]`.
 
-{{ NgDocActions.demo("SliderDemo", { expanded: true }) }}
+{{ NgDocActions.demo("SliderDemo") }}
 
 ## Ad-hoc components
 
 For one-off usages, `<react-component [component] [props]>` renders any React component without a bridge class. Changing `component` renders the new component; changing `props` updates in place.
 
-{{ NgDocActions.demo("AdHocChipDemo", { expanded: true }) }}
+{{ NgDocActions.demo("AdHocChipDemo") }}
 
 ## Refs and imperative APIs
 
 `injectReactComponent` returns `{ props, ref }`. `ref()` is the React ref of the component: a DOM node, or an imperative handle; `null` until mounted.
 
-{{ NgDocActions.demo("RefFocusDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RefFocusDemo") }}
 
 ## Props from directives
 
 Directives on a bridge host can add props with `contributeReactProps(() => props)`, without changing the bridge. This is how integrations (forms, routing) plug in. Merge order, later wins: mapped inputs and outputs → contributed props (in directive creation order) → the bridge's `props` option.
 
-{{ NgDocActions.demo("PropsFromDirectivesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("PropsFromDirectivesDemo") }}
 
 ## Children that a React parent clones
 
@@ -56,7 +56,7 @@ Some React parents clone, count or index their children: MUI `Tabs`, `Select`, `
 
 Let the parent render its children. The child calls `injectReactProps(Component)` instead of `injectReactComponent`: it gets the same props (inputs, outputs, `model()`s, props contributed by directives, the `props` option) as a signal and renders nothing. The parent collects the children with `contentChildren()` and passes `createElement(Component, child.props())` as `children`. `@for` and `@if` over the children keep working.
 
-{{ NgDocActions.demo("CollectedChildrenDemo", { expanded: true }) }}
+{{ NgDocActions.demo("CollectedChildrenDemo") }}
 
 ## Playground
 

@@ -33,7 +33,7 @@ export const appConfig: ApplicationConfig = {
 
 A bridge is an Angular component that calls `injectReactComponent` in a field initializer. Angular components live in `.ts` files (not `.tsx`).
 
-{{ NgDocActions.demo("ButtonDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ButtonDemo") }}
 
 ## 3. Use it
 

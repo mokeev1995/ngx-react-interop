@@ -23,13 +23,13 @@ export const appConfig: ApplicationConfig = {
 - Props — статические или фабрика. Фабрика выполняется в injection context (можно вызывать `inject()`) и перезапускается при изменении прочитанных сигналов. Мосты сохраняют своё состояние.
 - `provideReactInterop()` необязателен: без него мосты работают без провайдеров.
 
-{{ NgDocActions.demo("RootProvidersDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RootProvidersDemo") }}
 
 ## Вложенные scope
 
 Оберните часть шаблона в `<react-scope [providers]>`, чтобы добавить React-провайдеры для мостов внутри неё, как вложенные провайдеры вокруг части дерева React. Scope вкладываются: внутренние провайдеры оборачивают контент под внешними и под корневыми. Props-фабрики выполняются в injection context элемента и реагируют на сигналы; новый массив `providers` перерисовывает поддерево.
 
-{{ NgDocActions.demo("NestedScopeDemo", { expanded: true }) }}
+{{ NgDocActions.demo("NestedScopeDemo") }}
 
 ## Scope маршрутов
 
@@ -45,7 +45,7 @@ export const routes: Routes = [
 ];
 ```
 
-{{ NgDocActions.demo("RouteScopeDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RouteScopeDemo") }}
 
 Мост рендерится в ближайший `<react-scope>` (или мост) вокруг него в DOM; если его нет — в scope маршрута; если и его нет — в корень. Используйте в scope провайдеры, которые только дают контекст (темы, клиенты, i18n). Провайдер, который оборачивает детей в стилизованный элемент (`ScopedCssBaseline`), не оборачивает контент Angular.
 
@@ -53,12 +53,12 @@ export const routes: Routes = [
 
 `withStrictMode()` оборачивает общее дерево в `<StrictMode>` React. Мосты безопасны в StrictMode.
 
-{{ NgDocActions.demo("StrictModeDemo", { expanded: true }) }}
+{{ NgDocActions.demo("StrictModeDemo") }}
 
 ## Ошибки
 
 Ошибки React (ошибки рендера и ошибки, которые React считает неперехваченными или восстанавливаемыми) попадают в `ErrorHandler` Angular. У каждого моста свой error boundary, так что один упавший компонент не роняет остальные.
 
-{{ NgDocActions.demo("ErrorHandlingDemo", { expanded: true, isolated: true }) }}
+{{ NgDocActions.demo("ErrorHandlingDemo", { isolated: true }) }}
 
 Общий корень React создаётся лениво, только в браузере, в контейнере `display: contents`, добавленном в `<body>`. Он размонтируется при уничтожении приложения.

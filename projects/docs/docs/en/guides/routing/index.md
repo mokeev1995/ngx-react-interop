@@ -13,19 +13,19 @@ Angular owns the top segments; a React sub-app mounts on a wildcard route (`{ pa
 - `useRouteParams()`, `useQueryParams()`, `useRouteData()` read the closest `ActivatedRoute` of the bridge's element.
 - `<AngularLink to>` is an `<a href>` that navigates through Angular. Ctrl/Cmd/Shift/Alt clicks, middle clicks and `target="_blank"` keep the browser's behavior. Use it as MUI's `component`.
 
-{{ NgDocActions.demo("AngularRouterDemo", { expanded: true }) }}
+{{ NgDocActions.demo("AngularRouterDemo") }}
 
 ## React Router (`ngx-react-interop/react-router`)
 
 Install `react-router` (v7 or newer). `<AngularRouter basename>` replaces `BrowserRouter`; inside it `<Routes>`, `<Link>`, `useNavigate` and `useLocation` work. `withReactRouter()` gives the same as a root provider. Only declarative mode is supported.
 
-{{ NgDocActions.demo("ReactRouterDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ReactRouterDemo") }}
 
 ## TanStack Router (`ngx-react-interop/tanstack-router`)
 
 Install `@tanstack/react-router`. Create the router with `history: createAngularHistory()` (in an injection context) and a `basepath`; type-safe `Link` and search params keep working. TanStack `blocker`s only block navigation started from TanStack: use Angular `canDeactivate` guards for the rest.
 
-{{ NgDocActions.demo("TanStackRouterDemo", { expanded: true }) }}
+{{ NgDocActions.demo("TanStackRouterDemo") }}
 
 ## Limits
 

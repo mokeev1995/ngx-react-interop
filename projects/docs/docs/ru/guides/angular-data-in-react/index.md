@@ -25,7 +25,7 @@ import {
 
 Для необязательных токенов используйте `useInject(token, { optional: true })` (`null`, если токена нет), а `useInjector()` вернёт сам injector.
 
-{{ NgDocActions.demo("DependencyInjectionDemo", { expanded: true }) }}
+{{ NgDocActions.demo("DependencyInjectionDemo") }}
 
 ## Сигналы
 
@@ -33,7 +33,7 @@ import {
 
 Производные значения вычисляйте при рендере (`useSignal(price) * quantity`) или через `computed` в коде Angular.
 
-{{ NgDocActions.demo("SignalsDemo", { expanded: true }) }}
+{{ NgDocActions.demo("SignalsDemo") }}
 
 ## Observable
 
@@ -45,10 +45,10 @@ import {
 
 Ошибки бросаются во время рендера, поэтому попадают в error boundary моста и в `ErrorHandler` Angular. Новый экземпляр Observable означает новую подписку: держите источники стабильными (поле сервиса или `computed` в компоненте Angular, как в примере).
 
-{{ NgDocActions.demo("ObservablesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ObservablesDemo") }}
 
 ## Ресурсы
 
 `useResource(resource)` читает `resource()`, `rxResource()` и `httpResource()`. Он возвращает снимок ресурса, суженный по `status` (`value`, кроме статуса `'error'`, у которого есть `error`), а также `isLoading` и `reload()`. Ошибки возвращаются, а не бросаются, так что компонент может их показать.
 
-{{ NgDocActions.demo("ResourcesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ResourcesDemo") }}

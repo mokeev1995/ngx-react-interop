@@ -23,13 +23,13 @@ export const appConfig: ApplicationConfig = {
 - Props are static, or a factory. The factory runs in an injection context (it may call `inject()`) and re-runs when the signals it reads change. Bridges keep their state.
 - `provideReactInterop()` is optional: without it bridges work with no providers.
 
-{{ NgDocActions.demo("RootProvidersDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RootProvidersDemo") }}
 
 ## Nested scopes
 
 Wrap part of a template in `<react-scope [providers]>` to add React providers for the bridges inside it, like nesting providers around part of a React tree. Scopes nest: inner providers wrap the content under outer ones and under the root providers. Factory props run in the element's injection context and react to signals; a new `providers` array re-renders the subtree.
 
-{{ NgDocActions.demo("NestedScopeDemo", { expanded: true }) }}
+{{ NgDocActions.demo("NestedScopeDemo") }}
 
 ## Route scopes
 
@@ -45,7 +45,7 @@ export const routes: Routes = [
 ];
 ```
 
-{{ NgDocActions.demo("RouteScopeDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RouteScopeDemo") }}
 
 A bridge renders into the closest `<react-scope>` (or bridge) around it in the DOM; without one, into its route scope; without one, into the root. Use context-only providers in scopes (themes, clients, i18n). A provider that wraps its children in a styling element (`ScopedCssBaseline`) does not wrap the Angular content.
 
@@ -53,12 +53,12 @@ A bridge renders into the closest `<react-scope>` (or bridge) around it in the D
 
 `withStrictMode()` wraps the shared tree in React's `<StrictMode>`. Bridges are StrictMode-safe.
 
-{{ NgDocActions.demo("StrictModeDemo", { expanded: true }) }}
+{{ NgDocActions.demo("StrictModeDemo") }}
 
 ## Errors
 
 React errors (render errors, and errors React reports as uncaught or recoverable) go to Angular's `ErrorHandler`. Each bridge has its own error boundary, so one failing component does not take down the others.
 
-{{ NgDocActions.demo("ErrorHandlingDemo", { expanded: true, isolated: true }) }}
+{{ NgDocActions.demo("ErrorHandlingDemo", { isolated: true }) }}
 
 The shared React root is created lazily, in the browser only, in a `display: contents` container appended to `<body>`. It is unmounted when the application is destroyed.

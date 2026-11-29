@@ -286,6 +286,13 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - Проверено в dev: контролы выводятся из сигнальных `input()`/`model()`; смена `disabled` обновляет MUI на месте (тот же DOM-узел). `docs:build` — 104 маршрута.
 - Ограничение: для типов `ButtonProps['variant']` ng-doc не строит select (контрол «Choose the value» без вариантов, тип `undefined`). Не критично; при необходимости задать `properties`/`data` явно.
 
+## 5h. Результат фазы 7 (тесты и гейты)
+
+- `projects/docs/vitest.docs.config.mts`, `test/docs-structure.spec.ts` (7 проверок: зеркальность en/ru, ключевые слова, 27 сценариев, регистрация демок, нет MDX-остатков), `e2e/server.ts` (статический сервер на `node:http`, порт 4401, фолбэк `index.csr.html`; `express` не нужен), `e2e/prerender.e2e.ts` (5), `e2e/site.e2e.ts` (4: демки и playground, переключатель языка и TOC, изолированная демка, поиск).
+- Скрипт `test:docs` (`docs:build` + vitest), `verify` = прежний набор, где `docs:build` заменён на `test:docs` в конце. `docs:generate` в verify не нужен: его выполняет `ng build docs`.
+- Исправлена ошибка фазы 4–5: `expanded: true` в `NgDocActions.demo` открывает вкладку с кодом, а превью прячет. Опция удалена из всех страниц, теперь по умолчанию открыто превью, код во вкладках.
+- Отличия от плана: нет проверки `prerendered-routes.json` (файла нет), вместо неё проверяется файл `api/functions/core/provideReactInterop/index.html`. Путь изолированной демки: `/demo-preview/<lang>/guides/<page>/<Demo>`.
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).

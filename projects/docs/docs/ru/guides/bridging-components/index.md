@@ -16,7 +16,7 @@ keyword: BridgingComponentsRuPage
 
 Props обновляются **на месте**: React-компонент перерисовывается, а не монтируется заново. Используйте сигнальные inputs: декораторы `@Input()` приводят к ошибке.
 
-{{ NgDocActions.demo("ButtonDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ButtonDemo") }}
 
 Опции:
 
@@ -24,31 +24,31 @@ Props обновляются **на месте**: React-компонент пе�
 - `exclude`: inputs и outputs, которые не передаются в React.
 - `props: () => ({...})`: дополнительные props, пересчитываются при изменении прочитанных сигналов; применяются последними. Нужны для вычисляемых props, например `children` из input `label`, или чтобы передавать callback только иногда:
 
-{{ NgDocActions.demo("ChipDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ChipDemo") }}
 
 ## Двусторонняя привязка
 
 `model()` — это и input, и output (`valueChange`). Callback-и React часто передают значение другим аргументом (MUI: `onChange(event, value)`), поэтому его отображают: `{ prop: 'onChange', map: (_event, value) => value }`. Аргументы `map` типизируются по prop React. Эмит **устанавливает** модель, так что собственное значение моста обновляется даже без `[( )]`.
 
-{{ NgDocActions.demo("SliderDemo", { expanded: true }) }}
+{{ NgDocActions.demo("SliderDemo") }}
 
 ## Ad-hoc компоненты
 
 Для разовых случаев `<react-component [component] [props]>` рендерит любой React-компонент без класса-моста. Смена `component` рендерит новый компонент, смена `props` обновляет на месте.
 
-{{ NgDocActions.demo("AdHocChipDemo", { expanded: true }) }}
+{{ NgDocActions.demo("AdHocChipDemo") }}
 
 ## Refs и императивные API
 
 `injectReactComponent` возвращает `{ props, ref }`. `ref()` — ref React-компонента: DOM-узел или императивный handle; `null` до монтирования.
 
-{{ NgDocActions.demo("RefFocusDemo", { expanded: true }) }}
+{{ NgDocActions.demo("RefFocusDemo") }}
 
 ## Props из директив
 
 Директивы на хосте моста могут добавлять props через `contributeReactProps(() => props)`, не меняя сам мост. Так подключаются интеграции (формы, роутинг). Порядок слияния, последний побеждает: отображённые inputs и outputs → добавленные props (в порядке создания директив) → опция `props` моста.
 
-{{ NgDocActions.demo("PropsFromDirectivesDemo", { expanded: true }) }}
+{{ NgDocActions.demo("PropsFromDirectivesDemo") }}
 
 ## Дети, которых клонирует React-родитель
 
@@ -56,7 +56,7 @@ Props обновляются **на месте**: React-компонент пе�
 
 Пусть детей рендерит родитель. Ребёнок вызывает `injectReactProps(Component)` вместо `injectReactComponent`: он получает те же props (inputs, outputs, `model()`, props от директив, опцию `props`) в виде сигнала и сам ничего не рендерит. Родитель собирает детей через `contentChildren()` и передаёт `createElement(Component, child.props())` в `children`. `@for` и `@if` над детьми работают как обычно.
 
-{{ NgDocActions.demo("CollectedChildrenDemo", { expanded: true }) }}
+{{ NgDocActions.demo("CollectedChildrenDemo") }}
 
 ## Playground
 

@@ -13,19 +13,19 @@ Angular владеет верхними сегментами; React-подпри
 - `useRouteParams()`, `useQueryParams()`, `useRouteData()` читают ближайший `ActivatedRoute` элемента моста.
 - `<AngularLink to>` — это `<a href>`, который навигирует через Angular. Клики с Ctrl/Cmd/Shift/Alt, средней кнопкой и `target="_blank"` сохраняют поведение браузера. Используйте как `component` в MUI.
 
-{{ NgDocActions.demo("AngularRouterDemo", { expanded: true }) }}
+{{ NgDocActions.demo("AngularRouterDemo") }}
 
 ## React Router (`ngx-react-interop/react-router`)
 
 Установите `react-router` (v7 или новее). `<AngularRouter basename>` заменяет `BrowserRouter`; внутри работают `<Routes>`, `<Link>`, `useNavigate` и `useLocation`. `withReactRouter()` даёт то же самое как корневой провайдер. Поддерживается только declarative mode.
 
-{{ NgDocActions.demo("ReactRouterDemo", { expanded: true }) }}
+{{ NgDocActions.demo("ReactRouterDemo") }}
 
 ## TanStack Router (`ngx-react-interop/tanstack-router`)
 
 Установите `@tanstack/react-router`. Создайте роутер с `history: createAngularHistory()` (в injection context) и `basepath`; типобезопасные `Link` и search-параметры продолжают работать. `blocker` TanStack блокируют только навигацию, начатую из TanStack: для остального используйте guards `canDeactivate` Angular.
 
-{{ NgDocActions.demo("TanStackRouterDemo", { expanded: true }) }}
+{{ NgDocActions.demo("TanStackRouterDemo") }}
 
 ## Ограничения
 
