@@ -34,3 +34,7 @@ Angular 22.3, React 19.3, TypeScript 6.0, Vitest 5.1, Storybook 10.6 (`@storyboo
 ## Consequences
 
 The Storybook findings are encoded in `CLAUDE.md` and the `write-docs` skill. Revisit when Storybook changes output handling or the addon-vitest arg-update behaviour.
+
+## Update (ADR 0014)
+
+Storybook stays the scenario test harness (stories, `play` tests, `test:stories`, the scenario matrix). The public documentation (guides, examples, API reference) moved to ng-doc in `projects/docs`; see [ADR 0014](0014-docs-engine-ng-doc.md).

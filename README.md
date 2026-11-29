@@ -2,7 +2,7 @@
 
 > Use React components — for example [`@mui/material`](https://mui.com/material-ui/) — in **zoneless, signal-based Angular** applications.
 
-> **[Live examples and guides (Storybook)](https://mokeev1995.github.io/ngx-react-interop/)** · [Changelog](CHANGELOG.md) · [Roadmap](docs/plan.md)
+> **[Documentation and live examples](https://mokeev1995.github.io/ngx-react-interop/)** · [Changelog](CHANGELOG.md) · [Roadmap](docs/plan.md)
 
 ## Why
 
@@ -113,7 +113,7 @@ It needs `@angular/platform-server` (an optional peer dependency). See the _Serv
 
 ## Documentation
 
-Guides (getting started, core concepts, contexts, content, forms, routing, testing, recipes, troubleshooting) and live MUI examples for every scenario are in Storybook (`npm run storybook`; the story code panels show the real source). The API reference is generated from TSDoc (`npm run docs:build`, the ng-doc site in `projects/docs`). Architecture decisions are recorded in [`docs/adr`](docs/adr).
+The documentation site (English and Russian) has the guides (getting started, core concepts, contexts, content, forms, routing, testing, recipes, troubleshooting), live MUI examples for every scenario and the API reference generated from TSDoc. Run it locally with `npm run docs` (ng-doc, `projects/docs`). Storybook (`npm run storybook`) is the internal harness for scenario tests. Architecture decisions are recorded in [`docs/adr`](docs/adr).
 
 ## Contributing
 

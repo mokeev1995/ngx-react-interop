@@ -1,12 +1,12 @@
 # 0012. Storybook localization (English / Russian)
 
-Status: Accepted
+Status: Accepted (the guides part is superseded by ADR 0014)
 
 ## Decision
 
 - **Language switch:** the `storybook-i18n` addon adds the toolbar selector and the `locale` global (`initialGlobals` in `.storybook/preview.ts`). English is the default; story tests run in English.
 - **Examples:** every user-visible string of an example lives in `src/i18n/messages.ts` (`en` and `ru`, same keys: a type and `messages.spec.ts` check it). Angular templates call `t(key, params)`, React examples call `useT()`. `t()` reads the module-level `locale` signal, which a global preview decorator copies from the `locale` global, so a language change updates examples in place without remounting.
-- **Guides (MDX):** the addon does not translate MDX. `<En>` / `<Ru>` (`src/i18n/docs.tsx`) show the prose of the selected language; they read the global from the preview store and follow `GLOBALS_UPDATED`. Each guide contains both bodies.
+- **Guides:** ~~MDX with `<En>`/`<Ru>` bodies~~ replaced by [ADR 0014](0014-docs-engine-ng-doc.md): guides are ng-doc pages in two mirrored trees (`/en`, `/ru`). The `messages.ts` + `t()`/`useT()` rules below still apply to showcase examples, now also to ng-doc demos.
 - **Language variants** of a story are stories with `globals: { locale: 'ru' }` and tag `!dev`; the scenario matrix ignores them.
 
 ## Consequences

@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation site moved from Storybook to ng-doc (English/Russian, live MUI demos, API reference generated from TSDoc, prerendered, deployed to GitHub Pages); TypeDoc removed. Storybook stays as the internal scenario test harness (ADR 0014).
+
 ## [1.1.1] - 2026-11-29
 
 ### Changed

@@ -305,6 +305,11 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - `build-storybook` и `test:stories` (все языки: 56 файлов, 66 тестов) зелёные; матрица сценариев не потребовала новых переводов.
 - Ссылки на MDX в `CLAUDE.md`, skill `write-docs`, ADR 0005/0012, `docs/plan.md` и `ssr-plan.md` обновляются в фазе 10.
 
+### 5k. Результат фазы 10 (документация решений)
+
+- Новый ADR 0014; обновлены ADR 0005 (раздел «Update»), 0012 (часть про MDX помечена заменённой), `docs/adr/README.md`, `docs/plan.md` (ссылка), `CLAUDE.md` (layout, команды, Definition of done, раздел ng-doc), skills `write-docs` (переписан), `verify`, `create-bridge`, `release`, `README.md`, `CHANGELOG.md`.
+- В репозитории нет упоминаний `typedoc` и `docs:api`, кроме исторических (`CHANGELOG`, `ssr-plan.md`, этот план) и ADR 0014.
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).
