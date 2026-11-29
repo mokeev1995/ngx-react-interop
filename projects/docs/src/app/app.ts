@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { LanguageSwitcher } from './language-switcher';
 import {
   NgDocNavbarComponent,
   NgDocRootComponent,
@@ -15,11 +16,13 @@ import {
     NgDocNavbarComponent,
     NgDocSidebarComponent,
     NgDocThemeToggleComponent,
+    LanguageSwitcher,
   ],
   template: `
     <ng-doc-root>
       <ng-doc-navbar>
         <span ngDocNavbarLeft>ngx-react-interop</span>
+        <docs-language-switcher ngDocNavbarRight />
         <ng-doc-theme-toggle ngDocNavbarRight />
         <a
           ngDocNavbarRight
