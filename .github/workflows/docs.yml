@@ -1,0 +1,51 @@
+name: Docs
+
+# Deploys the documentation site to GitHub Pages without a release. A release (tag v*) deploys it
+# too, in the `docs` job of release.yml. The `github-pages` environment must allow the `main`
+# branch (Settings → Environments → github-pages → Deployment branches and tags).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/docs/**'
+      - 'projects/showcase/**'
+      - 'projects/ngx-react-interop/**'
+      - 'scripts/build-docs-site.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy documentation to GitHub Pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # ng-doc site (prerendered) + the showcase at /showcase/ + 404.html (client-rendered shell).
+      - run: npm run docs:build
+        env:
+          DOCS_BASE_HREF: /ngx-react-interop/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/docs/browser
+      - id: deployment
+        uses: actions/deploy-pages@v4
