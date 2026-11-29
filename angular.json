@@ -238,6 +238,37 @@
           "defaultConfiguration": "development"
         }
       }
+    },
+    "docs": {
+      "projectType": "application",
+      "root": "projects/docs",
+      "sourceRoot": "projects/docs/src",
+      "prefix": "docs",
+      "architect": {
+        "build": {
+          "builder": "@ng-doc/builder:vite-application",
+          "options": {
+            "configFile": "projects/docs/vite.config.mjs",
+            "outputPath": "dist/docs"
+          },
+          "configurations": {
+            "production": {
+              "mode": "production"
+            },
+            "development": {
+              "mode": "development"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@ng-doc/builder:vite-dev-server",
+          "options": {
+            "configFile": "projects/docs/vite.config.mjs",
+            "port": 4300
+          }
+        }
+      }
     }
   }
 }

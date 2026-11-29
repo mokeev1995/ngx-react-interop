@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    "src/**/*.ts",
+    "docs/**/*.ts",
+    "../showcase/src/**/*.ts",
+    "../showcase/src/**/*.tsx",
+    "../ngx-react-interop/**/*.ts",
+    "../ngx-react-interop/**/*.tsx",
+    "../../ng-doc/docs/**/*.ts"
+  ],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "../showcase/**/*.spec.ts",
+    "../showcase/**/*.spec.tsx",
+    "../showcase/src/stories/**",
+    "../showcase/src/testing/**",
+    "../showcase/.storybook/**",
+    "../ngx-react-interop/**/*.spec.ts",
+    "../ngx-react-interop/**/*.spec.tsx",
+    "../ngx-react-interop/test/**"
+  ],
+  "files": ["src/typings.d.ts"]
+}

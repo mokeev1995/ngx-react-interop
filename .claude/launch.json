@@ -12,6 +12,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["ng", "serve", "showcase"],
       "port": 4200
+    },
+    {
+      "name": "docs",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ng", "serve", "docs"],
+      "port": 4300
     }
   ]
 }
