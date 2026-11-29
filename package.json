@@ -15,7 +15,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "npm run docs:generate && tsc -b --noEmit",
     "storybook": "ng run showcase:storybook",
     "build-storybook": "ng run showcase:build-storybook",
     "check:package": "publint dist/ngx-react-interop && attw --pack dist/ngx-react-interop --profile esm-only",

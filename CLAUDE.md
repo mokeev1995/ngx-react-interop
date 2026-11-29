@@ -41,7 +41,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 | Storybook dev (internal)              | `npm run storybook` (port 6006)                                            |
 | Docs site dev (ng-doc)                | `npm run docs` (port 4300)                                                 |
 | Docs site build (+ showcase)          | `npm run docs:build` · tests: `npm run test:docs`                          |
-| Regenerate ng-doc sources             | `npm run docs:generate` (before `typecheck`)                               |
+| Regenerate ng-doc sources             | `npm run docs:generate` (`typecheck` runs it first)                        |
 | Showcase app                          | `npm start` (port 4200)                                                    |
 | Lint / format / types                 | `npm run lint` · `npm run format` · `npm run typecheck`                    |
 | Build library + package checks        | `npm run build && npm run check:package`                                   |
@@ -104,7 +104,7 @@ Imports between entry points and from the showcase use the package name (`ngx-re
 
 ### ng-doc (ADR 0014)
 
-- Generated sources live in `ng-doc/docs` (git-ignored); `ng build docs` runs the generator, `npm run docs:generate` does it alone. Run it before `typecheck` after changing pages.
+- Generated sources live in `ng-doc/docs` (git-ignored); `ng build docs` runs the generator, `npm run docs:generate` does it alone. `npm run typecheck` runs it first, so a clean checkout (CI) type-checks too.
 - A page is a folder with `ng-doc.page.ts` and `index.md`, mirrored in `en` and `ru`. Keywords are unique: `XPage` in `en`, `XRuPage` in `ru`. A broken `*` keyword reference breaks the build.
 - Demos are `.ts` components in `docs/demos/<area>/`, registered in `demos: {...}` of both pages and shown with `{{ NgDocActions.demo("X") }}`. Never `expanded: true`. Code comes from real files (`// snippet-from-file=...`). `?raw` paths must be relative; `document.baseURI` does not exist on the server (use `import.meta.env.BASE_URL`).
 - Routing demos run in the showcase app embedded as an iframe (`demo-embedded-showcase`); in `npm run docs` the iframe shows the docs site itself, use `npm run docs:build` to see it.
