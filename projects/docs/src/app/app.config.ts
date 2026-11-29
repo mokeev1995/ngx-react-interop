@@ -14,7 +14,7 @@ import {
 } from '@ng-doc/app';
 import { NG_DOC_ROUTING, provideNgDocContext } from '@ng-doc/generated';
 import { routes } from './app.routes';
-import { provideLocaleFromUrl } from './locale-from-url';
+import { provideLocaleFromUrl, provideRootLocaleRedirect } from './locale-from-url';
 import { provideReactInterop, withStrictMode } from 'ngx-react-interop';
 import { muiProviders } from '@showcase/examples/theme-settings';
 
@@ -27,6 +27,7 @@ export const appConfig: ApplicationConfig = {
       withPreloading(NgDocPreloadingStrategy),
     ),
     provideLocaleFromUrl(),
+    provideRootLocaleRedirect(),
     provideHttpClient(withInterceptorsFromDi()),
     provideNgDocContext(),
     provideNgDocApp({ contentAnchorScrolling: true, contentScrollPositionRestoration: 'enabled' }),

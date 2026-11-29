@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - Documentation site moved from Storybook to ng-doc (English/Russian, live MUI demos, API reference generated from TSDoc, prerendered, deployed to GitHub Pages); TypeDoc removed. Storybook stays as the internal scenario test harness (ADR 0014).
+- Docs site language: the root redirects to the English Introduction (a saved choice or the browser language may pick Russian), the sidebar and the navbar show one language and are translated with it, the language switcher is a globe menu, and the GitHub link is an icon.
 
 ## [1.1.1] - 2026-11-29
 

@@ -1507,3 +1507,5 @@ Storybook остались только группы сторей и `Internal`.
 - [ ] Фаза 8: деплой на Pages из ng-doc, проверено из подпути
 - [ ] Фаза 9: MDX и `docs.tsx` удалены, Storybook — только стори
 - [ ] Фаза 10: ADR 0014, обновлены 0005/0012, CLAUDE.md, 4 скилла, README, CHANGELOG, plan.md
+
+> **Update:** the landing page at `/` was replaced by a redirect to `/en/introduction`; see ADR 0014.

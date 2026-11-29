@@ -37,14 +37,68 @@ describe('docs site', () => {
     await page.close();
   });
 
-  it('switches the language and localizes the table of contents', async () => {
-    const { page } = await open('/en/guides/forms');
-    await page.locator('docs-language-switcher a', { hasText: 'Русский' }).click();
+  it('switches the language, the sidebar and the navbar together', async () => {
+    const { page, problems } = await open('/en/guides/forms');
+    const sidebar = page.locator('ng-doc-sidebar');
+    await expect.poll(() => sidebar.innerText()).toContain('Guides');
+    expect(await sidebar.innerText()).not.toContain('Руководства');
+
+    await page.getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('link', { name: 'Русский' }).click();
     await page.waitForURL('**/ru/guides/forms');
+    await expect.poll(() => sidebar.innerText()).toContain('Руководства');
+    expect(await sidebar.innerText()).not.toContain('Guides');
     await expect
       .poll(() => page.evaluate(() => document.body.textContent))
       .toContain('На этой странице');
+    expect(await page.locator('html').getAttribute('lang')).toBe('ru');
+    // The navbar is rebuilt in Russian too, and the choice is remembered.
+    await page.getByRole('button', { name: 'Язык' }).waitFor();
+    expect(await page.evaluate(() => localStorage.getItem('docs-locale'))).toBe('ru');
+    expect(problems).toEqual([]);
     await page.close();
+  });
+
+  it('keeps the language on pages that have none of their own', async () => {
+    const { page } = await open('/ru/introduction');
+    await page.locator('ng-doc-sidebar').getByText('API Reference').click();
+    await page.waitForURL('**/api');
+    await page.getByRole('button', { name: 'Язык' }).waitFor();
+    await page.close();
+  });
+
+  it('redirects the root and the bare language paths to the introduction', async () => {
+    for (const [from, to] of [
+      ['/', '/en/introduction'],
+      ['/en', '/en/introduction'],
+      ['/ru', '/ru/introduction'],
+    ]) {
+      const { page } = await open(from);
+      await page.waitForURL('**' + to);
+      await page.close();
+    }
+  });
+
+  it('shows the repository as an icon link', async () => {
+    const { page } = await open('/en/introduction');
+    const link = page.getByRole('link', { name: 'GitHub repository' });
+    await link.waitFor();
+    expect(await link.getAttribute('href')).toBe('https://github.com/mokeev1995/ngx-react-interop');
+    expect(await link.locator('svg').count()).toBe(1);
+    await page.close();
+  });
+
+  it('follows a saved choice over the browser language at the root', async () => {
+    const context = await browser.newContext({ locale: 'ru-RU' });
+    const page = await context.newPage();
+    await page.goto(BASE_URL + '/');
+    await page.waitForURL('**/ru/introduction');
+    await page.getByRole('button', { name: 'Язык' }).click();
+    await page.getByRole('link', { name: 'English' }).click();
+    await page.waitForURL('**/en/introduction');
+    await page.goto(BASE_URL + '/');
+    await page.waitForURL('**/en/introduction');
+    await context.close();
   });
 
   it('shows an isolated demo in its own application and logs the error', async () => {

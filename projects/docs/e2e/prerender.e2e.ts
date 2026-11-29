@@ -21,7 +21,13 @@ describe('prerendered docs', () => {
     expect(read('ru/guides/bridging-components/index.html')).toContain('Сохранить');
   });
 
-  it('has the introduction in both languages, the landing and the CSR fallback', () => {
+  it('prerenders the root as the English introduction and Russian pages with lang="ru"', () => {
+    expect(read('index.html')).toContain('lang="en"');
+    expect(read('index.html')).toContain('Introduction');
+    expect(read('ru/introduction/index.html')).toContain('lang="ru"');
+  });
+
+  it('has the introduction in both languages, the root and the CSR fallback', () => {
     for (const file of [
       'en/introduction/index.html',
       'ru/introduction/index.html',
