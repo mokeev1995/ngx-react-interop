@@ -58,6 +58,26 @@ Props обновляются **на месте**: React-компонент пе�
 
 {{ NgDocActions.demo("CollectedChildrenDemo", { expanded: true }) }}
 
+## Playground
+
+Меняйте inputs мостов и смотрите, как MUI обновляется на месте (без повторного монтирования).
+
+### Button
+
+{{ NgDocActions.playground("ButtonPlayground") }}
+
+### Chip
+
+{{ NgDocActions.playground("ChipPlayground") }}
+
+### Slider
+
+{{ NgDocActions.playground("SliderPlayground") }}
+
+### TextField
+
+{{ NgDocActions.playground("TextFieldPlayground") }}
+
 ## Заметки
 
 - **Вёрстка.** Вывод React помещается внутрь элемента-хоста. Задайте хостам `display: contents` (как в примерах), чтобы они не влияли на вёрстку.

@@ -58,6 +58,26 @@ Let the parent render its children. The child calls `injectReactProps(Component)
 
 {{ NgDocActions.demo("CollectedChildrenDemo", { expanded: true }) }}
 
+## Playground
+
+Change the inputs of the bridges and watch MUI update in place (no remount).
+
+### Button
+
+{{ NgDocActions.playground("ButtonPlayground") }}
+
+### Chip
+
+{{ NgDocActions.playground("ChipPlayground") }}
+
+### Slider
+
+{{ NgDocActions.playground("SliderPlayground") }}
+
+### TextField
+
+{{ NgDocActions.playground("TextFieldPlayground") }}
+
 ## Notes
 
 - **Layout.** The React output is placed inside the host element. Give hosts `display: contents` (as in the examples) so they do not affect layout.

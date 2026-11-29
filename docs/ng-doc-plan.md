@@ -280,6 +280,12 @@ dev-сервер `npm run docs` (порт 4300) показывает пусто�
 - Переписаны упоминания Storybook во вводной и в разделе про роутинг; пункты troubleshooting про Storybook оставлены (они для пользователей библиотеки со своим Storybook).
 - Не сделано (по плану позже): `file=` вместо вставленного кода в блоках; таблицы вместо списков (правило write-docs ещё действует до фазы 10).
 
+## 5g. Результат фазы 6 (playgrounds)
+
+- Страницы `bridging-components` (en/ru): 4 playground-а (`ButtonPlayground`, `ChipPlayground`, `SliderPlayground`, `TextFieldPlayground`) на мостах `MuiButton/MuiChip/MuiSlider/MuiTextField` из `@showcase`, секция «Playground» перед «Notes/Заметки».
+- Проверено в dev: контролы выводятся из сигнальных `input()`/`model()`; смена `disabled` обновляет MUI на месте (тот же DOM-узел). `docs:build` — 104 маршрута.
+- Ограничение: для типов `ButtonProps['variant']` ng-doc не строит select (контрол «Choose the value» без вариантов, тип `undefined`). Не критично; при необходимости задать `properties`/`data` явно.
+
 ## 6. Фаза 1. Каркас проекта `projects/docs`
 
 Все файлы — ровно такого содержания (пути указаны от корня репозитория).
